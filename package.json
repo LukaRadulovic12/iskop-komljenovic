@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build"
+  },
   "dependencies": {
     "motion": "^14.9.1",
     "react-router-dom": "^7.18.5"
