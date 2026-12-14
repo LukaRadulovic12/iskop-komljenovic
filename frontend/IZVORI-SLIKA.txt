@@ -1,0 +1,21 @@
+Slike materijala (public/images/) — besplatne licence, dozvoljena upotreba na sajtu firme.
+Navođenje autora nije obavezno, ali je ovde zapisano radi evidencije.
+
+pesak.jpg    Pexels  (Pexels License)   valentin-ilas   https://www.pexels.com/photo/industrial-quarry-with-conveyor-belt-and-sand-piles-38862399/
+sljunak.jpg  Unsplash (Unsplash License) Robert Kovacs   https://unsplash.com/photos/smooth-grey-and-tan-river-pebbles-wPKu0C-_ZrE
+tampon.jpg   Unsplash (Unsplash License) Wolfgang Weiser https://unsplash.com/photos/a-pile-of-yellow-and-gray-crushed-rocks-fTDILdeSJq4
+kamen.jpg    Unsplash (Unsplash License) rayne madison   https://unsplash.com/photos/a-close-up-view-of-small-gray-gravel-stones-pSU-HwaCvoQ
+sejanac.jpg  Unsplash (Unsplash License) Sergej (@skstrannik) https://unsplash.com/photos/piles-of-dark-and-light-gravel--FEV_cxoDqI
+humus.jpg    Pexels  (Pexels License)   matreding       https://www.pexels.com/photo/photo-of-the-soil-9608574/
+
+Kad budete imali svoje fotografije robe, samo ih snimite preko ovih (isti nazivi fajlova).
+
+Mašine i priključci koje nemate na svojim slikama — Unsplash (Unsplash License):
+mehanizacija/rovokopac.jpg   Vadym Alyekseyenko  https://unsplash.com/photos/an-orange-backhoe-loader-drives-on-a-dirt-road-Fx3uZTjf7Tg
+mehanizacija/utovarivac.jpg  John Kakuk          https://unsplash.com/photos/a-large-loader-kicks-up-dust-in-the-dirt-BMWTHHv61lg
+mehanizacija/valjak.jpg      Evan Porter         https://unsplash.com/photos/a-large-yellow-soil-compactor-working-on-a-dirt-path--uim3LxFj4A
+prikljucci/burgija.jpg       vikram rathod       https://unsplash.com/photos/tractor-with-crane-and-earth-auger-vi_7gX9JMbU
+prikljucci/grajfer.jpg       yasin hemmati       https://unsplash.com/photos/an-excavator-working-on-a-pile-of-scrap-metal-lp6CBQSr1Ek
+
+Sve ostale slike u public/images/ (usluge, reference, bazeni, bager-gusenicar, rijper)
+i public/og-image.jpg napravljene su od VAŠIH fotografija iz src/assets/radovi/.

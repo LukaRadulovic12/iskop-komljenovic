@@ -1,0 +1,193 @@
+/* ChapterBar: fiksna traka sa poglavljima, 30vh, tamni gradijent.
+   Boje i font se menjaju ovde gore, u .chb promenljivama. */
+.chb {
+  --chb-dark: 21, 33, 45; /* boja gradijenta (r,g,b) */
+  --chb-accent: var(--y, var(--boja-zuta)); /* žuta linija i broj poglavlja */
+  --chb-ink: var(--ink, var(--boja-bela));
+  --chb-mute: var(--mute, var(--boja-plava-svetla));
+  --chb-serif: var(--serif, "Instrument Serif", Georgia, serif);
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: 30vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 max(5vw, 16px) max(16px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  color: var(--chb-ink);
+  background: linear-gradient(
+    to top,
+    rgba(var(--chb-dark), 0.96) 0%,
+    rgba(var(--chb-dark), 0.84) 32%,
+    rgba(var(--chb-dark), 0.42) 66%,
+    rgba(var(--chb-dark), 0) 100%
+  );
+  transition:
+    opacity 0.4s,
+    transform 0.4s,
+    visibility 0.4s;
+}
+.chb--off {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+}
+.chb * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.chb__in {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+.chb__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.chb__title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+}
+.chb__num {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chb-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chb__name {
+  font: italic 400 clamp(26px, 3vw, 40px)/1.1 var(--chb-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chb__next {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--chb-mute);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.chb__next:hover {
+  color: var(--chb-ink);
+}
+.chb__next svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.chb__bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chb__bar button {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--chb-mute);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.chb__bar button:hover,
+.chb__on button {
+  color: var(--chb-ink);
+}
+.chb__trk {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--boja-bela) 20%, transparent);
+  overflow: hidden;
+}
+.chb__trk i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--chb-accent);
+}
+.chb__done .chb__trk i {
+  width: 100%;
+}
+.chb__on .chb__trk i {
+  width: calc(var(--chb-p, 0) * 100%);
+}
+.chb__lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chb button:focus-visible {
+  outline: 3px solid var(--chb-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 899px) {
+  .chb__bar {
+    gap: 6px;
+  }
+  .chb__bar .chb__lbl,
+  .chb__next .chb__lbl {
+    display: none;
+  }
+  .chb__bar button {
+    padding-top: 20px;
+  }
+  .chb__name {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chb {
+    transition: none;
+  }
+}
+
+/* Usklađivanje sa Hero sekcijom iz ovog projekta, da se ništa ne preklapa sa trakom:
+   legenda ide iznad trake (i krije se na nižim ekranima). Na telefonu se crtice faza u heru
+   ne vide, ali ostaju iznad trake jer Hero po njima računa gde se završava crtež. */
+.hero .legend {
+  bottom: 136px;
+}
+@media (max-height: 940px) {
+  .hero .legend {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .hero .rail {
+    bottom: calc(30vh * 0.45);
+    visibility: hidden;
+  }
+}

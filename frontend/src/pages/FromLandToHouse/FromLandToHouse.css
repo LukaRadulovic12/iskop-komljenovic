@@ -1,0 +1,247 @@
+/* =========================================================
+   OD PLACA DO KUĆE — zajednički dizajn sistem stranice
+   Sve klase počinju sa .flh- da se ne sudaraju sa ostatkom sajta.
+   ========================================================= */
+.flh {
+  --flh-y: var(--boja-zuta); /* signalna žuta (mašine, oznake) */
+  --flh-y-deep: var(--boja-braon);
+  --flh-ink: var(--boja-crna); /* skoro crna, topla */
+  --flh-ink-2: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --flh-ink-3: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --flh-paper: var(--boja-bela); /* papir / pesak */
+  --flh-paper-2: color-mix(in srgb, var(--boja-crna) 10%, var(--boja-bela));
+  --flh-clay: var(--boja-braon); /* glina */
+  --flh-text: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --flh-muted: color-mix(in srgb, var(--boja-crna) 60%, var(--boja-bela));
+  --flh-muted-d: color-mix(in srgb, var(--boja-crna) 40%, var(--boja-bela)); /* sivo na tamnom */
+  --flh-line: color-mix(in srgb, var(--boja-crna) 14%, transparent);
+  --flh-line-d: color-mix(in srgb, var(--boja-bela) 14%, transparent);
+
+  --flh-display: "Big Shoulders Display", "Big Shoulders", Impact,
+    "Arial Narrow", sans-serif;
+  --flh-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --flh-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* razmak za fiksnu navigaciju sajta */
+  --flh-nav: clamp(76px, 12vh, 128px);
+  --flh-gutter: clamp(20px, 4.4vw, 64px);
+  --flh-max: 1320px;
+  --flh-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  width: 100%;
+  overflow-x: clip;
+  background: var(--flh-paper);
+  color: var(--flh-text);
+  font-family: var(--flh-body);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+}
+.flh *,
+.flh *::before,
+.flh *::after {
+  box-sizing: border-box;
+}
+/* Drugi CSS na sajtu postavlja font na SVE elemente (* { font-family: Unbounded }).
+   Ovde vraćamo nasleđivanje, pa svaki blok dobija font koji mu je zadat. */
+.flh :where(*) {
+  font-family: inherit;
+}
+
+/* ---------- osnovni blokovi ---------- */
+.flh-section {
+  position: relative;
+  padding-block: clamp(80px, 12vw, 160px);
+  padding-inline: var(--flh-gutter);
+}
+.flh-section--ink {
+  background: var(--flh-ink);
+  color: var(--flh-paper);
+}
+.flh-section--sand {
+  background: var(--flh-paper-2);
+}
+.flh-wrap {
+  max-width: var(--flh-max);
+  margin: 0 auto;
+}
+
+/* oznaka sekcije: ■ 04 — PROCES */
+.flh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 500 12.5px/1.2 var(--flh-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flh-muted);
+}
+.flh-eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--flh-y);
+  flex: none;
+}
+.flh-eyebrow b {
+  font-weight: 600;
+  color: var(--flh-ink);
+}
+.flh-section--ink .flh-eyebrow {
+  color: var(--flh-muted-d);
+}
+.flh-section--ink .flh-eyebrow b {
+  color: var(--flh-y);
+}
+
+.flh-h2 {
+  margin: 20px 0 0;
+  font: 900 clamp(44px, 6.4vw, 96px) / 0.88 var(--flh-display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: inherit;
+  text-wrap: balance;
+}
+.flh-h2 em {
+  font-style: normal;
+  color: var(--flh-y-deep);
+}
+.flh-section--ink .flh-h2 em {
+  color: var(--flh-y);
+}
+.flh-lead {
+  margin: 22px 0 0;
+  max-width: 560px;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: var(--flh-muted);
+  text-wrap: pretty;
+}
+.flh-section--ink .flh-lead {
+  color: color-mix(in srgb, var(--boja-crna) 20%, var(--boja-bela));
+}
+.flh-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.flh-head .flh-lead {
+  margin: 0;
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .flh-head {
+    grid-template-columns: 1fr;
+  }
+  .flh-head .flh-lead {
+    justify-self: start;
+  }
+}
+
+/* ---------- dugmad ---------- */
+.flh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 0;
+  font: 700 15px/1 var(--flh-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.flh-btn svg {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.flh-btn:hover svg {
+  transform: translateX(3px);
+}
+.flh-btn:focus-visible {
+  outline: 3px solid var(--flh-y);
+  outline-offset: 3px;
+}
+.flh-btn--y {
+  background: var(--flh-y);
+  color: var(--flh-ink) !important;
+}
+.flh-btn--y:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 -4px var(--flh-y-deep);
+}
+.flh-btn--ink {
+  background: var(--flh-ink);
+  color: var(--flh-paper) !important;
+}
+.flh-btn--ink:hover {
+  background: var(--boja-crna);
+  transform: translateY(-2px);
+}
+.flh-btn--line {
+  background: transparent;
+  color: var(--flh-ink) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-crna) 35%, transparent);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-weight: 600;
+}
+.flh-btn--line:hover {
+  box-shadow: inset 0 0 0 1.5px var(--flh-ink);
+}
+.flh-section--ink .flh-btn--line,
+.flh-btn--line.on-dark {
+  color: var(--flh-paper) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-bela) 35%, transparent);
+}
+.flh-section--ink .flh-btn--line:hover,
+.flh-btn--line.on-dark:hover {
+  box-shadow: inset 0 0 0 1.5px var(--flh-y);
+}
+
+/* ---------- pojavljivanje na skrol ---------- */
+.flh-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.8s var(--flh-ease),
+    transform 0.8s var(--flh-ease);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.flh-reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* mreža milimetarskog papira — dekor u pozadini */
+.flh-grid-bg {
+  background-image:
+    linear-gradient(var(--flh-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--flh-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flh-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .flh-btn,
+  .flh-btn svg {
+    transition: none;
+  }
+}

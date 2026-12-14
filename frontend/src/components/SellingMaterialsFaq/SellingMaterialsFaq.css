@@ -1,0 +1,376 @@
+/* Fontovi: ovaj red MORA da bude prvi u fajlu.
+   Ako već učitavaš Unbounded i Inter (npr. u MaterialsSection.css ili index.html), obriši ga. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   Sekcija: Česta pitanja — crno / žuto
+   ========================================================= */
+
+.faq {
+  --faq-black: var(--boja-crna);
+  --faq-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --faq-card-open: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --faq-line: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --faq-yellow: var(--boja-zuta);
+  --faq-white: var(--boja-bela);
+  --faq-muted: color-mix(in srgb, var(--boja-crna) 35%, var(--boja-bela));
+  --faq-display: "Unbounded", "Arial var(--boja-crna)", sans-serif;
+  --faq-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  position: relative;
+  background: var(--faq-black);
+  color: var(--faq-white);
+  font-family: var(--faq-body);
+  padding: clamp(80px, 10vw, 140px) clamp(20px, 5vw, 80px);
+}
+
+.faq *,
+.faq *::before,
+.faq *::after {
+  box-sizing: border-box;
+}
+
+/* Građevinska traka na vrhu */
+.faq-top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--faq-yellow) 0 22px,
+    var(--faq-black) 22px 44px
+  );
+}
+
+.faq-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+/* =========================================================
+   Leva kolona
+   ========================================================= */
+
+.faq-side {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.faq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  font-family: var(--faq-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--faq-yellow);
+}
+
+.faq-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 4px;
+  background: var(--faq-yellow);
+}
+
+.faq-side h2 {
+  margin: 0;
+  font-family: var(--faq-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.faq-side h2 span {
+  color: var(--faq-yellow);
+}
+
+.faq-side-text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--faq-muted);
+}
+
+/* Žuta kartica za kontakt */
+.faq-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--faq-yellow);
+  color: var(--faq-black);
+}
+
+.faq-contact-label {
+  font-family: var(--faq-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.faq-contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--faq-display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  color: var(--faq-black);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.faq-contact-phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.faq-contact-note {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--boja-crna);
+}
+
+/* =========================================================
+   Desna kolona: filteri + pitanja
+   ========================================================= */
+
+.faq-main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faq-filter {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 2px solid var(--faq-line);
+  background: transparent;
+  color: var(--faq-white);
+  font-family: var(--faq-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.faq-filter:hover {
+  border-color: var(--faq-yellow);
+}
+
+.faq-filter[aria-pressed="true"] {
+  background: var(--faq-yellow);
+  border-color: var(--faq-yellow);
+  color: var(--faq-black);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================
+   Jedno pitanje
+   ========================================================= */
+
+.faq-item {
+  background: var(--faq-card);
+  border: 2px solid var(--faq-line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+.faq-item.is-open {
+  background: var(--faq-card-open);
+  border-color: var(--faq-yellow);
+}
+
+.faq-item-heading {
+  margin: 0;
+}
+
+.faq-item-button {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  width: 100%;
+  min-height: 92px;
+  padding: 22px clamp(20px, 2.5vw, 32px);
+  border: 0;
+  background: transparent;
+  color: var(--faq-white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-item-button:focus-visible {
+  outline: 3px solid var(--faq-yellow);
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+.faq-item-number {
+  flex-shrink: 0;
+  font-family: var(--faq-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--faq-muted);
+  transition: color 0.2s ease;
+}
+
+.faq-item.is-open .faq-item-number {
+  color: var(--faq-yellow);
+}
+
+.faq-item-question {
+  flex-grow: 1;
+  min-width: 0;
+  font-family: var(--faq-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.faq-item-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--faq-yellow);
+  color: var(--faq-yellow);
+  transition:
+    transform 0.3s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.faq-item-button:hover .faq-item-icon {
+  background: color-mix(in srgb, var(--boja-zuta) 12%, transparent);
+}
+
+.faq-item.is-open .faq-item-icon {
+  transform: rotate(45deg);
+  background: var(--faq-yellow);
+  color: var(--faq-black);
+}
+
+/* Odgovor */
+.faq-item-panel-inner {
+  padding: 0 clamp(20px, 2.5vw, 32px) 30px
+    calc(clamp(20px, 2.5vw, 32px) + 1.1rem * 1.6 + clamp(14px, 2vw, 24px));
+  animation: faq-open 0.3s ease;
+}
+
+.faq-item-panel-inner p {
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--faq-line);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   Tablet i telefon
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .faq-container {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-side {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .faq-item-button {
+    min-height: 80px;
+    align-items: flex-start;
+  }
+
+  .faq-item-number {
+    display: none;
+  }
+
+  .faq-item-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .faq-item-panel-inner {
+    padding: 0 20px 24px;
+  }
+
+  .faq-contact-card {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item-panel-inner {
+    animation: none;
+  }
+
+  .faq-item-icon {
+    transition: none;
+  }
+}

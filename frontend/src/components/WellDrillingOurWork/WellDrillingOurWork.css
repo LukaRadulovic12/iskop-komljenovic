@@ -1,0 +1,365 @@
+/* Bušenje bunara — Kako radimo, snimci, pitanja i poziv (prefiks .wdow) */
+.wdow {
+  --wdow-bg: var(--boja-bela);
+  --wdow-ink: var(--boja-crna);
+  --wdow-mute: color-mix(in srgb, var(--boja-crna) 72%, var(--boja-bela));
+  --wdow-line: color-mix(in srgb, var(--boja-crna) 14%, transparent);
+  --wdow-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 1;
+  background: var(--wdow-bg);
+  color: var(--wdow-ink);
+  padding: clamp(88px, 13vh, 160px) clamp(16px, 4vw, 64px) clamp(72px, 11vh, 130px);
+}
+.wdow :where(*) {
+  font-family: "Inter Tight", system-ui, sans-serif;
+}
+.wdow > * {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+.wdow h2,
+.wdow h2 span,
+.wdow h3,
+.wdow strong,
+.wdow summary,
+.wdow-step-num {
+  font-family: "Unbounded", sans-serif;
+}
+
+/* ---------- zaglavlje ---------- */
+.wdow-head {
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.wdow-head h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2.3rem, 5.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.wdow-head h2 span {
+  display: block;
+  color: var(--boja-braon);
+}
+.wdow-head p {
+  max-width: 56ch;
+  color: var(--wdow-mute);
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+}
+
+/* ---------- koraci ---------- */
+.wdow-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  counter-reset: none;
+}
+.wdow-steps li {
+  position: relative;
+  padding: 28px 24px 30px;
+  border-top: 4px solid var(--boja-zuta);
+  background: color-mix(in srgb, var(--boja-crna) 4%, transparent);
+}
+.wdow-step-num {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--boja-plava);
+  font-variant-numeric: tabular-nums;
+}
+.wdow-steps h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.wdow-steps p {
+  color: var(--wdow-mute);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+/* ---------- blokovi ---------- */
+.wdow-block {
+  margin-top: clamp(80px, 10vw, 140px);
+}
+.wdow .wdow-sub {
+  margin-bottom: 12px;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.wdow-sub-lead {
+  margin-bottom: clamp(28px, 3vw, 40px);
+  color: var(--wdow-mute);
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+}
+
+/* ---------- snimci ---------- */
+.wdow-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+.wdow-video {
+  margin: 0;
+}
+.wdow-video-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--boja-crna);
+  aspect-ratio: 16 / 10;
+}
+.wdow-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wdow-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: color-mix(in srgb, var(--boja-crna) 25%, transparent);
+  cursor: pointer;
+  transition: background 0.3s var(--wdow-ease);
+}
+.wdow-video-play span {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+  box-shadow: 0 16px 40px -14px color-mix(in srgb, var(--boja-crna) 80%, transparent);
+  transition: scale 0.3s var(--wdow-ease);
+}
+.wdow-video-play:hover {
+  background: color-mix(in srgb, var(--boja-crna) 10%, transparent);
+}
+.wdow-video-play:hover span {
+  scale: 1.08;
+}
+.wdow-video-play:focus-visible {
+  outline: 4px solid var(--boja-zuta);
+  outline-offset: -4px;
+}
+.wdow-video figcaption {
+  margin-top: 12px;
+  color: var(--wdow-mute);
+  font-size: 1.05rem;
+}
+.wdow-textlink {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--boja-braon);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+.wdow-textlink:hover {
+  color: var(--boja-braon-tamna);
+}
+
+/* ---------- kartice: cena i vodič ---------- */
+.wdow-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(80px, 10vw, 140px);
+}
+.wdow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(26px, 3vw, 40px);
+  padding-right: 90px;
+  border-radius: 16px;
+  background: var(--boja-plava);
+  color: var(--boja-bela);
+  text-decoration: none;
+  transition: background 0.3s var(--wdow-ease), translate 0.3s var(--wdow-ease);
+}
+.wdow-card:hover {
+  background: var(--boja-plava-tamna);
+  translate: 0 -3px;
+}
+.wdow-card-kicker {
+  color: var(--boja-zuta);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wdow-card strong {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.wdow-card span:not(.wdow-card-kicker):not(.wdow-card-arrow) {
+  color: color-mix(in srgb, var(--boja-bela) 80%, transparent);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.wdow-card-arrow {
+  position: absolute;
+  right: clamp(24px, 3vw, 36px);
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 2.2rem;
+  color: var(--boja-zuta);
+  transition: translate 0.3s var(--wdow-ease);
+}
+.wdow-card:hover .wdow-card-arrow {
+  translate: 6px -50%;
+}
+
+/* ---------- pitanja ---------- */
+.wdow-faq {
+  margin-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--wdow-line);
+}
+.wdow-faq details {
+  border-bottom: 1px solid var(--wdow-line);
+}
+.wdow-faq summary {
+  position: relative;
+  padding: 26px 56px 26px 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+.wdow-faq summary::-webkit-details-marker {
+  display: none;
+}
+.wdow-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--boja-braon);
+  transition: rotate 0.3s var(--wdow-ease);
+}
+.wdow-faq details[open] summary::after {
+  rotate: 45deg;
+}
+.wdow-faq summary:hover {
+  color: var(--boja-braon);
+}
+.wdow-faq summary:focus-visible {
+  outline: 3px solid var(--boja-plava);
+  outline-offset: 4px;
+}
+.wdow-faq details p {
+  max-width: 70ch;
+  padding-bottom: 28px;
+  color: var(--wdow-mute);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+/* ---------- završni poziv ---------- */
+.wdow-final {
+  margin-top: clamp(80px, 10vw, 140px);
+  padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 72px);
+  border-radius: 20px;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+  text-align: center;
+}
+.wdow-final h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--boja-zuta);
+}
+.wdow-final p {
+  max-width: 54ch;
+  margin: 0 auto 34px;
+  color: color-mix(in srgb, var(--boja-bela) 80%, transparent);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+}
+.wdow-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.wdow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 0 30px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background 0.3s var(--wdow-ease), border-color 0.3s var(--wdow-ease), translate 0.3s var(--wdow-ease);
+}
+.wdow-btn:hover {
+  translate: 0 -2px;
+}
+.wdow-btn--y {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+.wdow-btn--line {
+  border: 1.5px solid color-mix(in srgb, var(--boja-bela) 50%, transparent);
+  color: var(--boja-bela);
+}
+.wdow-btn--line:hover {
+  border-color: var(--boja-bela);
+  background: color-mix(in srgb, var(--boja-bela) 6%, transparent);
+}
+.wdow-btn:focus-visible,
+.wdow-card:focus-visible,
+.wdow-textlink:focus-visible {
+  outline: 3px solid var(--boja-zuta);
+  outline-offset: 4px;
+}
+
+/* ---------- telefon i tablet ---------- */
+@media (max-width: 1000px) {
+  .wdow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .wdow-steps,
+  .wdow-videos,
+  .wdow-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wdow-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wdow *,
+  .wdow *::after {
+    transition: none !important;
+  }
+}

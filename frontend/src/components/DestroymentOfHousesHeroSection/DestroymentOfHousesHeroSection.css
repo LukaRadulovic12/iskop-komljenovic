@@ -1,0 +1,214 @@
+/* ===== HERO SEKCIJA — Rušenje kuća ===== */
+#destroyment-of-houses-hero-section-container {
+  position: relative; /* slika i tamni sloj se postavljaju unutar ovoga */
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh; /* fallback za starije pregledače */
+  min-height: 100svh; /* na telefonu ne seče sadržaj ispod adresne trake */
+  padding: calc(var(--nav-h, 80px) + 40px) clamp(16px, 4vw, 48px) 80px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+}
+
+/* ----- Pozadinska slika (preko celog hera, IZA teksta) ----- */
+#destroyment-of-houses-hero-section-background-image-container {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#destroyment-of-houses-hero-section-background-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  animation: doh-zoom 14s ease-out both;
+}
+/* tamni sloj da se tekst čita na svakoj slici */
+#destroyment-of-houses-hero-section-background-image-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--boja-crna) 45%, transparent) 0%,
+      color-mix(in srgb, var(--boja-crna) 80%, transparent) 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--boja-crna) 0%,
+      color-mix(in srgb, var(--boja-crna) 20%, transparent) 45%
+    );
+}
+
+/* ----- Tekst ----- */
+#destroyment-of-houses-hero-section-text-container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  text-align: center;
+}
+
+.doh-kicker {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--boja-zuta);
+}
+
+#destroyment-of-houses-hero-section-text-container h1 {
+  font-size: clamp(2rem, 6.5vw, 5rem);
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  line-height: 1.05; 
+  margin: 0;
+  color: var(--boja-bela);  
+  text-shadow: 0 4px 30px color-mix(in srgb, var(--boja-crna) 60%, transparent);
+  overflow-wrap: break-word;
+}
+
+#destroyment-of-houses-hero-section-text-container h1 span {
+  color: var(--boja-zuta);
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(2.3rem, 9vw, 7rem);
+  line-height: 1;
+  margin-top: 0.15em;
+  overflow-wrap: break-word;
+}
+
+.doh-lead {
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-family: "Unbounded", sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 40ch;
+  color: color-mix(in srgb, var(--boja-bela) 85%, transparent);
+}
+
+/* ----- Dugmad ----- */
+.doh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.doh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.8rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  border: 2px solid var(--boja-zuta);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.doh-btn:hover {
+  transform: translateY(-3px);
+}
+.doh-btn:focus-visible {
+  outline: 3px solid var(--boja-bela);
+  outline-offset: 3px;
+}
+.doh-btn--yellow {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+.doh-btn--yellow:hover {
+  background: var(--boja-bela);
+  border-color: var(--boja-bela);
+}
+.doh-btn--ghost {
+  background: color-mix(in srgb, var(--boja-crna) 40%, transparent);
+  color: var(--boja-zuta);
+}
+.doh-btn--ghost:hover {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+
+/* žuto-crna traka na dnu hera */
+.doh-hazard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--boja-zuta) 0 16px,
+    var(--boja-crna) 16px 32px
+  );
+}
+
+/* ----- Animacije ulaska ----- */
+.doh-in {
+  animation: doh-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes doh-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes doh-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doh-in,
+  #destroyment-of-houses-hero-section-background-image-container img {
+    animation: none;
+  }
+}
+
+/* ===== TELEFON ===== */
+@media (max-width: 480px) {
+  #destroyment-of-houses-hero-section-container {
+    padding: calc(var(--nav-h, 64px) + 24px) 16px 56px;
+  }
+  .doh-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .doh-btn {
+    justify-content: center;
+  }
+}
+
+/* ===== TELEFON POLOŽEN (nizak ekran) ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  #destroyment-of-houses-hero-section-container {
+    min-height: auto;
+    padding: calc(var(--nav-h, 64px) + 24px) 24px 48px;
+  }
+}

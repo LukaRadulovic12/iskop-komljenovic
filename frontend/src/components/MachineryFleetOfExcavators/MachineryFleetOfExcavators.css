@@ -1,0 +1,45 @@
+#machinery-fleet-of-excavators-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  top: 0;
+  left: 0;
+}
+#machinery-fleet-of-excavators-background-image-container {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+#machinery-fleet-of-excavators-background-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#machinery-fleet-of-excavators-text-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10; /* iznad pozadine, ispod navigacije */
+}
+@media (min-width: 1300px) {
+  #machinery-fleet-of-excavators-text-container h1 {
+    font-size: 7rem;
+    font-family: "Unbounded", sans-serif;
+    color: var(--boja-bela);
+  }
+}
+#machinery-fleet-of-excavators-background-overlay-container {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: color-mix(in srgb, var(--boja-crna) 50%, transparent);
+    z-index: 1;
+}

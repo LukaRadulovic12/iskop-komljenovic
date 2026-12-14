@@ -1,0 +1,894 @@
+/* Fontovi: obriši ovaj red ako ih već učitavaš */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   Članak: od "Ukratko" do "Česta pitanja"
+   ========================================================= */
+
+.poe-art,
+.poe-art-section {
+  --a-ink: var(--boja-crna);
+  --a-paper: var(--boja-bela);
+  --a-white: var(--boja-bela);
+  --a-yellow: var(--boja-zuta);
+  --a-muted: color-mix(in srgb, var(--boja-crna) 70%, var(--boja-bela));
+  --a-text: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --a-display: "Unbounded", "Arial var(--boja-crna)", sans-serif;
+  --a-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --a-body: "Inter", system-ui, sans-serif;
+}
+
+.poe-art {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(64px, 8vw, 120px) clamp(16px, 4vw, 48px);
+  background: var(--a-paper);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(80px, 9vw, 128px);
+}
+
+.poe-art-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: var(--a-ink);
+  font-family: var(--a-body);
+  font-size: 19px;
+  line-height: 1.75;
+
+  /* blago pojavljivanje pri skrolovanju */
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.poe-art-section.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.poe-art-section *,
+.poe-art-section *::before,
+.poe-art-section *::after {
+  box-sizing: border-box;
+}
+
+.poe-art-section--wide {
+  max-width: 1320px;
+}
+
+.poe-art-narrow {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ---------- Zajedničko ---------- */
+
+.poe-art-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--a-ink);
+}
+
+.poe-art-kicker {
+  font-family: var(--a-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+
+.poe-art-kicker--light {
+  color: var(--a-yellow);
+}
+
+.poe-art-h2 {
+  margin: 0;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.poe-art-h2--light {
+  color: var(--boja-bela);
+}
+
+.poe-art-h3 {
+  margin: 0;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.poe-art-p {
+  margin: 0;
+  max-width: 780px;
+  color: var(--a-text);
+}
+
+.poe-art-p strong {
+  color: var(--a-ink);
+}
+
+.poe-art-marker {
+  background: linear-gradient(transparent 55%, var(--a-yellow) 55%);
+  padding: 0 0.04em;
+}
+
+.poe-art-mono-label {
+  font-family: var(--a-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+
+.poe-art-mono-label--light {
+  color: color-mix(in srgb, var(--boja-crna) 25%, var(--boja-bela));
+}
+
+.poe-art-mono-label--dark {
+  color: var(--a-ink);
+}
+
+.poe-art-yellow {
+  color: var(--a-yellow) !important;
+}
+
+/* =========================================================
+   § 00 Ukratko
+   ========================================================= */
+
+.poe-art-summary {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--a-ink);
+  color: var(--boja-bela);
+}
+
+.poe-art-summary-title {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poe-art-summary-list {
+  flex: 999 1 520px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.poe-art-summary-list li {
+  display: flex;
+  gap: 22px;
+  padding: 18px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+.poe-art-summary-list li:last-child {
+  border-bottom: 0;
+}
+
+.poe-art-summary-list strong {
+  color: var(--boja-bela);
+}
+
+.poe-art-summary-num {
+  flex-shrink: 0;
+  font-family: var(--a-mono);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--a-yellow);
+}
+
+/* =========================================================
+   § 01 Kako se računa cena
+   ========================================================= */
+
+.poe-art-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--a-ink);
+}
+
+.poe-art-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 40px;
+  padding: 28px 16px;
+  border-bottom: 1px solid var(--a-ink);
+  transition: background 0.2s ease;
+}
+
+.poe-art-row:last-child {
+  border-bottom-width: 3px;
+}
+
+.poe-art-row:hover {
+  background: var(--a-white);
+}
+
+.poe-art-row-name {
+  flex: 0 0 260px;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.poe-art-row-text {
+  flex: 1 1 360px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   § 03 Primer — nacrt
+   ========================================================= */
+
+.poe-art-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  border: 3px solid var(--a-ink);
+  /* milimetarski papir */
+  background-color: var(--boja-bela);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--boja-crna) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--boja-crna) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--boja-crna) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--boja-crna) 3.5%, transparent) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+}
+
+.poe-art-hatch {
+  background-color: var(--boja-bela);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--a-ink) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+.poe-art-drawing {
+  flex: 1 1 520px;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-right: 3px solid var(--a-ink);
+}
+
+.poe-art-plan {
+  position: relative;
+  height: clamp(220px, 26vw, 340px);
+  margin: 44px 64px 40px 8px;
+}
+
+.poe-art-plan-outer {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--a-ink);
+}
+
+.poe-art-plan-inner {
+  position: absolute;
+  inset: 20px;
+  background: var(--boja-bela);
+  border: 2px solid var(--a-ink);
+}
+
+.poe-art-plan-wall {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 41%;
+  width: 20px;
+  border-left: 2px solid var(--a-ink);
+  border-right: 2px solid var(--a-ink);
+}
+
+.poe-art-dim {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+
+.poe-art-dim--top {
+  left: 0;
+  right: 0;
+  top: -40px;
+  height: 20px;
+  border-left: 2px solid var(--a-ink);
+  border-right: 2px solid var(--a-ink);
+}
+
+.poe-art-dim--side {
+  top: 0;
+  bottom: 0;
+  right: -60px;
+  width: 20px;
+  flex-direction: column;
+  border-top: 2px solid var(--a-ink);
+  border-bottom: 2px solid var(--a-ink);
+}
+
+.poe-art-dim-line {
+  flex: 1;
+  background: var(--a-ink);
+}
+
+.poe-art-dim--top .poe-art-dim-line {
+  height: 2px;
+}
+
+.poe-art-dim--side .poe-art-dim-line {
+  width: 2px;
+}
+
+.poe-art-dim-text {
+  padding: 0 10px;
+  background: var(--boja-bela);
+  font-family: var(--a-mono);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.poe-art-dim-text--vertical {
+  padding: 8px 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.poe-art-room {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--a-display);
+  font-weight: 700;
+  font-size: clamp(12px, 1.2vw, 16px);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-crna) 45%, var(--boja-bela));
+}
+
+.poe-art-room--left {
+  left: 21%;
+}
+
+.poe-art-room--right {
+  left: 71%;
+}
+
+.poe-art-band-label {
+  position: absolute;
+  left: 41%;
+  bottom: -34px;
+  transform: translateX(-30%);
+  padding: 2px 8px;
+  background: var(--a-yellow);
+  font-family: var(--a-mono);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.poe-art-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-family: var(--a-mono);
+  font-size: 14px;
+  color: var(--a-text);
+}
+
+.poe-art-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.poe-art-legend-swatch {
+  width: 28px;
+  height: 16px;
+  border: 2px solid var(--a-ink);
+}
+
+.poe-art-calc {
+  flex: 1 1 380px;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 48px);
+  background: color-mix(in srgb, var(--boja-bela) 88%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.poe-art-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--a-mono);
+}
+
+.poe-art-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--boja-crna) 20%, var(--boja-bela));
+}
+
+.poe-art-steps span {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+
+.poe-art-steps strong {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.4;
+  color: var(--a-ink);
+}
+
+.poe-art-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border: 3px solid var(--a-ink);
+  background: var(--a-yellow);
+}
+
+.poe-art-total-line {
+  font-family: var(--a-mono);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.poe-art-plate {
+  margin-top: 24px;
+}
+
+.poe-art-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border: 3px solid var(--a-ink);
+}
+
+.poe-art-compare-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  background: var(--a-white);
+}
+
+.poe-art-compare-item + .poe-art-compare-item {
+  border-left: 3px solid var(--a-ink);
+}
+
+.poe-art-compare-item--dark {
+  background: var(--a-ink);
+  color: var(--boja-bela);
+}
+
+.poe-art-compare-num {
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.95;
+}
+
+.poe-art-compare-item--dark .poe-art-compare-num {
+  color: var(--a-yellow);
+}
+
+.poe-art-compare-num small {
+  font-size: 0.38em;
+  color: currentColor;
+}
+
+.poe-art-compare-item--dark .poe-art-compare-num small {
+  color: var(--boja-bela);
+}
+
+.poe-art-compare-text {
+  font-size: 17px;
+  color: color-mix(in srgb, var(--boja-crna) 75%, var(--boja-bela));
+}
+
+.poe-art-compare-item--dark .poe-art-compare-text {
+  color: color-mix(in srgb, var(--boja-crna) 25%, var(--boja-bela));
+}
+
+/* =========================================================
+   § 04 Od čega zavisi cena
+   ========================================================= */
+
+.poe-art-factors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  column-gap: 56px;
+}
+
+.poe-art-factor {
+  display: flex;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--a-ink);
+}
+
+.poe-art-factor-num {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  background: var(--a-yellow);
+  font-family: var(--a-mono);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.poe-art-factor-title {
+  margin: 0 0 6px;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.poe-art-factor p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+/* =========================================================
+   § 05 Šta nije u ceni
+   ========================================================= */
+
+.poe-art-extras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--a-white);
+  border: 3px solid var(--a-ink);
+}
+
+.poe-art-extras li {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 22px 28px;
+  border-bottom: 1px solid color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+}
+
+.poe-art-extras li:last-child {
+  border-bottom: 0;
+}
+
+.poe-art-extra-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border: 2px solid var(--a-ink);
+}
+
+.poe-art-extra-body {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 32px;
+}
+
+.poe-art-extra-body strong {
+  flex: 0 0 300px;
+  font-size: 19px;
+}
+
+.poe-art-extra-body span {
+  flex: 1 1 280px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-crna) 75%, var(--boja-bela));
+}
+
+/* =========================================================
+   § 06 Uštede
+   ========================================================= */
+
+.poe-art-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.poe-art-tips li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--a-ink);
+}
+
+/* broj samo kao obris */
+.poe-art-tip-num {
+  flex: 0 0 150px;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(64px, 8vw, 110px);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--a-ink);
+  transition: color 0.3s ease;
+}
+
+.poe-art-tips li:hover .poe-art-tip-num {
+  color: var(--a-yellow);
+}
+
+.poe-art-tips li > div {
+  flex: 1 1 420px;
+}
+
+.poe-art-tip-title {
+  margin: 0 0 8px;
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.poe-art-tips p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+/* =========================================================
+   § 08 Česta pitanja + potpis
+   ========================================================= */
+
+.poe-art-faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.poe-art-faq-item {
+  border-bottom: 1px solid var(--a-ink);
+}
+
+.poe-art-faq-q {
+  margin: 0;
+}
+
+.poe-art-faq-q button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  color: var(--a-ink);
+  font-family: var(--a-display);
+  font-weight: 700;
+  font-size: clamp(17px, 1.8vw, 23px);
+  line-height: 1.25;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.poe-art-faq-q button:focus-visible {
+  outline: 3px solid var(--a-ink);
+  outline-offset: 4px;
+}
+
+.poe-art-faq-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: var(--a-yellow);
+  transition:
+    transform 0.25s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.poe-art-faq-icon svg {
+  transition: transform 0.25s ease;
+}
+
+.poe-art-faq-item.is-open .poe-art-faq-icon {
+  background: var(--a-ink);
+  color: var(--a-yellow);
+}
+
+.poe-art-faq-item.is-open .poe-art-faq-icon svg {
+  transform: rotate(45deg); /* plus postaje x, kvadrat ostaje ravan */
+}
+
+.poe-art-faq-a {
+  margin: 0 0 30px;
+  max-width: 820px;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--a-text);
+  animation: poe-art-open 0.3s ease;
+}
+
+@keyframes poe-art-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.poe-art-signature {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 32px 36px;
+  background: var(--a-white);
+  border: 3px solid var(--a-ink);
+}
+
+.poe-art-signature-who {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poe-art-signature-name {
+  font-family: var(--a-display);
+  font-weight: 900;
+  font-size: clamp(22px, 2.4vw, 30px);
+  text-transform: uppercase;
+}
+
+.poe-art-signature-text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+.poe-art-signature-sign {
+  flex: 0 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poe-art-signature-line {
+  height: 56px;
+  border-bottom: 2px solid var(--a-ink);
+}
+
+/* =========================================================
+   Telefon
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .poe-art-room {
+    display: none; /* na uskom crtežu natpisi ne staju */
+  }
+
+  .poe-art-section {
+    font-size: 17px;
+  }
+
+  .poe-art-drawing {
+    border-right: 0;
+    border-bottom: 3px solid var(--a-ink);
+  }
+
+  .poe-art-plan {
+    margin: 44px 52px 40px 4px;
+  }
+
+  .poe-art-dim--side {
+    right: -48px;
+  }
+
+  .poe-art-compare-item + .poe-art-compare-item {
+    border-left: 0;
+    border-top: 3px solid var(--a-ink);
+  }
+
+  .poe-art-row-name,
+  .poe-art-extra-body strong {
+    flex-basis: 100%;
+  }
+
+  .poe-art-tip-num {
+    flex-basis: 100%;
+  }
+
+  .poe-art-extras li {
+    padding: 18px 18px;
+    gap: 14px;
+  }
+
+  .poe-art-signature {
+    padding: 24px;
+  }
+}
+
+/* =========================================================
+   Bez animacija
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .poe-art-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .poe-art-faq-a {
+    animation: none;
+  }
+
+  .poe-art-faq-icon,
+  .poe-art-tip-num {
+    transition: none;
+  }
+}

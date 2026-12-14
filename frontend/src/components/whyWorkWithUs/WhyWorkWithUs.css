@@ -1,0 +1,346 @@
+/* =========================================================
+   POČETNA — „Zašto sarađivati sa nama“
+   Crna podloga, žuti akcenti, bela slova, prave slike radova.
+   Krupan tekst: publika su vlasnici kuća, ne stručnjaci.
+   ========================================================= */
+.ww {
+  --ww-ink: var(--boja-bela);
+  --ww-acc: var(--boja-zuta);
+  --ww-soft: color-mix(in srgb, var(--boja-bela) 78%, var(--boja-crna));
+  --ww-line: var(--boja-zuta);
+  --ww-top: calc(var(--visina-navigacije, 70px) + 28px);
+
+  background: var(--boja-crna);
+  color: var(--ww-ink);
+}
+.ww ::selection {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+
+/* ---------- naslov ---------- */
+.ww-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 3vw, 48px) clamp(24px, 4vw, 72px);
+  align-items: end;
+  padding-bottom: clamp(40px, 5vw, 72px);
+  border-bottom: 3px solid var(--ww-line);
+}
+.ww-title {
+  grid-column: 1 / -1;
+  color: var(--ww-acc);
+  max-width: 14em;
+  font-size: clamp(38px, 6vw, 92px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ww-title em {
+  font-style: normal;
+  color: var(--ww-ink);
+}
+.ww-lead {
+  grid-column: 2;
+  max-width: 34ch;
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ww-soft);
+}
+
+/* ---------- raspored ---------- */
+.ww-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(40px, 5vw, 88px);
+  align-items: start;
+}
+
+/* ---------- levo: fotografija ---------- */
+.ww-stage {
+  position: sticky;
+  top: var(--ww-top);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.ww-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: calc(100vh - var(--ww-top) - 140px);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--boja-bela) 6%, var(--boja-crna));
+  box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--boja-crna) 75%, transparent);
+}
+.ww-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* nova slika „izlazi iz zemlje“ — otkriva se odozdo nagore */
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.08);
+  transition:
+    clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ww-photo[data-past] {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+.ww-photo[data-on] {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+.ww-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.4;
+}
+.ww-count {
+  flex: none;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ww-soft);
+}
+.ww-count b {
+  font-weight: 800;
+  color: var(--ww-acc);
+}
+.ww-cap-text {
+  font-weight: 500;
+  color: var(--ww-soft);
+}
+.ww-ticks {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+  list-style: none;
+}
+.ww-ticks li {
+  height: 4px;
+  background: color-mix(in srgb, var(--boja-bela) 20%, transparent);
+  transition: background-color 0.4s;
+}
+.ww-ticks li[data-on] {
+  background: var(--ww-acc);
+}
+
+/* ---------- desno: lista ---------- */
+.ww-list {
+  list-style: none;
+}
+.ww-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  /* + 9.375vh gore i dole po tački = 8 × 18.75vh ≈ 150vh duža sekcija,
+     da slika levo duže prati svaku tačku */
+  padding-block: calc(clamp(40px, 5vw, 72px) + 9.375vh);
+  border-bottom: 2px solid color-mix(in srgb, var(--boja-bela) 16%, transparent);
+}
+.ww-item:last-child {
+  border-bottom: 0;
+}
+.ww-num {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--ww-acc);
+  color: var(--ww-acc);
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ww-item[data-on] .ww-num {
+  background: var(--ww-acc);
+  color: var(--boja-crna);
+  transform: scale(1.06);
+}
+.ww-body h3 {
+  margin-top: 6px;
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ww-body p {
+  margin-top: 18px;
+  max-width: 36ch;
+  font-size: clamp(18px, 1.35vw, 21px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ww-soft);
+}
+
+/* slika u samoj tački — samo na manjim ekranima */
+.ww-inline {
+  display: none;
+}
+
+/* ---------- poziv ---------- */
+.ww-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 3px solid var(--ww-line);
+}
+.ww-cta p {
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.ww-cta strong {
+  font-weight: 800;
+}
+.ww-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.ww-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--ww-acc);
+  color: var(--boja-crna);
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s;
+}
+.ww-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ww-btn:hover {
+  background: var(--boja-bela);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--boja-crna) 60%, transparent);
+}
+.ww-btn:hover svg {
+  transform: translateX(4px);
+}
+.ww-phone {
+  font-size: clamp(17px, 1.25vw, 20px);
+  color: var(--ww-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.ww-phone b {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ww-phone:hover {
+  color: var(--ww-acc);
+}
+.ww a:focus-visible {
+  outline: 3px solid var(--ww-acc);
+  outline-offset: 4px;
+}
+
+/* ---------- tablet i telefon: slika ide uz svaku tačku ---------- */
+@media (max-width: 999px) {
+  .ww-item {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+  .ww-head,
+  .ww-grid {
+    grid-template-columns: 1fr;
+  }
+  .ww-lead {
+    grid-column: 1;
+  }
+  .ww-stage {
+    display: none;
+  }
+  .ww-inline {
+    display: block;
+    margin-top: 24px;
+  }
+  .ww-inline img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--boja-bela) 6%, var(--boja-crna));
+  }
+  .ww-inline figcaption {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ww-soft);
+  }
+  .ww-body p {
+    max-width: none;
+  }
+}
+@media (max-width: 560px) {
+  .ww-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ww-num {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+    box-shadow: inset 0 0 0 2.5px var(--ww-acc);
+  }
+  .ww-body h3 {
+    margin-top: 0;
+  }
+  .ww-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-photo,
+  .ww-num,
+  .ww-btn,
+  .ww-btn svg {
+    transition: none;
+  }
+  .ww-photo {
+    transform: none;
+  }
+}

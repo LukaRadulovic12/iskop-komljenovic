@@ -1,0 +1,488 @@
+/* Isti font i boje kao sekcija sa bagerom.
+   Ako Unbounded već učitavaš u ExcavatorLoadingTruck.css, ovaj @import možeš obrisati. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&display=swap");
+
+.mk-section {
+  --mk-bg: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --mk-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --mk-line: color-mix(in srgb, var(--boja-bela) 10%, transparent);
+  --mk-ink: var(--boja-bela);
+  --mk-muted: color-mix(in srgb, var(--boja-bela) 66%, transparent);
+  --mk-accent: var(--boja-zuta);
+  --mk-pad: clamp(1.25rem, 5vw, 4.5rem);
+  --mk-padY: clamp(4rem, 10vh, 7rem);
+
+  min-height: 150vh;
+  box-sizing: border-box;
+  padding: var(--mk-padY) var(--mk-pad);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) 2fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: stretch;
+  background: var(--mk-bg);
+  color: var(--mk-ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+.mk-section.mk-reverse {
+  grid-template-columns: 2fr minmax(280px, 0.85fr);
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 85% 20%,
+      color-mix(in srgb, var(--boja-zuta) 7%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+.mk-reverse .mk-intro {
+  order: 2;
+}
+
+/* ---------- uvod (lepi se dok skroluješ kartice) ---------- */
+.mk-intro {
+  position: sticky;
+  top: 12vh;
+  align-self: start;
+}
+.mk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.78rem, 1vw, 0.95rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mk-accent);
+}
+.mk-kicker::before {
+  content: "";
+  width: 2.5em;
+  height: 2px;
+  background: currentColor;
+}
+.mk-intro h2 {
+  margin: 0.45em 0 0.5em;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.3rem, 4.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.mk-accent {
+  display: block;
+  color: var(--mk-accent);
+}
+.mk-intro > p {
+  max-width: 34ch;
+  margin: 0 0 2.2rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--mk-muted);
+}
+.mk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-stats strong {
+  display: block;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  color: var(--mk-ink);
+}
+.mk-stats span {
+  font-size: 0.82rem;
+  color: var(--mk-muted);
+}
+
+/* ---------- mreža kartica: 2 × 3, popunjava 150vh ---------- */
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  min-height: calc(150vh - 2 * var(--mk-padY));
+}
+
+.mk-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--mk-line);
+  border-radius: 18px;
+  background: var(--mk-card);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.mk-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--boja-zuta) 55%, transparent);
+  box-shadow: 0 24px 50px -20px color-mix(in srgb, var(--boja-crna) 80%, transparent);
+}
+
+/* slika */
+.mk-media {
+  position: relative;
+  flex: 1 1 46%;
+  min-height: 150px;
+  overflow: hidden;
+  background: var(--boja-crna);
+}
+.mk-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.mk-card:hover .mk-media img {
+  transform: scale(1.06);
+}
+.mk-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--boja-crna) 35%, transparent) 0%,
+    transparent 35%,
+    transparent 65%,
+    color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 90%, transparent) 100%
+  );
+  pointer-events: none;
+}
+/* dok nema slike: gradilišna šrafura */
+.mk-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--boja-zuta) 16%, transparent) 0 14px,
+      transparent 14px 28px
+    ),
+    color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+.mk-placeholder span {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--boja-bela) 50%, transparent);
+  padding: 0.5em 0.9em;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 80%, transparent);
+  border-radius: 6px;
+}
+.mk-num {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+  left: 1rem;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--mk-accent);
+}
+.mk-model {
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  right: 0.9rem;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 70%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--mk-ink);
+}
+
+/* tekst */
+.mk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.mk-body h3 {
+  margin: 0;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.mk-opis {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--mk-muted);
+}
+.mk-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+.mk-specs div {
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--boja-bela) 5%, transparent);
+}
+.mk-specs dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mk-muted);
+}
+.mk-specs dd {
+  margin: 0.15rem 0 0;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.mk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-tags li {
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--mk-muted);
+}
+.mk-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: auto;
+  align-self: flex-start;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--mk-accent);
+  text-decoration: none;
+}
+.mk-cta span {
+  transition: transform 0.25s ease;
+}
+.mk-card:hover .mk-cta span,
+.mk-cta:focus-visible span {
+  transform: translateX(5px);
+}
+.mk-cta:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- ulazak kartica ---------- */
+.mk-card {
+  opacity: 0;
+  translate: 0 40px;
+}
+.mk-section.is-visible .mk-card {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.7s ease calc(var(--i) * 90ms),
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 90ms),
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
+  .mk-section,
+  .mk-section.mk-reverse {
+    grid-template-columns: 1fr;
+  }
+  .mk-reverse .mk-intro {
+    order: 0;
+  }
+  .mk-intro {
+    position: static;
+  }
+  .mk-grid {
+    min-height: 0;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+  .mk-media {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 640px) {
+  .mk-grid {
+    grid-template-columns: 1fr;
+  }
+  .mk-stats {
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-card,
+  .mk-section.is-visible .mk-card {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .mk-media img,
+  .mk-cta span {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   VELIKE KARTICE — dve u redu, zajedno preko cele širine ekrana (100vw).
+   (prepisuje raspored iznad; uvod je sada iznad kartica)
+   ===================================================================== */
+.mk-section,
+.mk-section.mk-reverse {
+  display: block;
+  min-height: 0;
+  padding: var(--mk-padY) 0;
+}
+.mk-section .mk-intro {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 8rem);
+  align-items: end;
+  padding: 0 var(--mk-pad);
+  margin-bottom: clamp(2.5rem, 6vh, 5rem);
+}
+.mk-section .mk-intro .mk-kicker {
+  grid-column: 1 / -1;
+}
+.mk-section .mk-intro h2 {
+  grid-row: 2 / span 2;
+  margin-bottom: 0;
+  font-size: clamp(2.6rem, 7vw, 8rem);
+}
+.mk-section .mk-intro > p {
+  max-width: 42ch;
+  margin-bottom: 1.5rem;
+}
+
+.mk-section .mk-grid {
+  --mk-gap: clamp(6px, 0.8vw, 14px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  gap: var(--mk-gap);
+  min-height: 0;
+  padding: 0 var(--mk-gap);
+}
+/* neparan broj kartica: poslednja ide preko cele širine */
+.mk-section .mk-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.mk-section .mk-card:last-child:nth-child(odd) .mk-media {
+  aspect-ratio: 21 / 8;
+}
+
+.mk-section .mk-card {
+  border-radius: 14px;
+}
+.mk-section .mk-media {
+  flex: none;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+.mk-section .mk-num {
+  top: clamp(1rem, 2vw, 2rem);
+  left: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(1.6rem, 3.4vw, 3.6rem);
+  line-height: 1;
+}
+.mk-section .mk-model {
+  top: clamp(1rem, 2vw, 2rem);
+  right: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(0.8rem, 1.1vw, 1.1rem);
+  padding: 0.5em 1em;
+}
+.mk-section .mk-body {
+  flex: 1;
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  padding: clamp(1.5rem, 3vw, 3.25rem);
+}
+.mk-section .mk-body h3 {
+  font-size: clamp(1.5rem, 2.8vw, 3.2rem);
+}
+.mk-section .mk-opis {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+}
+.mk-section .mk-specs {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+.mk-section .mk-specs div {
+  padding: 0.9rem 1.1rem;
+}
+.mk-section .mk-specs dt {
+  font-size: 0.75rem;
+}
+.mk-section .mk-specs dd {
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+}
+.mk-section .mk-tags li {
+  font-size: 0.85rem;
+  padding: 0.4em 0.95em;
+}
+.mk-section .mk-cta {
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+}
+
+@media (max-width: 1024px) {
+  .mk-section .mk-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mk-section .mk-intro h2 {
+    grid-row: auto;
+    margin-bottom: 0.5em;
+  }
+  .mk-section .mk-card:last-child:nth-child(odd) .mk-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .mk-section .mk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mk-section .mk-card:last-child:nth-child(odd) .mk-media,
+  .mk-section .mk-media {
+    aspect-ratio: 4 / 3;
+  }
+}

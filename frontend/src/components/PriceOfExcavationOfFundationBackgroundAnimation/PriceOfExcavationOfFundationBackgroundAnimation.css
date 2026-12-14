@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+/* Platno za animaciju: zauzima ceo roditeljski element */
+.price-of-excavation-of-fundation-background-animation {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none; /* klikovi prolaze do teksta i dugmadi */
+}
+
+.price-of-excavation-of-fundation-background-animation canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Kote i brojač koji prate 3D scenu */
+.pefba-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  will-change: transform, opacity;
+}
+
+.pefba-label--dim {
+  padding: 6px 14px;
+  border: 2px solid var(--boja-crna);
+  background: var(--boja-bela);
+  color: var(--boja-crna);
+  font-size: 18px;
+}
+
+.pefba-label--volume {
+  padding: 10px 18px;
+  background: var(--boja-crna);
+  color: var(--boja-zuta);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 6px 6px 0 var(--boja-zuta);
+}
+
+@media (max-width: 700px) {
+  .pefba-label--dim {
+    font-size: 12px;
+  }
+
+  .pefba-label--volume {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,192 @@
+.flh-cta {
+  background: var(--flh-y);
+  color: var(--flh-ink);
+}
+.flh-cta-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-height: min(86vh, 820px);
+}
+.flh-cta-copy {
+  align-self: center;
+  padding: clamp(80px, 10vw, 140px) var(--flh-gutter);
+  padding-right: clamp(24px, 5vw, 80px);
+  max-width: calc(var(--flh-max) / 2 + var(--flh-gutter));
+  margin-left: auto;
+  width: 100%;
+}
+.flh-cta .flh-eyebrow {
+  color: color-mix(in srgb, var(--boja-crna) 70%, transparent);
+}
+.flh-cta .flh-eyebrow::before {
+  background: var(--flh-ink);
+}
+.flh-cta-title {
+  margin: 20px 0 0;
+  font: 900 clamp(64px, 9.5vw, 156px) / 0.82 var(--flh-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.flh-cta-lead {
+  margin: 28px 0 0;
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--boja-crna) 80%, transparent);
+}
+.flh-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+.flh-cta-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--flh-ink);
+  text-decoration: none;
+}
+.flh-cta-phone .ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  box-shadow: inset 0 0 0 2px var(--flh-ink);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.flh-cta-phone:hover .ico {
+  background: var(--flh-ink);
+  color: var(--flh-y);
+}
+.flh-cta-phone small {
+  display: block;
+  font: 500 11px/1 var(--flh-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.flh-cta-phone b {
+  display: block;
+  margin-top: 6px;
+  font: 900 30px/1 var(--flh-display);
+}
+.flh-cta-phone:focus-visible {
+  outline: 3px solid var(--flh-ink);
+  outline-offset: 4px;
+}
+.flh-cta-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  min-height: 360px;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+.flh-cta-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* povezane stranice */
+.flh-cta-links {
+  background: var(--flh-ink);
+  padding-inline: var(--flh-gutter);
+}
+.flh-cta-links ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: var(--flh-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.flh-cta-links li + li {
+  border-left: 1px solid var(--flh-line-d);
+}
+.flh-cta-links a {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 32px 22px 36px;
+  color: var(--flh-paper);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.flh-cta-links small {
+  font: 500 10.5px/1 var(--flh-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flh-muted-d);
+}
+.flh-cta-links b {
+  font: 800 22px/1 var(--flh-display);
+  text-transform: uppercase;
+}
+.flh-cta-links svg {
+  color: var(--flh-y);
+  transition: transform 0.2s;
+}
+.flh-cta-links a:hover {
+  background: var(--flh-ink-2);
+}
+.flh-cta-links a:hover svg {
+  transform: translateX(6px);
+}
+.flh-cta-links a:focus-visible {
+  outline: 3px solid var(--flh-y);
+  outline-offset: -3px;
+}
+
+@media (max-width: 1100px) {
+  .flh-cta-links ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flh-cta-links li:nth-child(4) {
+    border-left: 0;
+  }
+  .flh-cta-links li:nth-child(n + 4) {
+    border-top: 1px solid var(--flh-line-d);
+  }
+}
+@media (max-width: 900px) {
+  .flh-cta-main {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .flh-cta-copy {
+    max-width: none;
+    padding-bottom: 56px;
+  }
+  .flh-cta-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@media (max-width: 560px) {
+  .flh-cta-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flh-cta-links li:nth-child(n) {
+    border-left: 0;
+    border-top: 1px solid var(--flh-line-d);
+  }
+  .flh-cta-links li:nth-child(even) {
+    border-left: 1px solid var(--flh-line-d);
+  }
+  .flh-cta-links a {
+    padding: 22px 16px 24px;
+  }
+  .flh-cta-links b {
+    font-size: 19px;
+  }
+}

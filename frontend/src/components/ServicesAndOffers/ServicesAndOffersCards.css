@@ -1,0 +1,589 @@
+/* Isti font i boje kao ostatak sajta.
+   Ako Unbounded već učitavaš negde drugde, ovaj @import možeš obrisati. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&display=swap");
+
+.us {
+  --bg: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --card-2: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --line: color-mix(in srgb, var(--boja-bela) 10%, transparent);
+  --line-2: color-mix(in srgb, var(--boja-bela) 20%, transparent);
+  --text: var(--boja-bela);
+  --muted: color-mix(in srgb, var(--boja-bela) 62%, transparent);
+  --accent: var(--boja-zuta);
+  --display: "Unbounded", system-ui, sans-serif;
+  --gutter: clamp(0.75rem, 1.4vw, 1.25rem);
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(4rem, 10vh, 7rem) var(--gutter);
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+.us *,
+.us *::before,
+.us *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- naslov ---------- */
+.us-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  padding: 0 clamp(0.25rem, 2.5vw, 2.5rem);
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+}
+.us-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.us-kicker::before {
+  content: "";
+  width: 2.5em;
+  height: 2px;
+  background: currentColor;
+}
+.us-head h2 {
+  margin: 0.45em 0 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.us-head h2 span {
+  display: block;
+  color: var(--accent);
+}
+.us-head p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- filter traka (lepi se za vrh) ---------- */
+.us-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 var(--gutter);
+  padding: 0.75rem clamp(0.25rem, 2.5vw, 2.5rem);
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.us-filters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.us-filters::-webkit-scrollbar {
+  display: none;
+}
+.us-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  padding: 0.62rem 0.75rem 0.62rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.us-chip span {
+  min-width: 1.6rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-bela) 8%, transparent);
+  font-family: var(--display);
+  font-size: 0.7rem;
+  text-align: center;
+}
+.us-chip:hover {
+  border-color: var(--line-2);
+}
+.us-chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+.us-chip.is-on span {
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 15%, transparent);
+}
+.us-chip:focus-visible,
+.us-seg button:focus-visible,
+.us-global button:focus-visible,
+.us-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.us-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.us-global {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+.us-global > span {
+  margin-right: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.us-global button {
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.us-global button.is-on {
+  background: color-mix(in srgb, var(--boja-zuta) 16%, transparent);
+  color: var(--accent);
+}
+.us-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+.us-search:focus-within {
+  border-color: var(--accent);
+}
+.us-search svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.us-search input {
+  width: 13rem;
+  padding: 0.68rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+.us-search input::placeholder {
+  color: color-mix(in srgb, var(--boja-bela) 40%, transparent);
+}
+
+/* ---------- mreža: 3 u redu, red = 80vh ---------- */
+.us-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 80vh;
+  grid-auto-rows: 80svh;
+  gap: var(--gutter);
+}
+
+/* ---------- kartica ---------- */
+.us-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.8s ease var(--d),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.us-card.is-in {
+  opacity: 1;
+  transform: none;
+}
+.us-card:hover {
+  border-color: color-mix(in srgb, var(--boja-zuta) 45%, transparent);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--boja-crna) 90%, transparent);
+}
+
+/* slika */
+.us-media {
+  position: relative;
+  flex: 1 1 46%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--boja-crna);
+}
+.us-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.us-card:hover .us-media img {
+  transform: scale(1.08);
+}
+.us-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--boja-crna) 25%, transparent) 0%,
+    transparent 30%,
+    transparent 55%,
+    var(--card) 100%
+  );
+  pointer-events: none;
+}
+/* dok nema slike */
+.us-ph {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 70% 30%,
+      color-mix(in srgb, var(--boja-zuta) 16%, transparent),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--boja-zuta) 7%, transparent) 0 2px,
+      transparent 2px 22px
+    ),
+    linear-gradient(160deg, color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela)), color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)));
+}
+.us-big-num {
+  position: absolute;
+  z-index: 1;
+  right: 1.1rem;
+  bottom: -0.15em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(5rem, 9vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--boja-zuta) 35%, transparent);
+  transition: -webkit-text-stroke-color 0.4s;
+  pointer-events: none;
+}
+.us-card:hover .us-big-num {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--boja-zuta) 70%, transparent);
+}
+.us-cat {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 72%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* tekst */
+.us-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.4vh, 1rem);
+  padding: 0.25rem clamp(1.1rem, 1.6vw, 1.6rem) clamp(1.1rem, 1.6vw, 1.5rem);
+}
+.us-body h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.us-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* mali / srednji / veliki */
+.us-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-2);
+  isolation: isolate;
+}
+.us-seg button {
+  position: relative;
+  z-index: 1;
+  padding: 0.6rem 0.3rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.us-seg button.is-on {
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+.us-seg-pill {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--boja-zuta) 55%, transparent);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.us-specs {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  animation: usSwap 0.45s ease both;
+}
+@keyframes usSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.us-specs div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+.us-specs dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-bela) 45%, transparent);
+  padding-top: 0.12rem;
+}
+.us-specs dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.us-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+.us-price-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-bela) 45%, transparent);
+}
+.us-price strong {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.45vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.us-price small {
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.us-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  flex: none;
+  padding: 0.85em 1.25em;
+  border-radius: 999px;
+  background: var(--text);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.us-cta span {
+  transition: transform 0.25s;
+}
+.us-card:hover .us-cta {
+  background: var(--accent);
+}
+.us-cta:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- prazno + napomena ---------- */
+.us-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 18vh 1rem;
+  text-align: center;
+  border: 1px dashed var(--line-2);
+  border-radius: 24px;
+}
+.us-empty strong {
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+.us-empty span {
+  color: var(--muted);
+}
+.us-empty button {
+  margin-top: 0.75rem;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.us-note {
+  max-width: 70ch;
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+  color: color-mix(in srgb, var(--boja-bela) 50%, transparent);
+}
+
+/* ---------- tablet: 2 u redu ---------- */
+@media (max-width: 1100px) {
+  .us-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .us-toolbar {
+    position: static;
+  }
+}
+/* ---------- telefon: 1 u redu ---------- */
+@media (max-width: 680px) {
+  .us-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .us-card {
+    min-height: 78svh;
+  }
+  .us-media {
+    flex: 1 1 auto;
+    min-height: 220px;
+  }
+  .us-tools,
+  .us-search,
+  .us-search input {
+    width: 100%;
+  }
+  .us-global {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+/* niski ekrani: kartica ostaje čitljiva */
+@media (max-height: 720px) and (min-width: 681px) {
+  .us-grid {
+    grid-auto-rows: minmax(560px, 80vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .us-card,
+  .us-card.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .us-seg-pill,
+  .us-media img,
+  .us-specs {
+    transition: none;
+    animation: none;
+  }
+}

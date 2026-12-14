@@ -1,0 +1,134 @@
+.hm-area {
+  background:
+    radial-gradient(60% 70% at 85% 50%, color-mix(in srgb, var(--boja-zuta) 9%, transparent), transparent 60%),
+    var(--hm-bg);
+}
+.hm-area-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.hm-area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  list-style: none;
+}
+.hm-area-list li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-bela) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--boja-bela) 16%, transparent);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--boja-bela);
+  transition: background-color 0.2s;
+}
+.hm-area-list li:hover {
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+}
+.hm-area-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* radar */
+.hm-area-radar {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.hm-area-radar .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--boja-bela) 28%, transparent);
+}
+.hm-area-radar .r1 {
+  inset: 30%;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--boja-zuta) 75%, transparent);
+  background: color-mix(in srgb, var(--boja-zuta) 8%, transparent);
+}
+.hm-area-radar .r2 {
+  inset: 15%;
+}
+.hm-area-radar .r3 {
+  inset: 0;
+}
+.hm-area-radar .ring em {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hm-bg);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--boja-bela) 75%, transparent);
+}
+.hm-area-radar .r1 em {
+  color: var(--boja-crna);
+  background: var(--hm-acc);
+}
+.hm-area-radar .sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--boja-zuta) 30%, transparent), transparent 22%);
+  animation: hm-sweep 6s linear infinite;
+}
+@keyframes hm-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hm-area-radar .core {
+  position: absolute;
+  inset: 43%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 800;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--boja-zuta) 18%, transparent);
+}
+.hm-area-radar .dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hm-acc);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--boja-zuta) 22%, transparent);
+}
+.hm-area-radar .d1 { left: 24%; top: 34%; }
+.hm-area-radar .d2 { left: 70%; top: 26%; }
+.hm-area-radar .d3 { left: 76%; top: 64%; }
+.hm-area-radar .d4 { left: 30%; top: 74%; }
+.hm-area-radar .d5 { left: 52%; top: 12%; }
+
+@media (max-width: 900px) {
+  .hm-area-grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-area-radar {
+    width: min(100%, 340px);
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-area-radar .sweep {
+    animation: none;
+  }
+}

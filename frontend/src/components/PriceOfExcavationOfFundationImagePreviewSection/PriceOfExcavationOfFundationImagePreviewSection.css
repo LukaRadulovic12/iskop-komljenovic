@@ -1,0 +1,95 @@
+#price-of-excavation-of-fundation-image-preview-section-container {
+    width: 100%;
+    height: 160vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+#price-of-excavation-of-fundation-image-preview-section-text-container {
+    text-align: center;
+}
+#price-of-excavation-of-fundation-image-preview-section-text-container h2 {
+    font-size: 7rem;
+    font-family: "Unbounded", sans-serif;
+}
+#price-of-excavation-of-fundation-image-preview-section-text-container p {
+    font-size: 4rem;
+    font-family: "Unbounded", sans-serif;
+}
+#price-of-excavation-of-fundation-image-preview-section-video-container {
+    width: 100%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#price-of-excavation-of-fundation-image-preview-section-video-container video{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: cover;
+}
+#price-of-excavation-of-fundation-image-preview-section-content-container {
+    width: 100%;
+    height: 30vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#price-of-excavation-of-fundation-image-preview-section-content-container button {
+    background-color: var(--boja-zuta);
+    border: none;
+    cursor: pointer;
+}
+
+#price-of-excavation-of-fundation-image-preview-section-content-container button:hover {
+    background-color: var(--boja-zuta);
+}
+
+/* ---------- RESPONSIVE (dodato) ----------
+   Naslov i tekst se smanjuju sa ekranom (na velikom ekranu ostaju skoro isti),
+   a dugmad prelaze u više redova umesto da izlaze van ekrana. */
+#price-of-excavation-of-fundation-image-preview-section-text-container {
+    padding-inline: 16px;
+}
+#price-of-excavation-of-fundation-image-preview-section-text-container h2 {
+    font-size: clamp(2rem, 7.5vw, 7rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+#price-of-excavation-of-fundation-image-preview-section-text-container p {
+    font-size: clamp(1.05rem, 3.4vw, 4rem);
+    margin-top: 0.4em;
+}
+#price-of-excavation-of-fundation-image-preview-section-content-container {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
+}
+#price-of-excavation-of-fundation-image-preview-section-content-container button {
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+#price-of-excavation-of-fundation-image-preview-section-content-container button h2 {
+    font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+}
+
+@media (max-width: 1100px) {
+    #price-of-excavation-of-fundation-image-preview-section-container {
+        height: auto;
+        gap: 24px;
+        padding-block: 40px;
+    }
+    #price-of-excavation-of-fundation-image-preview-section-video-container,
+    #price-of-excavation-of-fundation-image-preview-section-video-container video {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+    #price-of-excavation-of-fundation-image-preview-section-content-container {
+        height: auto;
+    }
+}

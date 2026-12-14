@@ -1,0 +1,68 @@
+.flh-tk {
+  position: relative;
+  overflow: hidden;
+  background: var(--flh-y);
+  color: var(--flh-ink);
+  border-block: 3px solid var(--flh-ink);
+}
+.flh-tk::before,
+.flh-tk::after {
+  /* kose crne pruge na krajevima, kao traka upozorenja */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(28px, 5vw, 72px);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--flh-ink) 0 10px,
+    var(--flh-y) 10px 20px
+  );
+}
+.flh-tk::before {
+  left: 0;
+}
+.flh-tk::after {
+  right: 0;
+}
+.flh-tk-move {
+  display: flex;
+  width: max-content;
+  animation: flh-tk 42s linear infinite;
+}
+.flh-tk:hover .flh-tk-move {
+  animation-play-state: paused;
+}
+.flh-tk-row {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flh-tk-row li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 0 18px 28px;
+  font: 900 clamp(22px, 2.4vw, 34px) / 1 var(--flh-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.flh-tk-row li::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--flh-ink);
+  transform: rotate(45deg);
+}
+@keyframes flh-tk {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flh-tk-move {
+    animation: none;
+  }
+}

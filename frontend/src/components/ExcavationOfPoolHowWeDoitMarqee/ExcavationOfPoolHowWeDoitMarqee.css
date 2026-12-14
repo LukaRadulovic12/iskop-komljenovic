@@ -1,0 +1,52 @@
+#excavation-of-pool-how-we-doit-marqee-container {
+  overflow: hidden;
+  width: 100%;
+  height: 8vh;
+  white-space: nowrap;
+  background-color: var(--boja-zuta);
+  display: flex;
+  align-items: center;
+  transform: rotate(-5deg);
+}
+
+#excavation-of-pool-how-we-doit-marqee-container-2 {
+  display: flex; /* Stavlja sve h2 elemente jedan pored drugog */
+  width: max-content; /* Dozvoljava traci da bude šira od ekrana */
+  animation: 25s linear infinite marquee; /* 25s je normalna brzina za čitanje */
+}
+
+#excavation-of-pool-how-we-doit-marqee-container-2 h2 {
+  font-size: 4rem;
+  margin: 0;
+  padding-right: 60px; /* Razmak između ponavljanja teksta */
+}
+
+/* Kretanje udesno (odmah preko celog ekrana) */
+@keyframes marquee {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* ---------- Responsive (desktop ostaje isti) ---------- */
+@media (max-width: 1024px) {
+  #excavation-of-pool-how-we-doit-marqee-container-2 h2 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 700px) {
+  #excavation-of-pool-how-we-doit-marqee-container {
+    height: auto;
+    padding: 0.8rem 0;
+    width: 110%;
+    margin-left: -5%; /* zbog rotacije, da traka ide od ivice do ivice */
+  }
+  #excavation-of-pool-how-we-doit-marqee-container-2 h2 {
+    font-size: 1.5rem;
+    padding-right: 30px;
+  }
+}

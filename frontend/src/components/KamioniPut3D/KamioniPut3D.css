@@ -1,0 +1,39 @@
+/* Hero preko celog ekrana: 3D scena u pozadini, tekst preko nje */
+.hero-section-services-and-offers-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh; /* na telefonu ne beži ispod adres-bara */
+  margin-left: calc(
+    50% - 50vw
+  ); /* razvuče se do ivica i kad je unutar kontejnera */
+  overflow: hidden;
+  background: color-mix(in srgb, var(--boja-crna) 5%, var(--boja-bela));
+}
+
+.hero-section-services-and-offers-3d {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.hero-section-services-and-offers-3d:active {
+  cursor: grabbing;
+}
+.hero-section-services-and-offers-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Telefon: tekst gore preko scene, uži okvir */
+@media (max-width: 700px) {
+  #hero-section-services-and-offers-text-container {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    padding: 18px 20px;
+  }
+}
+
+/* html, body { overflow-x: hidden } je u src/index.css (globalno) */

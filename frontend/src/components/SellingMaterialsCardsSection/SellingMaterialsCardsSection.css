@@ -1,0 +1,441 @@
+/* Fontovi: ovaj red MORA da bude prvi u fajlu. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   Sekcija: Materijali koje prodajemo — crno / žuto
+   ========================================================= */
+
+.smp {
+  --smp-black: var(--boja-crna);
+  --smp-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --smp-line: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --smp-yellow: var(--boja-zuta);
+  --smp-yellow-dark: var(--boja-zuta-tamna);
+  --smp-white: var(--boja-bela);
+  --smp-muted: color-mix(in srgb, var(--boja-crna) 35%, var(--boja-bela));
+  --smp-radius: 24px;
+  --smp-display: "Unbounded", "Arial var(--boja-crna)", sans-serif;
+  --smp-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  position: relative;
+  background: var(--smp-black);
+  color: var(--smp-white);
+  font-family: var(--smp-body);
+  padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 80px);
+  overflow: hidden;
+}
+
+.smp *,
+.smp *::before,
+.smp *::after {
+  box-sizing: border-box;
+}
+
+/* Građevinska traka na vrhu sekcije */
+.smp-top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--smp-yellow) 0 22px,
+    var(--smp-black) 22px 44px
+  );
+}
+
+.smp-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 80px);
+}
+
+/* =========================================================
+   Naslov sekcije
+   ========================================================= */
+
+.smp-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 40px;
+}
+
+.smp-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.smp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  font-family: var(--smp-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--smp-yellow);
+}
+
+.smp-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 4px;
+  background: var(--smp-yellow);
+}
+
+.smp-header h2 {
+  margin: 0;
+  font-family: var(--smp-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.smp-header h2 span {
+  color: var(--smp-yellow);
+}
+
+.smp-header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-left: 28px;
+  border-left: 4px solid var(--smp-yellow);
+}
+
+.smp-header-side p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--smp-muted);
+}
+
+.smp-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--smp-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--smp-white);
+  text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--smp-yellow);
+}
+
+.smp-header-link:hover {
+  color: var(--smp-yellow);
+}
+
+/* =========================================================
+   Grid: 2 velike kartice u redu
+   ========================================================= */
+
+.smp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+
+/* =========================================================
+   Kartica
+   ========================================================= */
+
+.smp-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--smp-card);
+  border: 2px solid var(--smp-line);
+  border-radius: var(--smp-radius);
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.smp-card:hover {
+  border-color: var(--smp-yellow);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--boja-crna) 60%, transparent);
+}
+
+/* ---------- Slika sa naslovom preko nje ---------- */
+
+.smp-card-media {
+  position: relative;
+  height: clamp(320px, 34vw, 480px);
+  background: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  overflow: hidden;
+}
+
+.smp-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.smp-card:hover .smp-card-media img {
+  transform: scale(1.06);
+}
+
+/* Tamni prelaz pri dnu da se naslov uvek čita */
+.smp-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--boja-crna) 35%, transparent) 0%,
+    transparent 30%,
+    transparent 45%,
+    color-mix(in srgb, var(--boja-crna) 88%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.smp-card-number {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: var(--smp-yellow);
+  color: var(--smp-black);
+  font-family: var(--smp-display);
+  font-weight: 900;
+  font-size: 1.7rem;
+}
+
+.smp-card-fraction {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 24px;
+  max-width: calc(100% - 140px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-crna) 85%, transparent);
+  border: 1.5px solid var(--smp-yellow);
+  color: var(--smp-yellow);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.smp-card-title {
+  position: absolute;
+  z-index: 2;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  margin: 0;
+  font-family: var(--smp-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--smp-white);
+  overflow-wrap: break-word;
+}
+
+/* ---------- Crno-žuta traka ispod slike ---------- */
+
+.smp-card-stripe {
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--smp-yellow) 0 16px,
+    var(--smp-black) 16px 32px
+  );
+}
+
+/* ---------- Telo kartice ---------- */
+
+.smp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex-grow: 1;
+  padding: clamp(28px, 3vw, 40px);
+}
+
+.smp-card-description {
+  margin: 0;
+  flex-grow: 1;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--smp-muted);
+}
+
+.smp-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--smp-line);
+}
+
+.smp-card-price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.smp-card-price-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--smp-muted);
+}
+
+.smp-card-price-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--smp-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  line-height: 1;
+  color: var(--smp-yellow);
+}
+
+.smp-card-price-value small {
+  font-family: var(--smp-body);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--smp-muted);
+}
+
+/* ---------- Dugme ---------- */
+
+.smp-card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 30px;
+  border-radius: 12px;
+  background: var(--smp-yellow);
+  color: var(--smp-black);
+  font-family: var(--smp-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.smp-card-button:hover {
+  background: var(--smp-white);
+  color: var(--smp-black);
+}
+
+.smp-card-button-icon {
+  transition: transform 0.2s ease;
+}
+
+.smp-card-button:hover .smp-card-button-icon,
+.smp-header-link:hover .smp-card-button-icon {
+  transform: translateX(4px);
+}
+
+.smp-card-button:focus-visible,
+.smp-header-link:focus-visible {
+  outline: 3px solid var(--smp-yellow);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   Tablet i telefon
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .smp-header {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .smp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smp-card-media {
+    height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .smp-card-media {
+    height: 300px;
+  }
+
+  .smp-card-number {
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+    top: 16px;
+    left: 16px;
+  }
+
+  .smp-card-fraction {
+    top: 16px;
+    right: 16px;
+    max-width: calc(100% - 100px);
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+
+  .smp-card-title {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+  }
+
+  .smp-card-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smp-card,
+  .smp-card-media img,
+  .smp-card-button-icon {
+    transition: none;
+  }
+
+  .smp-card:hover,
+  .smp-card:hover .smp-card-media img {
+    transform: none;
+  }
+}

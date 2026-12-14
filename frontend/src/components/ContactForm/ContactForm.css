@@ -1,0 +1,437 @@
+/* ===== Kontakt forma – Iskop Komljenović ===== */
+.kf {
+  --zuta: var(--boja-zuta);
+  --zuta-tamna: var(--boja-zuta-tamna);
+  --crna: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --siva: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --tekst: var(--boja-bela);
+  --mutno: color-mix(in srgb, var(--boja-crna) 30%, var(--boja-bela));
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      color-mix(in srgb, var(--boja-zuta) 8%, transparent),
+      transparent 40%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 39px,
+      color-mix(in srgb, var(--boja-bela) 3%, transparent) 39px 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 39px,
+      color-mix(in srgb, var(--boja-bela) 3%, transparent) 39px 40px
+    ),
+    var(--crna);
+  color: var(--tekst);
+  overflow: hidden;
+  font-family: inherit;
+}
+.kf *,
+.kf *::before,
+.kf *::after {
+  box-sizing: border-box;
+}
+
+/* traka upozorenja */
+.kf-traka {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--zuta) 0 22px,
+    var(--crna) 22px 44px
+  );
+  animation: kf-traka 1.6s linear infinite;
+  background-size: 62.2px 100%;
+}
+@keyframes kf-traka {
+  to {
+    background-position: 62.2px 0;
+  }
+}
+
+.kf-telo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+/* ---------- levo ---------- */
+.kf-oznaka {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--zuta);
+  color: var(--crna);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.kf-naslov {
+  margin: 18px 0 16px;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+.kf-naslov span {
+  display: block;
+  color: var(--zuta);
+}
+.kf-podnaslov {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--mutno);
+  max-width: 440px;
+}
+
+.kf-prednosti {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.kf-prednosti li {
+  position: relative;
+  padding-left: 34px;
+  font-weight: 600;
+}
+.kf-prednosti li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--zuta);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.kf-poziv {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px 14px 16px;
+  border: 2px solid var(--zuta);
+  color: var(--tekst);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.kf-poziv svg {
+  color: var(--zuta);
+  flex: none;
+  transition: color 0.2s;
+}
+.kf-poziv small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mutno);
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.kf-poziv:hover {
+  background: var(--zuta);
+  color: var(--crna);
+  transform: translateY(-2px);
+}
+.kf-poziv:hover svg,
+.kf-poziv:hover small {
+  color: var(--crna);
+}
+
+/* ---------- kartica sa formom ---------- */
+.kf-kartica {
+  position: relative;
+  background: var(--boja-bela);
+  color: var(--crna);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: 14px 14px 0 var(--zuta);
+}
+.kf-forma {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* izbor usluge – čipovi */
+.kf-usluge {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.kf-usluge legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.kf-cipovi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kf-cip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    transform 0.15s;
+}
+.kf-cip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.kf-cip:hover {
+  border-color: var(--crna);
+}
+.kf-cip.aktivan {
+  background: var(--crna);
+  border-color: var(--crna);
+  color: var(--zuta);
+}
+.kf-cip:has(input:focus-visible) {
+  outline: 3px solid var(--zuta);
+  outline-offset: 2px;
+}
+
+/* polja sa „plutajućim“ natpisom */
+.kf-red {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.kf-polje {
+  position: relative;
+}
+.kf-polje input,
+.kf-polje textarea {
+  width: 100%;
+  min-height: 58px;
+  padding: 24px 14px 8px;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+  background: var(--boja-bela);
+  font: inherit;
+  font-size: 16px;
+  color: var(--crna);
+  border-radius: 0;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.kf-polje textarea {
+  resize: vertical;
+  min-height: 120px;
+  padding-top: 28px;
+}
+.kf-polje label {
+  position: absolute;
+  left: 14px;
+  top: 19px;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--boja-crna) 60%, var(--boja-bela));
+  pointer-events: none;
+  transition:
+    top 0.18s,
+    font-size 0.18s,
+    color 0.18s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 28px);
+}
+.kf-polje input:focus,
+.kf-polje textarea:focus {
+  outline: none;
+  border-bottom-color: var(--zuta);
+  background: var(--boja-bela);
+}
+.kf-polje input:focus + label,
+.kf-polje input:not(:placeholder-shown) + label,
+.kf-polje textarea:focus + label,
+.kf-polje textarea:not(:placeholder-shown) + label {
+  top: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--crna);
+}
+
+/* dugme */
+.kf-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 28px;
+  border: 0;
+  background: var(--zuta);
+  color: var(--crna);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--zuta-tamna);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.kf-dugme:hover {
+  background: var(--boja-zuta);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--zuta-tamna);
+}
+.kf-dugme:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--zuta-tamna);
+}
+.kf-dugme:focus-visible {
+  outline: 3px solid var(--crna);
+  outline-offset: 3px;
+}
+.kf-dugme:disabled {
+  cursor: wait;
+  opacity: 0.85;
+  transform: none;
+}
+.kf-strelica {
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+.kf-dugme:hover .kf-strelica {
+  transform: translateX(5px);
+}
+.kf-spiner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 25%, transparent);
+  border-top-color: var(--crna);
+  border-radius: 50%;
+  animation: kf-vrti 0.7s linear infinite;
+}
+@keyframes kf-vrti {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kf-napomena {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--boja-crna) 60%, var(--boja-bela));
+  text-align: center;
+}
+.kf-greska {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--boja-bela);
+  border-left: 4px solid var(--boja-braon);
+  color: var(--boja-braon);
+  font-weight: 600;
+}
+
+/* uspeh */
+.kf-uspeh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 0;
+  animation: kf-pojava 0.4s ease-out;
+}
+.kf-uspeh-ikona {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  background: var(--zuta);
+  font-size: 36px;
+  font-weight: 900;
+  border-radius: 50%;
+}
+.kf-uspeh h3 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+.kf-uspeh p {
+  margin: 0 0 12px;
+  color: color-mix(in srgb, var(--boja-crna) 70%, var(--boja-bela));
+}
+@keyframes kf-pojava {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* honeypot */
+.kf-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 860px) {
+  .kf-telo {
+    grid-template-columns: 1fr;
+  }
+  .kf-kartica {
+    box-shadow: 8px 8px 0 var(--zuta);
+  }
+}
+@media (max-width: 520px) {
+  .kf-red {
+    grid-template-columns: 1fr;
+  }
+  .kf-poziv {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-traka,
+  .kf-spiner,
+  .kf-uspeh {
+    animation: none;
+  }
+}

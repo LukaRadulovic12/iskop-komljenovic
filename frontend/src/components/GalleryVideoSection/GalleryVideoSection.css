@@ -1,0 +1,142 @@
+/* Snimci sa terena — Galerija (prefiks .gv) */
+.gv {
+  --gv-bg: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --gv-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --gv-text: var(--boja-bela);
+  --gv-muted: color-mix(in srgb, var(--boja-bela) 62%, transparent);
+  --gv-yellow: var(--boja-zuta);
+  background: var(--gv-bg);
+  color: var(--gv-text);
+  padding: clamp(24px, 4vh, 48px) clamp(16px, 4vw, 64px) clamp(72px, 12vh, 140px);
+}
+
+.gv-header {
+  max-width: 1400px;
+  margin: 0 auto clamp(28px, 4vh, 44px);
+  border-top: 1px solid color-mix(in srgb, var(--boja-bela) 12%, transparent);
+  padding-top: clamp(40px, 7vh, 80px);
+}
+.gv-eyebrow {
+  display: inline-block;
+  color: var(--gv-yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.gv-header h2 {
+  margin: 0 0 12px;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 3.4rem);
+  line-height: 1.1;
+}
+.gv-header p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--gv-muted);
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.gv-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+}
+@media (max-width: 1000px) {
+  .gv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .gv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.gv-card {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gv-card.is-visible { opacity: 1; transform: none; }
+
+.gv-media {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--gv-card);
+}
+.gv-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.gv-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gv-yellow);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  cursor: pointer;
+  transition: opacity 0.25s, scale 0.25s;
+}
+.gv-play svg { margin-left: 3px; }
+.gv-card.is-playing .gv-play { opacity: 0; scale: 0.8; pointer-events: none; }
+
+.gv-sound {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 72%, transparent);
+  color: var(--boja-bela);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.gv-sound:hover,
+.gv-sound[aria-pressed="true"] { background: var(--gv-yellow); color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)); }
+
+.gv-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 72%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gv-card figcaption {
+  margin-top: 10px;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.gv-play:focus-visible,
+.gv-sound:focus-visible {
+  outline: 3px solid var(--gv-yellow);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-card { opacity: 1; transform: none; transition: none; }
+}

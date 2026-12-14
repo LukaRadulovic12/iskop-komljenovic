@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Iskop Komljenović: žuto „K“ na crnom, sa linijom tla -->
+  <rect width="64" height="64" rx="14" fill="#0b0b0c"/>
+  <path fill="#ffcc00" d="M14 11h10v17l13-17h12L34.5 29.5 50 47H37.5L24 31.5V47H14z"/>
+  <rect x="10" y="51" width="44" height="4" rx="2" fill="#ffcc00"/>
+</svg>

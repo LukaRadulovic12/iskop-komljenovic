@@ -1,0 +1,133 @@
+/* ===== SEKCIJA ===== */
+#destroyment-of-houses-destroyment-section-container {
+  width: 100%;
+  min-height: 100vh; /* fallback za starije pregledače */
+  min-height: 100svh; /* na telefonu ne seče sadržaj ispod adresne trake */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+#destroyment-of-houses-destroyment-section-container *,
+#destroyment-of-houses-destroyment-section-container *::before,
+#destroyment-of-houses-destroyment-section-container *::after {
+  box-sizing: border-box;
+}
+
+/* ===== LEVA STRANA (naslov) ===== */
+#destroyment-of-houses-destroyment-text-section-container {
+  width: 30%;
+  min-height: 60vh; /* bilo: height — sada može da poraste ako treba */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+#destroyment-of-houses-destroyment-text-section-container h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 20px;
+  overflow-wrap: break-word;
+}
+
+/* ===== DESNA STRANA (lista) ===== */
+#destroyment-of-houses-destroyment-content-section-container {
+  width: 70%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.destroyment-of-houses-destroyment-content-card-container {
+  width: 100%;
+  min-height: 13vh; /* bilo: height 13% — tekst više ne može da ispadne iz kartice */
+  flex: 1 1 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 3px solid var(--boja-zuta);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.destroyment-of-houses-destroyment-content-card-container h2 {
+  font-size: clamp(1.75rem, 4.5vw, 5rem);
+  line-height: 1.05;
+  margin: 0 0 0.2em;
+  overflow-wrap: break-word;
+}
+
+.destroyment-of-houses-destroyment-content-card-container p {
+  font-size: clamp(1rem, 1.8vw, 2rem);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* hover samo na uređajima sa mišem — na telefonu ne ostaje "zaglavljen" posle dodira */
+@media (hover: hover) {
+  #destroyment-of-houses-destroyment-content-section-container > div:hover {
+    background-color: var(--boja-zuta);
+    color: var(--boja-bela);
+    cursor: pointer;
+  }
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+  #destroyment-of-houses-destroyment-text-section-container {
+    width: 38%;
+  }
+  #destroyment-of-houses-destroyment-content-section-container {
+    width: 62%;
+  }
+}
+
+/* ===== TELEFON: naslov iznad, lista ispod ===== */
+@media (max-width: 768px) {
+  #destroyment-of-houses-destroyment-section-container {
+    flex-direction: column;
+    min-height: auto;
+    padding: 48px 0;
+  }
+
+  #destroyment-of-houses-destroyment-text-section-container,
+  #destroyment-of-houses-destroyment-content-section-container {
+    width: 100%;
+    min-height: auto;
+  }
+
+  #destroyment-of-houses-destroyment-text-section-container {
+    padding: 0 20px 28px;
+  }
+
+  #destroyment-of-houses-destroyment-content-section-container {
+    border-top: 3px solid var(--boja-zuta);
+  }
+
+  .destroyment-of-houses-destroyment-content-card-container {
+    min-height: auto;
+    padding: 22px 16px;
+  }
+}
+
+/* ===== MALI TELEFONI ===== */
+@media (max-width: 400px) {
+  .destroyment-of-houses-destroyment-content-card-container {
+    padding: 18px 12px;
+  }
+  .destroyment-of-houses-destroyment-content-card-container h2 {
+    font-size: 1.6rem;
+  }
+}

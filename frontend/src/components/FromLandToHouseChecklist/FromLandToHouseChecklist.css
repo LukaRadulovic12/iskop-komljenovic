@@ -1,0 +1,177 @@
+.flh-ck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.flh-ck-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flh-ck-list label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  height: 100%;
+  padding: 20px 20px 22px;
+  background: var(--boja-bela);
+  box-shadow: inset 0 0 0 1px var(--flh-line);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.flh-ck-list label:hover {
+  box-shadow: inset 0 0 0 1.5px var(--flh-ink);
+}
+.flh-ck-list label.on {
+  background: var(--boja-bela);
+  box-shadow: inset 0 0 0 2px var(--flh-y);
+}
+.flh-ck-list input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.flh-ck-list .box {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  box-shadow: inset 0 0 0 2px var(--flh-ink);
+  color: transparent;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.flh-ck-list label.on .box {
+  background: var(--flh-ink);
+  color: var(--flh-y);
+}
+.flh-ck-list label.on .box svg {
+  animation: flh-ck-pop 0.3s var(--flh-ease);
+}
+@keyframes flh-ck-pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+.flh-ck-list input:focus-visible + .box {
+  outline: 3px solid var(--flh-y);
+  outline-offset: 2px;
+}
+.flh-ck-list .txt {
+  display: grid;
+  gap: 6px;
+}
+.flh-ck-list b {
+  font-size: 16.5px;
+  line-height: 1.3;
+  color: var(--flh-ink);
+}
+.flh-ck-list small {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--flh-muted);
+}
+
+/* kartica sa merom */
+.flh-ck-card {
+  position: sticky;
+  top: calc(var(--flh-nav) + 16px);
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 40px 32px 32px;
+  background: var(--flh-ink);
+  color: var(--flh-paper);
+  text-align: center;
+  border-top: 6px solid var(--flh-y);
+}
+.flh-ck-gauge {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--flh-y) calc(var(--p) * 1%),
+    color-mix(in srgb, var(--boja-bela) 12%, transparent) 0
+  );
+  transition: --p 0.5s;
+}
+.flh-ck-gauge-in {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--flh-ink);
+}
+.flh-ck-gauge b {
+  font: 900 64px/0.9 var(--flh-display);
+  color: var(--boja-bela);
+  font-variant-numeric: tabular-nums;
+}
+.flh-ck-gauge small {
+  margin-top: 6px;
+  font: 500 11px/1 var(--flh-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flh-muted-d);
+}
+.flh-ck-msg {
+  margin: 0;
+  max-width: 300px;
+  min-height: 3em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--boja-crna) 10%, var(--boja-bela));
+}
+.flh-ck-actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.flh-ck-actions .flh-btn {
+  width: 100%;
+}
+
+/* animacija mere (gde browser podržava @property) */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (max-width: 1100px) {
+  .flh-ck-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .flh-ck-grid {
+    grid-template-columns: 1fr;
+  }
+  .flh-ck-card {
+    position: relative;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flh-ck-gauge {
+    transition: none;
+  }
+  .flh-ck-list label.on .box svg {
+    animation: none;
+  }
+}

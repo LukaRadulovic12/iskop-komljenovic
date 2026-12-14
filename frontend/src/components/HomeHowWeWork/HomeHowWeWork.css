@@ -1,0 +1,120 @@
+.hm-how-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+/* linija koja spaja korake */
+.hm-how-list::before {
+  content: "";
+  position: absolute;
+  top: 31px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hm-navy) 0 12px,
+    transparent 12px 22px
+  );
+  opacity: 0.25;
+}
+.hm-how-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px;
+}
+.hm-how-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--hm-navy);
+  color: var(--boja-bela);
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 0 0 8px var(--hm-soft);
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.hm-how-list li:hover .hm-how-num {
+  background: var(--hm-red);
+  transform: scale(1.08);
+}
+.hm-how-list li:last-child .hm-how-num {
+  background: var(--hm-red);
+}
+.hm-how-when {
+  margin-top: 22px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-plava) 8%, transparent);
+  color: var(--hm-navy);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hm-how-list h3 {
+  margin-top: 16px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--hm-navy);
+}
+.hm-how-list p {
+  margin-top: 10px;
+  max-width: 280px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--hm-muted);
+}
+
+@media (max-width: 900px) {
+  .hm-how-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hm-how-list::before {
+    top: 32px;
+    bottom: 32px;
+    left: 31px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--hm-navy) 0 12px,
+      transparent 12px 22px
+    );
+  }
+  .hm-how-list li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+    text-align: left;
+    padding: 0 0 36px;
+  }
+  .hm-how-num {
+    grid-row: span 3;
+  }
+  .hm-how-when {
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .hm-how-list h3 {
+    margin-top: 10px;
+  }
+  .hm-how-list p {
+    max-width: none;
+  }
+}

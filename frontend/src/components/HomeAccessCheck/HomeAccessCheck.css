@@ -1,0 +1,328 @@
+.hm-access-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+}
+
+/* klizač širine */
+.hm-access-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px 16px;
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: var(--hm-radius);
+  background: var(--hm-card);
+  box-shadow: inset 0 0 0 1px var(--hm-line);
+}
+.hm-access-slider label {
+  font-size: 18px;
+  font-weight: 600;
+}
+.hm-access-slider output {
+  font-family: var(--hm-font);
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--hm-acc);
+  font-variant-numeric: tabular-nums;
+}
+.hm-access-slider output small {
+  font-family: var(--hm-body);
+  font-size: 0.45em;
+}
+.hm-access-slider input[type="range"] {
+  grid-column: 1 / -1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin-top: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.hm-access-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--hm-acc) var(--p),
+    color-mix(in srgb, var(--boja-bela) 14%, transparent) var(--p)
+  );
+}
+.hm-access-slider input[type="range"]::-moz-range-track {
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-bela) 14%, transparent);
+}
+.hm-access-slider input[type="range"]::-moz-range-progress {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--hm-acc);
+}
+.hm-access-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  margin-top: -12px;
+  border-radius: 10px;
+  background: var(--hm-acc);
+  border: 4px solid var(--boja-crna);
+  box-shadow: 0 0 0 2px var(--hm-acc);
+}
+.hm-access-slider input[type="range"]::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  background: var(--hm-acc);
+  border: 4px solid var(--boja-crna);
+}
+.hm-access-scale {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 22px;
+  font-family: var(--hm-body);
+  font-size: 14px;
+  color: var(--hm-faint);
+}
+.hm-access-scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.hm-access-scale span:first-child {
+  left: 0;
+  transform: none;
+}
+.hm-access-scale span:last-child {
+  right: 0;
+  transform: none;
+}
+
+/* prepreke */
+.hm-access-checks {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+.hm-access-checks legend {
+  margin-bottom: 12px;
+  font-family: var(--hm-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hm-faint);
+}
+.hm-access-checks label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--hm-card);
+  box-shadow: inset 0 0 0 1px var(--hm-line);
+  font-size: 17px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.hm-access-checks label:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--hm-acc);
+}
+.hm-access-checks input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--boja-zuta);
+  cursor: pointer;
+}
+
+/* kartica sa rezultatom */
+.hm-access-card {
+  position: sticky;
+  top: calc(var(--visina-navigacije) + 24px);
+  display: grid;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 28px;
+  background: var(--boja-crna);
+  box-shadow:
+    inset 0 0 0 1px var(--hm-line),
+    0 40px 80px -40px color-mix(in srgb, var(--boja-crna) 90%, transparent);
+}
+.hm-access-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--boja-bela) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 20px,
+    color-mix(in srgb, var(--boja-bela) 4%, var(--boja-crna));
+}
+.ac-ograda {
+  fill: color-mix(in srgb, var(--boja-bela) 55%, var(--boja-crna));
+}
+.ac-stub {
+  fill: var(--boja-bela);
+}
+.ac-vodja {
+  stroke: var(--boja-zuta);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  opacity: 0.7;
+}
+.ac-mera-txt {
+  fill: var(--boja-zuta);
+  font-family: "Unbounded", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ac-masina rect {
+  stroke-width: 3;
+  transition: fill 0.25s, stroke 0.25s;
+}
+.ac-masina text {
+  font-family: "Inter Tight", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ac-masina.ok rect {
+  fill: var(--boja-zuta);
+  stroke: var(--boja-zuta);
+}
+.ac-masina.ok text {
+  fill: var(--boja-crna);
+}
+.ac-masina.no rect {
+  fill: color-mix(in srgb, var(--boja-braon) 30%, transparent);
+  stroke: var(--boja-braon-svetla);
+  stroke-dasharray: 8 6;
+}
+.ac-masina.no text {
+  fill: var(--boja-bela);
+}
+
+.hm-access-result {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.hm-access-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+  font-size: 26px;
+  font-weight: 800;
+}
+.is-ne .hm-access-badge {
+  background: var(--boja-braon);
+  color: var(--boja-bela);
+}
+.hm-access-result h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.is-sve .hm-access-result h3,
+.is-mini .hm-access-result h3 {
+  color: var(--hm-acc);
+}
+.hm-access-result p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--hm-muted);
+}
+
+.hm-access-machines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  list-style: none;
+}
+.hm-access-machines li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--hm-card);
+}
+.hm-access-machines b {
+  font-family: var(--hm-body);
+  font-size: 16px;
+}
+.hm-access-machines span {
+  font-size: 15px;
+  font-weight: 700;
+}
+.hm-access-machines .ok span {
+  color: var(--hm-acc);
+}
+.hm-access-machines .no span {
+  color: var(--boja-braon-svetla);
+}
+
+.hm-access-tips {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+.hm-access-tips li {
+  position: relative;
+  padding: 14px 16px 14px 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--boja-zuta) 10%, transparent);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.hm-access-tips li::before {
+  content: "i";
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+  font-family: var(--hm-font);
+  font-size: 12px;
+  font-weight: 800;
+}
+.hm-access-cta {
+  justify-self: start;
+}
+
+@media (max-width: 960px) {
+  .hm-access-grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-access-card {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .hm-access-cta {
+    justify-self: stretch;
+    white-space: normal;
+  }
+  .hm-access-machines {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-masina rect {
+    transition: none;
+  }
+}

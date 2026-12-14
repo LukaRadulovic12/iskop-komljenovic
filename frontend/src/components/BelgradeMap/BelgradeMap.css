@@ -1,0 +1,1068 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   Iskop Komljenović — Mapa radova
+   Sekcija 150vh = uvod 50vh + mapa 100vh
+   ========================================================= */
+
+.bm {
+  --bm-accent: var(--boja-zuta);
+  --bm-accent-hi: var(--boja-zuta);
+  --bm-ink: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --bm-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --bm-line: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --bm-text: var(--boja-bela);
+  --bm-muted: color-mix(in srgb, var(--boja-crna) 25%, var(--boja-bela));
+  --bm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  height: 150vh;
+  background: var(--bm-ink);
+  color: var(--bm-text);
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+.bm *,
+.bm *::before,
+.bm *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- UVOD ---------- */
+.bm-intro {
+  height: 50vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vh, 64px) clamp(16px, 3vw, 32px) clamp(16px, 3vh, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2.4vh, 28px);
+}
+
+.bm-intro-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.bm-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.bm-eyebrow {
+  margin: 0 0 clamp(8px, 1.6vh, 18px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--bm-accent);
+  font-weight: 600;
+  font-size: clamp(11px, 1.4vh, 13px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.bm-eyebrow span {
+  width: 40px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--bm-ease) 0.2s;
+}
+.bm--intro-in .bm-eyebrow span {
+  transform: scaleX(1);
+}
+
+.bm-title {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 8vh, 96px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.bm-title em {
+  font-style: normal;
+  color: var(--bm-accent);
+}
+
+.bm-text {
+  margin: clamp(8px, 1.8vh, 20px) 0 0;
+  max-width: 520px;
+  color: var(--bm-muted);
+  font-size: clamp(14px, 1.9vh, 18px);
+  line-height: 1.5;
+}
+
+/* pojavljivanje teksta */
+.bm-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s var(--bm-ease) calc(var(--r) * 90ms),
+    transform 0.9s var(--bm-ease) calc(var(--r) * 90ms);
+}
+.bm--intro-in .bm-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* brojači */
+.bm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+.bm-stat {
+  min-width: clamp(110px, 12vw, 150px);
+  padding: clamp(12px, 2vh, 22px) clamp(14px, 1.6vw, 22px);
+  border: 1px solid var(--bm-line);
+  border-radius: 16px;
+  background: var(--bm-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bm-stat-num {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 7vh, 72px);
+  line-height: 0.9;
+  color: var(--bm-accent);
+  font-variant-numeric: tabular-nums;
+}
+.bm-stat-label {
+  font-size: clamp(11px, 1.4vh, 13px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+.bm-stat--hq {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  background: var(--bm-accent);
+  border-color: var(--bm-accent);
+}
+.bm-stat--hq .bm-stat-label {
+  color: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 75%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bm-stat--hq strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(20px, 3.4vh, 32px);
+  letter-spacing: 0.01em;
+  color: var(--bm-ink);
+  line-height: 1;
+}
+.bm-stat-pin {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bm-ink);
+  flex: none;
+  animation: bm-dot 2s ease-out infinite;
+}
+@keyframes bm-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+/* opštine */
+.bm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+  background: transparent;
+  color: var(--bm-text);
+  font:
+    500 clamp(12px, 1.6vh, 14px) / 1 Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s var(--bm-ease);
+}
+.bm-chip:hover {
+  border-color: var(--bm-accent);
+  transform: translateY(-2px);
+}
+.bm-chip:active {
+  transform: scale(0.96);
+}
+.bm-chip.is-on {
+  background: var(--bm-accent);
+  border-color: var(--bm-accent);
+  color: var(--bm-ink);
+  font-weight: 700;
+}
+.bm-chip-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--boja-braon-tamna);
+  color: var(--bm-accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+.bm-chip.is-on .bm-chip-count {
+  background: var(--bm-ink);
+}
+.bm-chip:focus-visible,
+.bm-btn:focus-visible {
+  outline: 3px solid var(--bm-accent-hi);
+  outline-offset: 2px;
+}
+
+/* ---------- MAPA ---------- */
+.bm-mapwrap {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+.bm-map {
+  position: absolute;
+  inset: 0;
+  background: var(--bm-ink);
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.2s ease,
+    transform 1.8s var(--bm-ease);
+}
+.bm--map-in .bm-map {
+  opacity: 1;
+  transform: none;
+}
+
+/* meki prelaz sa uvoda na mapu */
+.bm-fade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  background: linear-gradient(var(--bm-ink), transparent);
+  pointer-events: none;
+  z-index: 500;
+}
+
+/* Leaflet — tamna tema */
+.bm .leaflet-container {
+  background: var(--bm-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+.bm .leaflet-tile-pane {
+  filter: saturate(0.6) brightness(0.95);
+}
+/* svetla OSM podloga pretvorena u tamnu, sa toplim tonom */
+.bm--tint .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.85) brightness(0.82)
+    contrast(1.15) sepia(0.12);
+}
+.bm .leaflet-bar {
+  border: 1px solid var(--bm-line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--boja-crna) 60%, transparent);
+}
+.bm .leaflet-top.leaflet-right {
+  top: 130px;
+  right: 16px;
+}
+.bm .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--bm-card);
+  color: var(--bm-text);
+  border-bottom-color: var(--bm-line);
+  font-size: 20px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.bm .leaflet-bar a:hover {
+  background: var(--bm-accent);
+  color: var(--bm-ink);
+}
+.bm .leaflet-control-attribution {
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 75%, transparent);
+  color: color-mix(in srgb, var(--boja-crna) 40%, var(--boja-bela));
+  font-size: 11px;
+}
+.bm .leaflet-control-attribution a {
+  color: color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+}
+
+/* ---------- PINOVI ---------- */
+.bm-icon {
+  background: none;
+  border: 0;
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+.bm-icon.is-dim {
+  opacity: 0.15;
+  filter: grayscale(1);
+}
+
+.bm-pin {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transform: translateY(-40px) scale(0.3);
+}
+.bm--map-in .bm-pin {
+  animation: bm-drop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) forwards;
+}
+@keyframes bm-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bm-pin-dot {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--bm-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 90%, transparent),
+    0 0 16px 2px color-mix(in srgb, var(--boja-zuta) 55%, transparent);
+  transition:
+    transform 0.3s var(--bm-ease),
+    background 0.3s ease;
+}
+.bm-icon:hover .bm-pin-dot,
+.bm-icon.is-active .bm-pin-dot {
+  transform: scale(1.55);
+  background: var(--bm-accent-hi);
+}
+
+.bm-pin-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--bm-accent);
+  opacity: 0;
+}
+.bm--map-in .bm-pin-ring {
+  animation: bm-ring 3.2s ease-out calc(var(--d) + 800ms) infinite;
+}
+.bm-icon.is-active .bm-pin-ring {
+  animation-duration: 1.4s;
+}
+@keyframes bm-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* linije od sedišta */
+.bm-route {
+  stroke: var(--bm-accent);
+  stroke-opacity: 0;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  fill: none;
+  transition: stroke-opacity 1.2s ease 2s;
+  animation: bm-flow 1.6s linear infinite;
+}
+.bm--map-in .bm-route {
+  stroke-opacity: 0.28;
+}
+@keyframes bm-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* ---------- GLAVNI PIN (sedište) ---------- */
+.bm-icon--hq {
+  z-index: 1000 !important;
+}
+.bm-hq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  opacity: 0;
+  transform: scale(0);
+}
+.bm--map-in .bm-hq {
+  animation: bm-hq-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+}
+@keyframes bm-hq-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bm-hq-core {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bm-accent);
+  color: var(--bm-ink);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 4px var(--bm-ink),
+    0 0 0 6px var(--bm-accent),
+    0 14px 40px -6px color-mix(in srgb, var(--boja-zuta) 70%, transparent);
+  transform: rotate(45deg);
+  transition: transform 0.4s var(--bm-ease);
+}
+.bm-hq-core svg {
+  width: 26px;
+  height: 26px;
+  transform: rotate(-45deg);
+}
+.bm-icon--hq:hover .bm-hq-core {
+  transform: rotate(45deg) scale(1.1);
+}
+.bm-hq-wave {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--bm-accent);
+  opacity: 0;
+  animation: bm-radar 3s ease-out infinite;
+}
+.bm-hq-wave:nth-child(2) {
+  animation-delay: 1s;
+}
+.bm-hq-wave:nth-child(3) {
+  animation-delay: 2s;
+}
+@keyframes bm-radar {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* ---------- TOOLTIPI ---------- */
+.bm .leaflet-tooltip.bm-tip {
+  background: var(--bm-ink);
+  color: var(--bm-text);
+  border: 1px solid color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.25;
+  box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--boja-crna) 70%, transparent);
+  display: flex;
+  flex-direction: column;
+}
+.bm .leaflet-tooltip.bm-tip strong {
+  font-weight: 700;
+}
+.bm .leaflet-tooltip.bm-tip span {
+  color: color-mix(in srgb, var(--boja-crna) 35%, var(--boja-bela));
+  font-size: 12px;
+}
+.bm .leaflet-tooltip-top.bm-tip::before {
+  border-top-color: var(--bm-ink);
+}
+
+.bm .leaflet-tooltip.bm-tip--hq {
+  background: var(--bm-accent);
+  color: var(--bm-ink);
+  border: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 8px 14px 10px;
+  opacity: 0 !important;
+  transform-origin: left center;
+  transition: opacity 0.6s ease 1s;
+}
+.bm .leaflet-tooltip.bm-tip--hq small {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 75%, transparent);
+}
+.bm .leaflet-tooltip-right.bm-tip--hq::before {
+  border-right-color: var(--bm-accent);
+}
+.bm--map-in .leaflet-tooltip.bm-tip--hq {
+  opacity: 1 !important;
+}
+
+/* ---------- KARTICA SEDIŠTA ---------- */
+.bm-hqcard {
+  position: absolute;
+  z-index: 600;
+  left: clamp(12px, 2vw, 32px);
+  bottom: clamp(12px, 3vh, 32px);
+  max-width: calc(100% - 24px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--bm-line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--boja-crna) 80%, transparent);
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s var(--bm-ease) 0.6s,
+    transform 0.9s var(--bm-ease) 0.6s;
+}
+.bm--map-in .bm-hqcard {
+  opacity: 1;
+  transform: none;
+}
+.bm-hqcard-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bm-accent);
+  color: var(--bm-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.bm-hqcard-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.bm-hqcard-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bm-hqcard-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+.bm-hqcard-name {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bm-hqcard-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bm-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--bm-accent);
+  color: var(--bm-ink);
+  font:
+    700 15px/1 Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s var(--bm-ease);
+}
+.bm-btn:hover {
+  filter: brightness(1.08);
+  color: var(--bm-ink);
+}
+.bm-btn:active {
+  transform: scale(0.96);
+}
+.bm-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--boja-bela) 40%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--bm-ease);
+}
+.bm-btn:hover::after {
+  transform: translateX(120%);
+}
+.bm-btn--ghost {
+  background: transparent;
+  color: var(--bm-text);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+.bm-btn--ghost:hover {
+  color: var(--bm-accent);
+  box-shadow: inset 0 0 0 1.5px var(--bm-accent);
+}
+
+/* legenda i savet */
+.bm-legend {
+  position: absolute;
+  z-index: 600;
+  right: clamp(12px, 2vw, 32px);
+  bottom: clamp(36px, 5vh, 48px);
+  display: flex;
+  gap: 16px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 90%, transparent);
+  border: 1px solid var(--bm-line);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--bm-muted);
+}
+.bm-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bm-legend-hq {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--bm-accent);
+  transform: rotate(45deg);
+}
+.bm-legend-pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bm-accent);
+  box-shadow:
+    0 0 0 2px var(--bm-ink),
+    0 0 0 3px color-mix(in srgb, var(--boja-zuta) 50%, transparent);
+}
+
+.bm-hint {
+  position: absolute;
+  z-index: 600;
+  top: 130px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 80%, transparent);
+  border: 1px solid var(--bm-line);
+  font-size: 13px;
+  color: var(--bm-muted);
+  pointer-events: none;
+  opacity: 0;
+}
+.bm--map-in .bm-hint {
+  animation: bm-hint 4.5s ease 2.6s forwards;
+}
+@keyframes bm-hint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 720px) {
+  .bm-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+  .bm-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .bm-stats {
+    width: 100%;
+  }
+  .bm-stat {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .bm-stat--hq {
+    display: none;
+  }
+  .bm-legend,
+  .bm-hint {
+    display: none;
+  }
+  .bm-hqcard {
+    right: 12px;
+  }
+  .bm-hqcard-actions {
+    width: 100%;
+  }
+  .bm-hqcard-actions .bm-btn {
+    flex: 1 1 0;
+  }
+  .bm .leaflet-tooltip.bm-tip--hq {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Niski ekrani ---------- */
+@media (max-height: 700px) {
+  .bm-text {
+    display: none;
+  }
+}
+
+/* ---------- Manje pokreta ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bm *,
+  .bm *::before,
+  .bm *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bm-reveal,
+  .bm-map,
+  .bm-pin,
+  .bm-hq,
+  .bm-hqcard,
+  .bm-eyebrow span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .bm .leaflet-tooltip.bm-tip--hq {
+    opacity: 1 !important;
+  }
+  .bm-route {
+    stroke-opacity: 0.28;
+  }
+}
+
+/* =========================================================
+   SLIKE NA MAPI — prozor koji se otvara klikom na tačku
+   (LocationPhotos.jsx)
+   ========================================================= */
+
+/* tačka koja ima slike: veća, sa brojem slika */
+.bm-icon {
+  cursor: pointer;
+}
+.bm-icon.has-photos .bm-pin-dot {
+  inset: 3px;
+}
+.bm-pin-count {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--boja-bela);
+  color: var(--boja-crna);
+  font: 700 12px/20px Inter, system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--boja-crna) 50%, transparent);
+}
+
+/* stalno vidljiv savet (stari je samo bljesnuo) */
+.bm--map-in .bm-hint {
+  animation: none;
+  opacity: 1;
+}
+.bm-hint {
+  font-size: 15px;
+  color: var(--bm-text);
+}
+
+.bm-photos {
+  position: absolute;
+  z-index: 1000;
+  top: clamp(80px, 12vh, 120px);
+  right: clamp(12px, 2vw, 32px);
+  bottom: clamp(12px, 3vh, 32px);
+  width: min(480px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bm-card) 96%, transparent);
+  border: 1px solid var(--bm-line);
+  box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--boja-crna) 90%, transparent);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+  animation: bm-photos-in 0.45s var(--bm-ease);
+}
+@keyframes bm-photos-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+.bm-photos-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bm-photos-kicker {
+  margin: 0 0 6px;
+  color: var(--bm-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bm-photos h3 {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+}
+.bm-photos-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--bm-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bm-text);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.bm-photos-close:hover {
+  background: color-mix(in srgb, var(--boja-bela) 8%, transparent);
+  border-color: var(--bm-text);
+}
+
+/* glavna slika */
+.bm-photos-main {
+  position: relative;
+  margin: 0;
+}
+.bm-photos-main img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--bm-ink);
+  animation: bm-photo-fade 0.35s ease;
+}
+@keyframes bm-photo-fade {
+  from {
+    opacity: 0;
+  }
+}
+.bm-photos-main figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.bm-photos-counter {
+  margin-left: auto;
+  color: var(--bm-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bm-photos-nav {
+  position: absolute;
+  top: calc(50% - 40px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--boja-crna) 65%, transparent);
+  color: var(--boja-bela);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bm-photos-nav:hover {
+  background: var(--bm-accent);
+  color: var(--boja-crna);
+}
+.bm-photos-nav--prev {
+  left: 10px;
+}
+.bm-photos-nav--next {
+  right: 10px;
+}
+
+/* sličice */
+.bm-photos-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.bm-photos-thumbs button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.bm-photos-thumbs button:hover,
+.bm-photos-thumbs button.is-on {
+  opacity: 1;
+}
+.bm-photos-thumbs button.is-on {
+  border-color: var(--bm-accent);
+}
+.bm-photos-thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* naselje bez slika */
+.bm-photos-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  padding: 28px;
+  border: 2px dashed var(--bm-line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--bm-muted);
+}
+.bm-photos-empty svg {
+  color: var(--bm-accent);
+}
+.bm-photos-empty p {
+  margin: 0;
+  color: var(--bm-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.bm-photos-empty span {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.bm-photos button:focus-visible {
+  outline: 3px solid var(--bm-accent);
+  outline-offset: 3px;
+}
+
+/* telefon: prozor odozdo, preko donjeg dela mape */
+@media (max-width: 720px) {
+  .bm-photos {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 78%;
+    padding: 18px;
+    animation-name: bm-photos-up;
+  }
+  @keyframes bm-photos-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  .bm-photos-thumbs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bm-hint {
+    display: block;
+    top: 16px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-photos,
+  .bm-photos-main img {
+    animation: none;
+  }
+}

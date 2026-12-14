@@ -1,0 +1,73 @@
+#contact-hero-section-container {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  min-height: 80svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--boja-crna);
+  text-align: center;
+}
+#contact-hero-section-background-image-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#contact-hero-section-background-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#contact-hero-section-background-overlay-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--boja-crna) 58%, transparent);
+}
+#contact-hero-section-text-container {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100%);
+  padding: calc(var(--visina-navigacije) + 40px) clamp(16px, 4vw, 48px) 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 28px);
+}
+#contact-hero-section-container h1 {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--boja-bela);
+  text-wrap: balance;
+}
+#contact-hero-section-container p {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 2.2rem);
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--boja-bela) 88%, transparent);
+  text-wrap: balance;
+}
+#contact-hero-section-call {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: translate 0.25s ease;
+}
+#contact-hero-section-call:hover {
+  translate: 0 -2px;
+}
+#contact-hero-section-call:focus-visible {
+  outline: 3px solid var(--boja-bela);
+  outline-offset: 4px;
+}

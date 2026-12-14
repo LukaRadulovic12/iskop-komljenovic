@@ -1,0 +1,62 @@
+/* Stranica 404 (prefiks .nf) */
+.nf {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: calc(var(--visina-navigacije) + 40px) clamp(16px, 4vw, 48px) 80px;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+  text-align: center;
+}
+.nf-code {
+  font-size: clamp(5rem, 16vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--boja-zuta);
+}
+.nf h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+.nf-lead {
+  max-width: 40ch;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--boja-bela) 80%, transparent);
+}
+.nf-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.nf-links a {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1.5px solid color-mix(in srgb, var(--boja-bela) 45%, transparent);
+  border-radius: 999px;
+  color: var(--boja-bela);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.nf-links a:hover {
+  border-color: var(--boja-bela);
+}
+.nf-call {
+  margin-top: 12px;
+  padding: 18px 30px;
+  border-radius: 999px;
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nf a:focus-visible {
+  outline: 3px solid var(--boja-zuta);
+  outline-offset: 4px;
+}

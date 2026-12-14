@@ -1,0 +1,157 @@
+/* =========================================================
+   PavingTheRoadMachineryNeeded – responsive styles
+   ========================================================= */
+
+#paving-the-road-machinery-needed-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 3rem);
+  box-sizing: border-box;
+}
+
+#paving-the-road-machinery-needed-container *,
+#paving-the-road-machinery-needed-container *::before,
+#paving-the-road-machinery-needed-container *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Naslov i tekst ---------- */
+#paving-the-road-machinery-needed-text-container {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+}
+
+#paving-the-road-machinery-needed-text-container h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  word-wrap: break-word;
+}
+
+#paving-the-road-machinery-needed-text-container p {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* ---------- Grid kartica ---------- */
+#paving-the-road-machinery-needed-cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* ---------- Kartica ---------- */
+.paving-the-road-machinery-needed-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.paving-the-road-machinery-needed-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Tamni gradijent preko slike da tekst bude čitljiv */
+.paving-the-road-machinery-needed-card-background-overlay-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  transition: background 0.3s ease;
+}
+
+/* Naslov kartice preko slike */
+.paving-the-road-machinery-needed-card h1 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  color: #fff;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Hover (samo na uređajima sa mišem) ---------- */
+@media (hover: hover) {
+  .paving-the-road-machinery-needed-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  .paving-the-road-machinery-needed-card:hover img {
+    transform: scale(1.08);
+  }
+
+  .paving-the-road-machinery-needed-card:hover
+    .paving-the-road-machinery-needed-card-background-overlay-container {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.5) 60%,
+      rgba(0, 0, 0, 0.2) 100%
+    );
+  }
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* Manji desktop / veliki tablet */
+@media (max-width: 1200px) {
+  #paving-the-road-machinery-needed-cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  #paving-the-road-machinery-needed-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Telefon */
+@media (max-width: 560px) {
+  #paving-the-road-machinery-needed-cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .paving-the-road-machinery-needed-card {
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+  }
+}
+
+/* Poštovanje korisnika koji ne žele animacije */
+@media (prefers-reduced-motion: reduce) {
+  .paving-the-road-machinery-needed-card,
+  .paving-the-road-machinery-needed-card img,
+  .paving-the-road-machinery-needed-card-background-overlay-container {
+    transition: none;
+  }
+}

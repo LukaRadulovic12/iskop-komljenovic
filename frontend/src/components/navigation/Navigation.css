@@ -1,0 +1,875 @@
+/* Reset, fontovi, :root boje i html/body pravila su u src/index.css (globalno). */
+
+/*
+  VELIČINU TEKSTA RAČUNA Navigation.jsx (funkcija fit):
+  --fs      = tekst linkova u jednom redu (desktop)
+  --logo-fs = logo kad je prikazan hamburger
+  --mfs     = tekst u otvorenom meniju
+  JS sam bira režim (data-mode="desktop" ili "mobile") po tome da li
+  linkovi staju u jedan red dovoljno veliki. Zato su razmaci u "em".
+*/
+
+/* =========================================================
+   OSNOVA
+   ========================================================= */
+
+#navigation-container {
+  --navy: var(--boja-plava);
+  --yellow: var(--boja-zuta); /* ista žuta kao u footeru */
+  --yellow-bright: var(--boja-zuta);
+  --red: var(--boja-braon-tamna);
+  --light: var(--boja-bela);
+
+  --fs: 20px;
+  --logo-fs: 20px;
+  --mfs: 40px;
+
+  --pad-x: clamp(14px, 2.5vw, 48px);
+  --nav-h: clamp(64px, 9vw, 110px);
+
+  /* dimenzije hamburgera (koristi ih i animacija menija) */
+  --w: clamp(38px, 5.5vw, 64px);
+  --h: clamp(4px, 0.75vw, 9px);
+
+  --glow:
+    0 0 5px var(--boja-bela), 0 0 10px var(--yellow), 0 0 15px var(--yellow),
+    0 0 20px var(--yellow), 0 0 30px var(--yellow), 0 0 40px var(--yellow);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  padding: 0 var(--pad-x);
+  z-index: 2147483647; /* najveća moguća vrednost — ništa ne sme preko navigacije */
+  transition:
+    height 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Staklena pozadina posle skrola */
+#navigation-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 6px 30px color-mix(in srgb, var(--boja-plava) 18%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#navigation-container.scrolled::before {
+  opacity: 1;
+}
+
+#navigation-container.nav-hidden {
+  transform: translateY(-100%);
+}
+
+#navigation-container.menu-is-open::before {
+  opacity: 0;
+}
+
+/* Traka napretka čitanja stranice */
+.nav-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--yellow-bright), var(--red));
+  box-shadow: 0 0 10px var(--yellow);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+#navigation-container.scrolled .nav-progress {
+  opacity: 1;
+}
+#navigation-container.menu-is-open .nav-progress {
+  opacity: 0;
+}
+
+/* =========================================================
+   LOGO – neon se "pali" pri učitavanju, pa lagano diše
+   ========================================================= */
+
+#navigation-container-left-logo-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  display: block;
+  color: var(--boja-crna);
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow:
+    var(--glow),
+    0 0 55px var(--yellow),
+    0 0 75px var(--yellow);
+  animation:
+    neon-on 1.6s ease-out both,
+    neon-breathe 4s ease-in-out 1.6s infinite;
+  transition: color 0.4s ease;
+}
+
+#navigation-container.menu-is-open .nav-logo {
+  color: var(--light);
+}
+
+@keyframes neon-on {
+  0% {
+    opacity: 0.1;
+    text-shadow: none;
+  }
+  8% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.25;
+    text-shadow: none;
+  }
+  18% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.4;
+    text-shadow: none;
+  }
+  34% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-breathe {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.25) saturate(1.35);
+  }
+}
+
+/* =========================================================
+   HAMBURGER
+   ========================================================= */
+
+#hamburger-button {
+  display: none;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: var(--w);
+  height: calc(var(--w) * 0.72);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  animation: fade-in 0.6s ease 0.4s both;
+}
+
+#hamburger-button span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--h);
+  background-color: var(--navy);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--light);
+  transition:
+    transform 0.3s ease,
+    top 0.3s ease 0.3s,
+    width 0.3s ease,
+    opacity 0.2s ease,
+    background-color 0.3s ease;
+}
+
+#hamburger-button span:nth-child(1) {
+  top: 0;
+}
+#hamburger-button span:nth-child(2) {
+  top: calc(50% - var(--h) / 2);
+  left: auto;
+  right: 0;
+  width: 65%;
+}
+#hamburger-button span:nth-child(3) {
+  top: calc(100% - var(--h));
+}
+
+#hamburger-button:hover span:nth-child(2) {
+  width: 100%;
+}
+
+#hamburger-button.open span {
+  background-color: var(--light);
+  box-shadow: 0 0 14px var(--yellow-bright);
+  transition:
+    top 0.3s ease,
+    transform 0.3s ease 0.3s,
+    width 0.3s ease,
+    opacity 0.2s ease,
+    background-color 0.3s ease;
+}
+#hamburger-button.open span:nth-child(1) {
+  top: calc(50% - var(--h) / 2);
+  transform: rotate(45deg);
+}
+#hamburger-button.open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+#hamburger-button.open span:nth-child(3) {
+  top: calc(50% - var(--h) / 2);
+  transform: rotate(-45deg);
+}
+
+#hamburger-button:focus-visible,
+.nav-link:focus-visible,
+.nav-logo:focus-visible,
+:where(#navigation-container, #footer-container) #callnowbutton:focus-visible {
+  outline: 3px solid var(--yellow-bright);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* =========================================================
+   LINKOVI – zajedničko
+   ========================================================= */
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* svetleća linija ispod linka */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(3px, 0.08em);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--yellow-bright), var(--red));
+  box-shadow: 0 0 10px var(--yellow-bright);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Dugme POZOVITE SAD */
+/* Isto dugme „Pozovite“ postoji i u footeru (Footer.jsx, id="callnowbutton").
+   :where() ograničava pravilo na meni i footer, a ne menja specifičnost. */
+:where(#navigation-container, #footer-container) #callnowbutton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.3em;
+  background-color: var(--red);
+  color: var(--boja-bela);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--boja-braon-tamna) 35%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+:where(#navigation-container, #footer-container) #callnowbutton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 2px solid var(--red);
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+:where(#navigation-container, #footer-container) #callnowbutton:hover {
+  background-color: var(--boja-braon);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 12px 30px color-mix(in srgb, var(--boja-braon-tamna) 50%, transparent),
+    0 0 24px color-mix(in srgb, var(--boja-zuta) 50%, transparent);
+}
+
+.call-icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  animation: phone-ring 2.4s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.2, 1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes phone-ring {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  60% {
+    transform: rotate(-18deg);
+  }
+  65% {
+    transform: rotate(18deg);
+  }
+  70% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+  85% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nav-watermark {
+  display: none;
+}
+
+/* =========================================================
+   DESKTOP – sve u jednom redu, preko CELE širine
+   ========================================================= */
+
+#navigation-container[data-mode="desktop"] {
+  --rows-em: 3.6; /* visina trake u em; JS je čita da traka ne pređe 15vh */
+  --nav-h: max(72px, calc(var(--fs) * var(--rows-em)));
+  column-gap: calc(var(--fs) * 1.4);
+}
+
+#navigation-container[data-mode="desktop"].scrolled {
+  --nav-h: max(60px, calc(var(--fs) * 2.8));
+}
+
+#navigation-container[data-mode="desktop"] .nav-logo {
+  font-family: "Anton", sans-serif;
+  font-size: calc(var(--fs) * 1.5);
+  letter-spacing: 0.06em;
+}
+
+/* linkovi zauzimaju sav prostor desno od loga i ravnomerno se rašire */
+#navigation-container[data-mode="desktop"]
+  #navigation-container-right-links-container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.2em;
+  font-family: "Anton", sans-serif;
+  font-size: var(--fs);
+}
+
+#navigation-container[data-mode="desktop"] .nav-links {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.9em;
+}
+
+#navigation-container[data-mode="desktop"] .nav-links li,
+#navigation-container[data-mode="desktop"] .nav-cta {
+  animation: drop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.35s + var(--i) * 70ms);
+}
+
+#navigation-container[data-mode="desktop"] .nav-link {
+  color: var(--boja-crna);
+  font-size: 1em;
+  letter-spacing: 0.06em;
+  padding: 0.3em 0;
+  text-shadow: var(--glow);
+  transition: transform 0.25s ease;
+}
+
+#navigation-container[data-mode="desktop"] .nav-link:hover {
+  transform: translateY(-3px);
+}
+
+#navigation-container[data-mode="desktop"] .nav-link-index {
+  display: none;
+}
+
+#navigation-container[data-mode="desktop"] #callnowbutton {
+  font-size: 1em;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   DESKTOP U DVA REDA – kad linkovi ne staju u jedan red
+   JS postavlja data-rows="2" i svakom <li> data-row="1" ili "2"
+   ========================================================= */
+
+#navigation-container[data-mode="desktop"][data-rows="2"] {
+  --rows-em: 4.8;
+}
+
+#navigation-container[data-mode="desktop"][data-rows="2"].scrolled {
+  --nav-h: calc(var(--fs) * 4.1);
+}
+
+/* logo u dva reda (ISKOP / KOMLJENOVIC), visok kao dva reda linkova */
+#navigation-container[data-mode="desktop"][data-rows="2"] .nav-logo {
+  width: min-content;
+  white-space: normal;
+  font-size: calc(var(--fs) * 1.8);
+  line-height: 1;
+}
+
+#navigation-container[data-mode="desktop"][data-rows="2"] .nav-links {
+  flex-wrap: wrap;
+  row-gap: 0;
+  align-content: center;
+}
+
+/* nevidljivi prelom: linkovi 1. reda idu ispred njega, linkovi 2. reda iza */
+#navigation-container[data-mode="desktop"][data-rows="2"] .nav-links::after {
+  content: "";
+  order: 1;
+  flex-basis: 100%;
+  height: 0;
+}
+
+#navigation-container[data-mode="desktop"][data-rows="2"]
+  .nav-links
+  li[data-row="2"] {
+  order: 2;
+}
+
+#navigation-container[data-mode="desktop"][data-rows="2"] .nav-link {
+  line-height: 1.2;
+}
+
+/* =========================================================
+   MOBILNI / TABLET – hamburger + meni preko celog ekrana
+   ========================================================= */
+
+#navigation-container[data-mode="mobile"] #hamburger-button {
+  display: block;
+}
+
+#navigation-container[data-mode="mobile"]
+  #navigation-container-left-logo-container {
+  flex: 1;
+  min-width: 0;
+}
+
+/* logo: širina koju je izračunao JS, ali ne viši od ~45% trake */
+#navigation-container[data-mode="mobile"] .nav-logo {
+  font-family: "Unbounded", sans-serif;
+  font-size: min(var(--logo-fs), calc(var(--nav-h) * 0.45));
+  letter-spacing: 0.03em;
+}
+
+/* Meni se otvara kao krug koji raste iz hamburgera */
+#navigation-container[data-mode="mobile"]
+  #navigation-container-right-links-container {
+  --origin: calc(100% - var(--pad-x) - var(--w) / 2) calc(var(--nav-h) / 2);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: calc(var(--mfs) * 0.7);
+  padding: calc(var(--nav-h) + 12px) var(--pad-x) 20px;
+  overflow: hidden;
+  font-family: "Unbounded", sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--boja-zuta) 22%, transparent), transparent 50%),
+    radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--boja-braon-tamna) 35%, transparent), transparent 45%),
+    var(--navy);
+
+  clip-path: circle(0px at var(--origin));
+  visibility: hidden;
+  transition:
+    clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s linear 0.7s;
+}
+
+#navigation-container[data-mode="mobile"]
+  #navigation-container-right-links-container.menu-open {
+  clip-path: circle(150vmax at var(--origin));
+  visibility: visible;
+  transition:
+    clip-path 0.7s cubic-bezier(0.77, 0, 0.18, 1),
+    visibility 0s linear 0s;
+}
+
+/* lista: font = --mfs; bočni padding ostavlja mesta za redne brojeve */
+#navigation-container[data-mode="mobile"] .nav-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 0.28em;
+  padding: 0 1.15em;
+  font-size: var(--mfs);
+}
+
+#navigation-container[data-mode="mobile"] .nav-links li,
+#navigation-container[data-mode="mobile"] .nav-cta {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+#navigation-container[data-mode="mobile"] .menu-open .nav-links li,
+#navigation-container[data-mode="mobile"] .menu-open .nav-cta {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.25s + var(--i) * 60ms);
+}
+
+#navigation-container[data-mode="mobile"] .nav-link {
+  color: var(--light);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  padding-bottom: 0.06em;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#navigation-container[data-mode="mobile"] .nav-link:hover,
+#navigation-container[data-mode="mobile"] .nav-link:focus-visible,
+#navigation-container[data-mode="mobile"] .nav-link.active {
+  color: var(--boja-bela);
+  text-shadow:
+    0 0 10px var(--yellow),
+    0 0 25px var(--yellow),
+    0 0 45px var(--yellow-bright);
+}
+
+/* mali redni broj pored linka (01, 02...) */
+#navigation-container[data-mode="mobile"] .nav-link-index {
+  position: absolute;
+  right: 100%;
+  top: 0.35em;
+  margin-right: 0.6em;
+  font-size: 0.28em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  opacity: 0.85;
+}
+
+/* kad je miš na jednom linku, ostali se malo utišaju */
+@media (hover: hover) {
+  #navigation-container[data-mode="mobile"]
+    .nav-links:hover
+    .nav-link:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+#navigation-container[data-mode="mobile"] .nav-cta {
+  font-size: calc(var(--mfs) * 0.55);
+}
+
+#navigation-container[data-mode="mobile"] #callnowbutton {
+  font-size: 1em;
+  font-weight: 700;
+  padding: 0.85em 1.5em;
+}
+
+/* ogroman providan natpis koji polako klizi u pozadini menija */
+#navigation-container[data-mode="mobile"] .nav-watermark {
+  display: flex;
+  position: absolute;
+  left: 0;
+  bottom: 2vh;
+  z-index: 0;
+  width: max-content;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(6rem, 22vw, 18rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--boja-bela) 9%, transparent);
+  pointer-events: none;
+  user-select: none;
+  animation: marquee 40s linear infinite;
+  animation-play-state: paused;
+}
+
+#navigation-container[data-mode="mobile"] .menu-open .nav-watermark {
+  animation-play-state: running;
+}
+
+/* Telefon položen (malo visine) – linkovi u dve kolone, pa mogu biti veći */
+@media (orientation: landscape) and (max-height: 560px) {
+  #navigation-container[data-mode="mobile"] .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    column-gap: 2em;
+    row-gap: 0.15em;
+    justify-items: center;
+  }
+}
+
+/* =========================================================
+   PADAJUĆI MENIJI (ZEMLJANI RADOVI, BUŠENJE BUNARA)
+   ========================================================= */
+
+/* dugme grupe izgleda kao običan link */
+.nav-group-btn,
+.nav-back {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-caret {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  vertical-align: 0.05em;
+  transition: transform 0.3s ease;
+}
+
+/* --- desktop: meni se otvara ispod stavke --- */
+#navigation-container[data-mode="desktop"] .nav-group {
+  position: relative;
+  z-index: 5; /* iznad susednih stavki */
+}
+
+#navigation-container[data-mode="desktop"] .nav-group-btn {
+  color: var(--boja-crna);
+}
+
+#navigation-container[data-mode="desktop"] .nav-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4em);
+  left: 50%;
+  min-width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  padding: 0.45em;
+  background: var(--boja-crna);
+  border: 2px solid var(--yellow);
+  border-radius: 14px;
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--boja-crna) 45%, transparent),
+    0 0 24px color-mix(in srgb, var(--boja-zuta) 25%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+/* nevidljivi most da meni ne nestane dok miš prelazi do njega */
+#navigation-container[data-mode="desktop"] .nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.6em;
+}
+
+#navigation-container[data-mode="desktop"] .nav-group.open .nav-dropdown,
+#navigation-container[data-mode="desktop"] .nav-group:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0s;
+}
+
+@media (hover: hover) {
+  #navigation-container[data-mode="desktop"] .nav-group:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0s;
+  }
+  #navigation-container[data-mode="desktop"] .nav-group:hover .nav-caret {
+    transform: rotate(180deg);
+  }
+}
+
+#navigation-container[data-mode="desktop"] .nav-group.open .nav-caret {
+  transform: rotate(180deg);
+}
+
+#navigation-container[data-mode="desktop"] .nav-dropdown-link {
+  display: block;
+  padding: 0.45em 0.8em;
+  border-radius: 9px;
+  color: var(--boja-bela);
+  font-size: 0.95em;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+#navigation-container[data-mode="desktop"] .nav-dropdown-link:hover,
+#navigation-container[data-mode="desktop"] .nav-dropdown-link:focus-visible,
+#navigation-container[data-mode="desktop"] .nav-dropdown-link.active {
+  background: var(--yellow);
+  color: var(--boja-crna);
+  outline: none;
+}
+
+/* podmeni za telefon se na desktopu ne prikazuje */
+#navigation-container[data-mode="desktop"] .nav-sub {
+  display: none;
+}
+
+/* --- telefon: grupa otvara poseban ekran sa NAZAD --- */
+#navigation-container[data-mode="mobile"] .nav-dropdown {
+  display: none;
+}
+
+#navigation-container[data-mode="mobile"] .nav-group-btn .nav-caret {
+  transform: rotate(-90deg);
+}
+
+#navigation-container[data-mode="mobile"] .group-open .nav-main {
+  display: none;
+}
+
+#navigation-container[data-mode="mobile"] .menu-open .nav-sub li {
+  animation: drop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+#navigation-container[data-mode="mobile"] .nav-back {
+  color: var(--yellow);
+  font-size: 0.6em;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3em;
+}
+
+/* Poštuj podešavanje "smanji animacije" */
+@media (prefers-reduced-motion: reduce) {
+  #navigation-container,
+  #navigation-container *,
+  #navigation-container *::before,
+  #navigation-container *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

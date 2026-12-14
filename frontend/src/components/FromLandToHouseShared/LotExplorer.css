@@ -1,0 +1,756 @@
+/* =========================================================
+   LotExplorer — 3D scena sa placevima + interfejs
+   ========================================================= */
+.flh-lx {
+  --lx-rail: 104px;
+  --lx-wash: 244, 241, 234; /* boja „magle“ iza naslova */
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 680px;
+  max-height: 1200px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--flh-ink);
+  background: linear-gradient(
+    180deg,
+    var(--boja-plava-svetla) 0%,
+    var(--boja-plava-svetla) 35%,
+    color-mix(in srgb, var(--boja-crna) 10%, var(--boja-bela)) 62%,
+    color-mix(in srgb, var(--boja-crna) 10%, var(--boja-bela)) 100%
+  );
+}
+.flh-lx--city {
+  --lx-wash: 244, 241, 234;
+  background: linear-gradient(
+    180deg,
+    var(--boja-plava-svetla) 0%,
+    var(--boja-plava-svetla) 38%,
+    var(--boja-bela) 62%,
+    var(--boja-plava-svetla) 100%
+  );
+}
+
+.flh-lx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.flh-lx.is-ready .flh-lx-canvas {
+  opacity: 1;
+}
+.flh-lx-canvas:focus-visible + .flh-lx-fx .flh-lx-frame {
+  box-shadow: inset 0 0 0 3px var(--flh-y);
+}
+
+/* ---------- efekti preko scene ---------- */
+.flh-lx-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.flh-lx-fx i {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.flh-lx-wash {
+  background:
+    radial-gradient(
+      75% 95% at 0% 0%,
+      rgba(var(--lx-wash), 0.96) 0%,
+      rgba(var(--lx-wash), 0.9) 38%,
+      rgba(var(--lx-wash), 0.5) 58%,
+      rgba(var(--lx-wash), 0) 78%
+    ),
+    linear-gradient(180deg, rgba(var(--lx-wash), 0.35), rgba(var(--lx-wash), 0) 22%);
+}
+.flh-lx-vig {
+  background: radial-gradient(
+    130% 100% at 50% 45%,
+    transparent 58%,
+    color-mix(in srgb, var(--boja-crna) 32%, transparent) 100%
+  );
+}
+.flh-lx-frame {
+  transition: box-shadow 0.2s;
+}
+
+/* ---------- naslov ---------- */
+.flh-lx-copy {
+  position: absolute;
+  z-index: 4;
+  left: var(--flh-gutter);
+  top: calc(var(--flh-nav) + clamp(8px, 3vh, 40px));
+  width: min(620px, calc(100% - 2 * var(--flh-gutter)));
+  pointer-events: none;
+}
+.flh-lx-copy > * {
+  pointer-events: auto;
+}
+.flh-lx-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 500 12.5px/1 var(--flh-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-crna) 75%, var(--boja-bela));
+}
+.flh-lx-chapter b {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 8px;
+  background: var(--flh-ink);
+  color: var(--flh-y);
+  font-weight: 600;
+}
+.flh-lx-chapter i {
+  width: 40px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.flh-lx-title {
+  margin: 18px 0 0;
+  font: 900 clamp(46px, 6vw, 92px) / 0.86 var(--flh-display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--flh-ink);
+}
+.flh-lx-title span {
+  display: block;
+}
+.flh-lx-title span + span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--flh-ink);
+}
+@supports not (-webkit-text-stroke: 1px #000) {
+  .flh-lx-title span + span {
+    color: var(--flh-y-deep);
+  }
+}
+.flh-lx-lead {
+  margin: 18px 0 0;
+  max-width: 470px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  text-shadow:
+    0 0 12px rgba(var(--lx-wash), 0.95),
+    0 0 2px rgba(var(--lx-wash), 0.9);
+  text-wrap: pretty;
+}
+.flh-lx-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.flh-lx .flh-btn--line {
+  background: color-mix(in srgb, var(--boja-bela) 82%, transparent);
+}
+
+/* ---------- brojač gore desno ---------- */
+.flh-lx-meter {
+  position: absolute;
+  z-index: 4;
+  right: var(--flh-gutter);
+  top: calc(var(--flh-nav) + clamp(8px, 3vh, 40px));
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+}
+.flh-lx-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--flh-display);
+  line-height: 0.8;
+  color: var(--flh-ink);
+  text-shadow: 0 1px 18px color-mix(in srgb, var(--boja-bela) 50%, transparent);
+}
+.flh-lx-count b {
+  font-size: clamp(64px, 7vw, 112px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.flh-lx-count span {
+  font: 600 14px/1 var(--flh-mono);
+  letter-spacing: 0.1em;
+}
+.flh-lx-arrows {
+  display: flex;
+  gap: 6px;
+}
+.flh-lx-arrows button,
+.flh-lx-tour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  min-width: 46px;
+  padding: 0;
+  border: 0;
+  background: var(--flh-ink);
+  color: var(--flh-paper);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.flh-lx-arrows button:hover {
+  background: var(--flh-y);
+  color: var(--flh-ink);
+}
+.flh-lx-tour {
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--boja-bela) 88%, transparent);
+  color: var(--flh-ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-crna) 20%, transparent);
+  font: 500 11.5px/1 var(--flh-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.flh-lx-tour:hover {
+  box-shadow: inset 0 0 0 1.5px var(--flh-ink);
+}
+.flh-lx-tour .ico {
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid currentColor;
+}
+.flh-lx-tour.on .ico {
+  width: 9px;
+  height: 11px;
+  border: 0;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+.flh-lx-arrows button:focus-visible,
+.flh-lx-tour:focus-visible,
+.flh-lx-pin:focus-visible,
+.flh-lx-rail button:focus-visible {
+  outline: 3px solid var(--flh-y);
+  outline-offset: 2px;
+}
+
+/* ---------- pinovi: geodetska zastavica na kolcu ---------- */
+.flh-lx-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.flh-lx-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+.flh-lx-pin .flag {
+  position: absolute;
+  left: -2px;
+  bottom: 30px;
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  background: var(--flh-ink);
+  color: var(--flh-paper);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--boja-crna) 28%, transparent);
+  transform-origin: 0 100%;
+  transition: transform 0.25s var(--flh-ease);
+  white-space: nowrap;
+}
+.flh-lx-pin .flag b {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 0 6px;
+  background: var(--flh-y);
+  color: var(--flh-ink);
+  font: 600 13px/1 var(--flh-mono);
+}
+.flh-lx-pin .flag em {
+  display: grid;
+  place-items: center;
+  max-width: 0;
+  overflow: hidden;
+  font: 500 11px/1 var(--flh-mono);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    max-width 0.3s var(--flh-ease),
+    padding 0.3s var(--flh-ease);
+}
+.flh-lx-pin .stake {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(var(--flh-ink), color-mix(in srgb, var(--boja-crna) 15%, transparent));
+}
+.flh-lx-pin .stake::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--flh-y);
+  opacity: 0;
+}
+.flh-lx-pin:hover .flag,
+.flh-lx-pin.on .flag {
+  transform: scale(1.08);
+}
+.flh-lx-pin:hover .flag em,
+.flh-lx-pin.on .flag em {
+  max-width: 120px;
+  padding: 0 10px;
+}
+.flh-lx-pin.on .stake::after {
+  animation: flh-ping 1.6s ease-out infinite;
+}
+@keyframes flh-ping {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---------- kartica faze ---------- */
+.flh-lx-card {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  width: 340px;
+  background: var(--flh-ink);
+  color: var(--flh-paper);
+  border-top: 4px solid var(--flh-y);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--boja-crna) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.flh-lx-card.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.flh-lx-card-in {
+  padding: 20px 22px 20px;
+  animation: flh-card-in 0.35s var(--flh-ease);
+}
+@keyframes flh-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.flh-lx-card small {
+  display: block;
+  font: 500 11.5px/1 var(--flh-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flh-muted-d);
+}
+.flh-lx-card small b {
+  color: var(--flh-y);
+  font-weight: 600;
+}
+.flh-lx-card h3 {
+  margin: 12px 0 0;
+  font: 800 30px/0.95 var(--flh-display);
+  text-transform: uppercase;
+  color: var(--boja-bela);
+}
+.flh-lx-card p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+}
+.flh-lx-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--flh-y);
+  color: var(--boja-bela);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.flh-lx-card a:hover {
+  color: var(--flh-y);
+}
+
+/* ---------- učitavanje ---------- */
+.flh-lx-loader {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: calc(var(--lx-rail) + 32px);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 10px;
+  width: min(340px, 76vw);
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--boja-crna) 88%, transparent);
+  color: var(--flh-paper);
+  font: 500 11.5px/1.3 var(--flh-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.flh-lx-loader span {
+  display: flex;
+  justify-content: space-between;
+}
+.flh-lx-loader span b {
+  color: var(--flh-y);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.flh-lx-loader i {
+  display: block;
+  height: 3px;
+  background: color-mix(in srgb, var(--boja-bela) 15%, transparent);
+}
+.flh-lx-loader i em {
+  display: block;
+  height: 100%;
+  background: var(--flh-y);
+  transition: width 0.25s;
+}
+.flh-lx-loader.err {
+  text-transform: none;
+  letter-spacing: 0;
+  font: 500 14px/1.4 var(--flh-body);
+}
+.flh-lx-loader.err small {
+  opacity: 0.7;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+/* ---------- traka sa fazama ---------- */
+.flh-lx-rail {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--lx-rail);
+  padding: 0 var(--flh-gutter);
+  background: color-mix(in srgb, var(--boja-crna) 94%, transparent);
+  color: var(--boja-bela);
+}
+.flh-lx-rail::before {
+  /* podeoci lenjira */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--boja-bela) 28%, transparent) 0 1px,
+    transparent 1px 12px
+  );
+  opacity: 0.6;
+}
+.flh-lx-steps {
+  position: relative;
+  max-width: var(--flh-max);
+  margin: 0 auto;
+}
+.flh-lx-rail ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flh-lx-track {
+  position: absolute;
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  top: 37px;
+  height: 2px;
+  background: color-mix(in srgb, var(--boja-bela) 16%, transparent);
+}
+.flh-lx-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--flh-y);
+  transition: width 0.55s var(--flh-ease);
+}
+.flh-lx-rail button {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 22px 4px 18px;
+  text-align: center;
+  cursor: pointer;
+}
+.flh-lx-rail .dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--flh-ink-3);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-bela) 28%, transparent);
+  font: 600 13px/1 var(--flh-mono);
+  transform: rotate(45deg);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.flh-lx-rail .dot > span {
+  /* broj stoji uspravno u rotiranom kvadratu */
+  transform: rotate(-45deg);
+}
+.flh-lx-rail .t {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 14px/1.2 var(--flh-body);
+  color: color-mix(in srgb, var(--boja-bela) 66%, transparent);
+  transition: color 0.2s;
+}
+.flh-lx-rail .t.m {
+  display: none;
+}
+.flh-lx-rail button:hover .t {
+  color: var(--boja-bela);
+}
+.flh-lx-rail li.done .dot {
+  box-shadow: inset 0 0 0 2px var(--flh-y);
+}
+.flh-lx-rail li.on .dot {
+  background: var(--flh-y);
+  color: var(--flh-ink);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--boja-zuta) 20%, transparent);
+  transform: rotate(45deg) scale(1.1);
+}
+.flh-lx-rail li.on .t {
+  color: var(--boja-bela);
+  font-weight: 700;
+}
+.flh-lx-hint {
+  position: absolute;
+  right: var(--flh-gutter);
+  top: -34px;
+  margin: 0;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--boja-crna) 72%, transparent);
+  color: var(--flh-paper);
+  font: 500 11px/1 var(--flh-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.flh-lx-hint::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: var(--flh-y);
+  animation: flh-blink 1.6s infinite;
+}
+@keyframes flh-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* bez WebGL-a: nema pinova, kartica stoji iznad trake */
+.flh-lx.is-no3d .flh-lx-pins,
+.flh-lx.is-no3d .flh-lx-hint {
+  display: none;
+}
+.flh-lx.is-no3d .flh-lx-card {
+  left: auto;
+  right: var(--flh-gutter);
+  top: auto;
+  bottom: calc(var(--lx-rail) + 24px);
+  transform: none !important;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .flh-lx-rail .t {
+    display: none;
+  }
+  .flh-lx-rail .t.m {
+    display: block;
+    font-size: 13px;
+  }
+  .flh-lx-copy {
+    width: min(520px, 62%);
+  }
+}
+
+/* ---------- telefon / dodir ---------- */
+@media (max-width: 760px), (hover: none) {
+  .flh-lx {
+    --lx-rail: 84px;
+    min-height: 640px;
+  }
+  .flh-lx-wash {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--lx-wash), 0.92) 0%,
+      rgba(var(--lx-wash), 0.6) 34%,
+      rgba(var(--lx-wash), 0) 54%
+    );
+  }
+  .flh-lx-copy {
+    width: auto;
+    right: var(--flh-gutter);
+    top: calc(var(--flh-nav) + 4px);
+  }
+  .flh-lx-title {
+    margin-top: 12px;
+    font-size: clamp(38px, 10.5vw, 56px);
+  }
+  .flh-lx-title span + span {
+    -webkit-text-stroke-width: 1.5px;
+  }
+  .flh-lx-lead {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .flh-lx-ctas {
+    margin-top: 16px;
+  }
+  .flh-lx-ctas .flh-btn {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+  .flh-lx-meter {
+    display: none;
+  }
+  .flh-lx-card {
+    left: var(--flh-gutter) !important;
+    right: var(--flh-gutter);
+    top: auto !important;
+    bottom: calc(var(--lx-rail) + 12px);
+    width: auto;
+    transform: none !important;
+  }
+  .flh-lx-card-in {
+    padding: 16px 18px;
+  }
+  .flh-lx-card h3 {
+    font-size: 24px;
+  }
+  .flh-lx-card p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .flh-lx-card a {
+    margin-top: 10px;
+  }
+  .flh-lx-track {
+    top: 31px;
+  }
+  .flh-lx-rail button {
+    padding: 16px 2px 12px;
+    gap: 8px;
+  }
+  .flh-lx-rail .dot {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .flh-lx-pin .stake {
+    height: 44px;
+  }
+  .flh-lx-pin .flag {
+    bottom: 22px;
+  }
+  .flh-lx-hint {
+    left: var(--flh-gutter);
+    right: auto;
+  }
+  .flh-lx.is-no3d .flh-lx-card {
+    left: var(--flh-gutter);
+  }
+}
+@media (max-width: 560px) {
+  .flh-lx-lead {
+    display: none;
+  }
+  .flh-lx-rail .t.m {
+    font-size: 11.5px;
+  }
+  .flh-lx-ctas .flh-btn--line {
+    display: none;
+  }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  .flh-lx-lead {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flh-lx-pin,
+  .flh-lx-pin .flag,
+  .flh-lx-card,
+  .flh-lx-fill,
+  .flh-lx-rail .dot {
+    transition: none;
+  }
+  .flh-lx-card-in,
+  .flh-lx-pin.on .stake::after,
+  .flh-lx-hint::before {
+    animation: none;
+  }
+}

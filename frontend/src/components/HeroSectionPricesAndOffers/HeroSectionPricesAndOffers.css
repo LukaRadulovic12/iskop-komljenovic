@@ -1,0 +1,53 @@
+#hero-section-prices-and-offers-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+}
+@media (min-width: 1300px) {
+  #hero-section-prices-and-offers-text-container {
+    width: 100%;
+    height: 100vh;
+  }
+  #hero-section-prices-and-offers-container h1 {
+    width: 70%;
+    text-align: center;
+    font-size: 6.4rem;
+    font-family: "Unbounded", sans-serif;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10; /* iznad pozadine, ispod navigacije */
+    color: var(--boja-bela);
+  }
+  #hero-section-prices-and-offers-container h3 {
+    font-size: 2rem;
+    font-family: "Unbounded", sans-serif;
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10; /* iznad pozadine, ispod navigacije */
+    color: var(--boja-bela);
+  }
+}
+#hero-section-prices-and-offers-background-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+#hero-section-prices-and-offers-background-overlay-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: color-mix(in srgb, var(--boja-crna) 50%, transparent);
+  z-index: 0;
+}

@@ -1,0 +1,281 @@
+.hm-quote {
+  scroll-margin-top: var(--visina-navigacije);
+}
+.hm-quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.hm-quote-steps {
+  display: grid;
+  gap: 18px;
+}
+.hm-quote-step {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: var(--hm-radius);
+  background: var(--hm-card);
+  box-shadow: inset 0 0 0 1px var(--hm-line);
+}
+.hm-quote-step legend {
+  float: left; /* da legend ostane unutar kartice */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.hm-quote-step legend small {
+  font-family: var(--hm-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--hm-faint);
+}
+.hm-quote-step .n {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+  font-size: 18px;
+}
+.hm-quote-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.hm-quote-row .hm-quote-field {
+  flex: 1 1 220px;
+}
+.hm-quote-field {
+  display: grid;
+  gap: 8px;
+  border-radius: 14px;
+  transition: box-shadow 0.3s;
+}
+.hm-quote-field.flash {
+  box-shadow: 0 0 0 3px var(--hm-acc);
+}
+.hm-quote-field > span {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hm-muted);
+}
+.hm-quote-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+  font-size: 18px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1.5px var(--hm-line);
+  transition: box-shadow 0.2s;
+}
+.hm-quote-field select {
+  appearance: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      right 16px center / 20px no-repeat,
+    var(--boja-crna);
+  padding-right: 48px;
+  cursor: pointer;
+}
+.hm-quote-field select option {
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+}
+.hm-quote-field textarea {
+  resize: vertical;
+}
+.hm-quote-field :is(input, select, textarea):hover {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--boja-zuta) 60%, transparent);
+}
+.hm-quote-field :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--boja-bela) 35%, transparent);
+}
+
+/* desno: poruka i slanje */
+.hm-quote-send {
+  position: sticky;
+  top: calc(var(--visina-navigacije) + 24px);
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 28px;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+}
+.hm-quote-msg {
+  position: relative;
+  padding: 18px 18px 56px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+}
+.hm-quote-msg-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--boja-zuta);
+}
+.hm-quote-msg pre {
+  margin-top: 10px;
+  min-height: 5.5em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.hm-quote-copy {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-bela) 12%, transparent);
+  color: var(--boja-bela);
+  font-family: "Inter Tight", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hm-quote-copy:hover {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+.hm-quote-hint {
+  font-size: 16px;
+  font-weight: 600;
+}
+.hm-quote-buttons {
+  display: grid;
+  gap: 10px;
+}
+.hm-quote-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  min-height: 58px;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: var(--boja-crna);
+  color: var(--boja-zuta);
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.hm-quote-btn small {
+  font-family: "Inter Tight", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  color: color-mix(in srgb, var(--boja-bela) 70%, transparent);
+}
+.hm-quote-btn.wa {
+  min-height: 66px;
+  font-size: 16px;
+}
+.hm-quote-btn:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--boja-bela) 14%, var(--boja-crna));
+}
+.hm-quote-buttons.off .hm-quote-btn {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.hm-quote .hm-quote-send :is(a, button):focus-visible {
+  outline-color: var(--boja-crna);
+}
+.hm-quote-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hm-quote-or::before,
+.hm-quote-or::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: color-mix(in srgb, var(--boja-crna) 25%, transparent);
+}
+.hm-quote-phone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--boja-crna);
+  text-decoration: none;
+}
+.hm-quote-phone .ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--boja-crna);
+  color: var(--boja-zuta);
+  transition: transform 0.2s;
+}
+.hm-quote-phone:hover .ico {
+  transform: rotate(-12deg) scale(1.05);
+}
+.hm-quote-phone small {
+  display: block;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hm-quote-phone b {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+}
+.hm-quote-more {
+  font-family: "Inter Tight", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--boja-crna);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 960px) {
+  .hm-quote-grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-quote-send {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-quote-btn,
+  .hm-quote-phone .ico {
+    transition: none;
+  }
+}

@@ -1,0 +1,81 @@
+#excavation-of-pool-cta-section-container {
+  position: relative; /* Ograničava sliku unutar ove sekcije */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  overflow: hidden; /* Sprečava da slika viri van okvira */
+  clip-path: inset(0 0 0 0);
+}
+
+#excavation-of-pool-cta-section-background-image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 0; /* Stavlja kontejner slike u pozadinu */
+}
+
+#excavation-of-pool-cta-section-background-image-container img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block; /* Uklanja sitni razmak ispod slike */
+}
+
+#excavation-of-pool-cta-section-text-container {
+  position: relative;
+  z-index: 1; /* Stavlja tekst i dugme IZNAD slike */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px; /* Da tekst ne udara u ivice na mobilnom telefonu */
+}
+
+#excavation-of-pool-cta-section-text-container .excavation-of-pool-cta-button {
+  padding: 10px 20px;
+  font-size: 3rem;
+  cursor: pointer;
+  background-color: var(--boja-zuta);
+  color: var(--boja-crna);
+  border: none;
+  border-radius: 4px;
+}
+
+/* ---------- Responsive (desktop ostaje isti) ---------- */
+@media (max-width: 1024px) {
+  #excavation-of-pool-cta-section-text-container .excavation-of-pool-cta-button {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  #excavation-of-pool-cta-section-container {
+    height: auto;
+    min-height: 60svh;
+    padding: 4rem 0;
+  }
+  #excavation-of-pool-cta-section-text-container h1 {
+    font-size: clamp(1.3rem, 6vw, 2rem);
+    margin-bottom: 1.5rem;
+  }
+  #excavation-of-pool-cta-section-text-container .excavation-of-pool-cta-button {
+    font-size: clamp(1rem, 4.5vw, 1.5rem);
+    padding: 14px 24px;
+  }
+}
+
+/* link umesto dugmeta — bez podvlačenja, isti izgled */
+#excavation-of-pool-cta-section-text-container .excavation-of-pool-cta-button {
+  display: inline-block;
+  text-decoration: none;
+  font-family: "Unbounded", sans-serif;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+#excavation-of-pool-cta-section-text-container .excavation-of-pool-cta-button:hover {
+  background-color: var(--boja-bela);
+  transform: translateY(-3px);
+}

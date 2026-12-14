@@ -1,0 +1,298 @@
+/* „Naše usluge“ (početna) — velika crno-žuta sekcija */
+#our-services-container {
+  position: relative;
+  width: 100%;
+  background: var(--boja-crna);
+  color: var(--boja-bela);
+  padding: 0 0 clamp(5rem, 10vw, 10rem);
+  overflow: hidden;
+}
+
+/* žuto-crna traka upozorenja na vrhu */
+.os-hazard {
+  height: 18px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--boja-zuta) 0 18px,
+    var(--boja-crna) 18px 36px
+  );
+  transform-origin: left;
+}
+
+/* ---------- Zaglavlje ---------- */
+.os-head {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 3rem;
+}
+
+.os-kicker {
+  font-size: clamp(0.85rem, 1.1vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--boja-zuta);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.os-kicker::before {
+  content: "";
+  width: 3rem;
+  height: 3px;
+  background: var(--boja-zuta);
+}
+
+.os-title {
+  font-size: clamp(3.2rem, 11vw, 13rem);
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.os-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+.os-word {
+  display: inline-block;
+}
+.os-yellow {
+  color: var(--boja-zuta);
+}
+
+.os-head-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+}
+.os-count {
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: color-mix(in srgb, var(--boja-bela) 60%, transparent);
+}
+.os-count span {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--boja-zuta);
+  margin-right: 0.5rem;
+  letter-spacing: 0;
+}
+.os-lead {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-bela) 75%, transparent);
+}
+.os-all {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2rem;
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.os-all:hover {
+  background: var(--boja-bela);
+  transform: translateY(-3px);
+}
+
+/* ---------- Kartice ---------- */
+.os-grid {
+  list-style: none;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+/* poslednja (Bušenje bunara) preko cele širine */
+.os-grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.os-grid > li:last-child:nth-child(odd) .os-card {
+  height: clamp(520px, 75vh, 820px);
+}
+.os-grid > li:last-child:nth-child(odd) img {
+  object-position: center 38%;
+}
+
+.os-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(520px, 85vh, 900px);
+  overflow: hidden;
+  color: var(--boja-bela);
+  text-decoration: none;
+  background: #151516;
+  clip-path: inset(0% 0% 0% 0%);
+  isolation: isolate;
+}
+
+.os-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+  filter: grayscale(0.35) contrast(1.05);
+}
+.os-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--boja-crna) 95%, transparent) 0%,
+    color-mix(in srgb, var(--boja-crna) 55%, transparent) 40%,
+    color-mix(in srgb, var(--boja-crna) 5%, transparent) 75%
+  );
+}
+/* žuta linija na dnu koja se puni na hover */
+.os-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8px;
+  background: var(--boja-zuta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.os-num {
+  position: absolute;
+  top: clamp(1.25rem, 2.5vw, 2.5rem);
+  left: clamp(1.25rem, 2.5vw, 2.5rem);
+  font-size: clamp(3.5rem, 7vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--boja-zuta);
+}
+
+.os-body {
+  padding: clamp(1.5rem, 3vw, 3.5rem);
+}
+.os-body h3 {
+  font-size: clamp(1.8rem, 3.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.os-body p {
+  max-width: 36ch;
+  font-size: clamp(1rem, 1.3vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-bela) 80%, transparent);
+  margin-bottom: 2rem;
+}
+.os-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.6rem;
+  border: 2px solid var(--boja-zuta);
+  color: var(--boja-zuta);
+  font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.os-more span {
+  transition: transform 0.3s ease;
+}
+
+/* hover / fokus */
+.os-card:hover img,
+.os-card:focus-visible img {
+  transform: scale(1.08);
+  filter: grayscale(0) contrast(1.05);
+}
+.os-card:hover::after,
+.os-card:focus-visible::after {
+  transform: scaleX(1);
+}
+.os-card:hover .os-more,
+.os-card:focus-visible .os-more {
+  background: var(--boja-zuta);
+  color: var(--boja-crna);
+}
+.os-card:hover .os-more span,
+.os-card:focus-visible .os-more span {
+  transform: translateX(6px);
+}
+.os-card:focus-visible {
+  outline: 3px solid var(--boja-zuta);
+  outline-offset: 4px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .os-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .os-card {
+    height: clamp(460px, 65vh, 700px);
+  }
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 700px) {
+  .os-hazard {
+    height: 12px;
+  }
+  .os-grid {
+    grid-template-columns: 1fr;
+  }
+  .os-card,
+  .os-grid > li:last-child:nth-child(odd) .os-card {
+    height: clamp(420px, 70svh, 560px);
+  }
+  .os-body h3 {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+  }
+  .os-card img {
+    filter: none; /* na telefonu nema hovera — slike u boji */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-card img,
+  .os-card::after,
+  .os-more,
+  .os-more span {
+    transition: none;
+  }
+}

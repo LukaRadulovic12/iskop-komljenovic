@@ -1,0 +1,250 @@
+/* ===== Sekcija: Materijali koje prodajemo (crno-žuto) ===== */
+
+.selling-materials-products-section {
+  --smp-black: var(--boja-crna);
+  --smp-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --smp-card-border: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --smp-yellow: var(--boja-zuta);
+  --smp-text: var(--boja-bela);
+  --smp-muted: color-mix(in srgb, var(--boja-crna) 25%, var(--boja-bela));
+
+  background: var(--smp-black);
+  color: var(--smp-text);
+  padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 80px);
+  box-sizing: border-box;
+}
+
+.selling-materials-products-section *,
+.selling-materials-products-section *::before,
+.selling-materials-products-section *::after {
+  box-sizing: border-box;
+}
+
+.selling-materials-products-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+/* ===== Naslov sekcije ===== */
+.selling-materials-products-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.selling-materials-products-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.selling-materials-products-eyebrow {
+  align-self: flex-start;
+  background: var(--smp-yellow);
+  color: var(--smp-black);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.selling-materials-products-header h2 {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.selling-materials-products-header h2 span {
+  color: var(--smp-yellow);
+}
+
+.selling-materials-products-intro {
+  margin: 0;
+  max-width: 440px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--smp-muted);
+}
+
+/* ===== Grid: 2 velike kartice u redu, 1 na telefonu ===== */
+.selling-materials-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+
+/* ===== Kartica ===== */
+.selling-materials-products-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--smp-card);
+  border: 2px solid var(--smp-card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.selling-materials-products-card:hover {
+  border-color: var(--smp-yellow);
+  transform: translateY(-4px);
+}
+
+/* Slika */
+.selling-materials-products-card-image {
+  position: relative;
+  height: clamp(260px, 30vw, 420px);
+  background: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  overflow: hidden;
+}
+
+.selling-materials-products-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.selling-materials-products-card:hover .selling-materials-products-card-image img {
+  transform: scale(1.05);
+}
+
+.selling-materials-products-card-number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: var(--smp-yellow);
+  color: var(--smp-black);
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+/* Tekst */
+.selling-materials-products-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-grow: 1;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.selling-materials-products-card-title {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--smp-text);
+  overflow-wrap: break-word;
+}
+
+.selling-materials-products-card-fraction {
+  align-self: flex-start;
+  border: 1.5px solid var(--smp-yellow);
+  color: var(--smp-yellow);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.selling-materials-products-card-description {
+  margin: 0;
+  flex-grow: 1;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--smp-muted);
+}
+
+/* Cena + dugme */
+.selling-materials-products-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--smp-card-border);
+}
+
+.selling-materials-products-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.selling-materials-products-card-price-value {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  color: var(--smp-yellow);
+}
+
+.selling-materials-products-card-price-unit {
+  font-size: 1rem;
+  color: var(--smp-muted);
+}
+
+.selling-materials-products-card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 10px;
+  background: var(--smp-yellow);
+  color: var(--smp-black);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.selling-materials-products-card-button:hover {
+  background: var(--smp-text);
+  color: var(--smp-black);
+}
+
+.selling-materials-products-card-button:focus-visible {
+  outline: 3px solid var(--smp-yellow);
+  outline-offset: 3px;
+}
+
+/* ===== Telefon i tablet ===== */
+@media (max-width: 900px) {
+  .selling-materials-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selling-materials-products-card-image {
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selling-materials-products-card,
+  .selling-materials-products-card-image img {
+    transition: none;
+  }
+  .selling-materials-products-card:hover,
+  .selling-materials-products-card:hover .selling-materials-products-card-image img {
+    transform: none;
+  }
+}

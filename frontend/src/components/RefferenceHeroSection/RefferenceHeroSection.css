@@ -1,0 +1,1516 @@
+/* Fontovi: ovaj red MORA da bude prvi u fajlu.
+   Ako već učitavaš Unbounded i Inter na drugom mestu, obriši ga. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   Stranica: Reference — crno / žuto
+   ========================================================= */
+
+.ref {
+  --ref-black: var(--boja-crna);
+  --ref-card: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --ref-card-2: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --ref-line: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  --ref-yellow: var(--boja-zuta);
+  --ref-white: var(--boja-bela);
+  --ref-muted: color-mix(in srgb, var(--boja-crna) 35%, var(--boja-bela));
+  --ref-display: "Unbounded", "Arial var(--boja-crna)", sans-serif;
+  --ref-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ref-stripe: repeating-linear-gradient(
+    -45deg,
+    var(--ref-yellow) 0 22px,
+    var(--ref-black) 22px 44px
+  );
+
+  display: block;
+  background: var(--ref-black);
+  color: var(--ref-white);
+  font-family: var(--ref-body);
+  overflow-x: hidden;
+}
+
+.ref *,
+.ref *::before,
+.ref *::after {
+  box-sizing: border-box;
+}
+
+.ref button {
+  font-family: inherit;
+}
+
+.ref-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 80px);
+}
+
+/* ---------- Zajednički naslovi ---------- */
+
+.ref-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ref-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ref-yellow);
+}
+
+.ref-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 4px;
+  background: var(--ref-yellow);
+}
+
+.ref-h2 {
+  margin: 14px 0 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.ref-h2 span {
+  color: var(--ref-yellow);
+}
+
+.ref-section {
+  padding: clamp(72px, 9vw, 120px) 0 0;
+}
+
+.ref-section-head {
+  margin-bottom: clamp(36px, 4vw, 56px);
+}
+
+.ref-section-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.ref-hero {
+  position: relative;
+  padding-top: clamp(90px, 11vw, 150px);
+}
+
+.ref-stripe-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: var(--ref-stripe);
+}
+
+.ref-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(40px, 6vw, 96px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.ref-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ref-hero h1 {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(2.8rem, 7.5vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.ref-hero h1 span {
+  color: var(--ref-black);
+  background: var(--ref-yellow);
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ref-hero-text p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--ref-muted);
+}
+
+/* Brojke: 2 × 2 */
+.ref-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--ref-line);
+  border: 2px solid var(--ref-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ref-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  padding: clamp(20px, 2.5vw, 32px);
+  background: var(--ref-black);
+}
+
+.ref-stat dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ref-muted);
+}
+
+.ref-stat dd {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  line-height: 1;
+  color: var(--ref-yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Traka koja klizi */
+.ref-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  border-block: 3px solid var(--ref-black);
+  transform: rotate(-1.5deg) scale(1.03);
+  margin-bottom: -10px;
+}
+
+.ref-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ref-marquee 32s linear infinite;
+}
+
+.ref-marquee:hover .ref-marquee-track {
+  animation-play-state: paused;
+}
+
+.ref-marquee-group {
+  display: flex;
+}
+
+.ref-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 0 20px 28px;
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ref-marquee-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--ref-black);
+  transform: rotate(45deg);
+}
+
+@keyframes ref-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   Klizač PRE / POSLE
+   ========================================================= */
+
+.ref-ba {
+  --ref-pos: 50%;
+  position: relative;
+  height: clamp(280px, 28vw, 380px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--boja-crna) 90%, var(--boja-bela));
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ref-ba--large {
+  height: 100%;
+  min-height: clamp(380px, 42vw, 640px);
+}
+
+.ref-ba--modal {
+  height: 100%;
+  min-height: clamp(300px, 60vh, 720px);
+}
+
+.ref-ba-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ref-ba-before {
+  clip-path: inset(0 calc(100% - var(--ref-pos)) 0 0);
+  filter: saturate(0.85);
+}
+
+.ref-ba-tag {
+  position: absolute;
+  top: 20px;
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ref-ba-tag--before {
+  left: 20px;
+  background: color-mix(in srgb, var(--boja-crna) 85%, transparent);
+  color: var(--ref-white);
+}
+
+.ref-ba-tag--after {
+  right: 20px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ref-pos);
+  z-index: 3;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ref-yellow);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--boja-crna) 40%, transparent);
+  pointer-events: none;
+}
+
+.ref-ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  border: 4px solid var(--ref-black);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.ref-ba:hover .ref-ba-knob {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Nevidljivi range input preko slike: prima povlačenje i tastaturu */
+.ref-ba-range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ref-ba:has(.ref-ba-range:focus-visible) {
+  outline: 4px solid var(--ref-yellow);
+  outline-offset: -4px;
+}
+
+/* =========================================================
+   Oznake i podaci
+   ========================================================= */
+
+.ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ref-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ref-yellow);
+  color: var(--ref-yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ref-badge--solid {
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-year {
+  margin-left: auto;
+  font-family: var(--ref-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ref-muted);
+}
+
+.ref-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ref-line);
+  border: 1px solid var(--ref-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ref-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--ref-card);
+}
+
+.ref-spec dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ref-muted);
+}
+
+.ref-spec dt svg {
+  flex-shrink: 0;
+  color: var(--ref-yellow);
+}
+
+.ref-spec dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ref-white);
+  overflow-wrap: anywhere;
+}
+
+.ref-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ref-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ref-tasks-check {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+/* Dugme "Pogledaj / Detalji" */
+.ref-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  font-family: var(--ref-display) !important;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ref-open:hover {
+  background: var(--ref-white);
+}
+
+.ref-open--card {
+  margin-top: auto;
+  background: transparent;
+  color: var(--ref-yellow);
+  border: 2px solid var(--ref-yellow);
+}
+
+.ref-open--card:hover {
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-open svg {
+  transition: transform 0.2s ease;
+}
+
+.ref-open:hover svg {
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   Istaknuti projekat
+   ========================================================= */
+
+.ref-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  background: var(--ref-card);
+  border: 2px solid var(--ref-yellow);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.ref-featured-media {
+  min-width: 0;
+}
+
+.ref-featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.ref-featured-title {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.ref-featured-text {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ref-muted);
+}
+
+/* =========================================================
+   Lista projekata
+   ========================================================= */
+
+.ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+}
+
+.ref-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ref-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ref-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 10px 0 20px;
+  border-radius: 999px;
+  border: 2px solid var(--ref-line);
+  background: transparent;
+  color: var(--ref-white);
+  font-family: var(--ref-display) !important;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ref-filter:hover {
+  border-color: var(--ref-yellow);
+}
+
+.ref-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ref-line);
+  font-size: 0.8rem;
+}
+
+.ref-filter[aria-pressed="true"] {
+  background: var(--ref-yellow);
+  border-color: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-filter[aria-pressed="true"] .ref-filter-count {
+  background: var(--ref-black);
+  color: var(--ref-yellow);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+
+/* Kartica */
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ref-card);
+  border: 2px solid var(--ref-line);
+  border-radius: 24px;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+  animation: ref-card-in 0.5s ease both;
+}
+
+.ref-card:hover {
+  border-color: var(--ref-yellow);
+  transform: translateY(-4px);
+}
+
+@keyframes ref-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.ref-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-grow: 1;
+  padding: clamp(24px, 3vw, 36px);
+  border-top: 12px solid transparent;
+  border-image: var(--ref-stripe) 12;
+}
+
+.ref-card-number {
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ref-yellow);
+}
+
+.ref-card-title {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.ref-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ref-muted);
+}
+
+.ref-card-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ref-card-facts svg {
+  color: var(--ref-yellow);
+}
+
+.ref-empty {
+  margin: 0;
+  padding: 48px;
+  text-align: center;
+  border: 2px dashed var(--ref-line);
+  border-radius: 20px;
+  color: var(--ref-muted);
+  font-size: 1.1rem;
+}
+
+/* Napredak + "Prikaži još" */
+.ref-list-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ref-list-progress {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ref-muted);
+}
+
+.ref-progress-track {
+  width: min(360px, 100%);
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ref-line);
+  overflow: hidden;
+}
+
+.ref-progress-fill {
+  height: 100%;
+  background: var(--ref-yellow);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.ref-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  margin-top: 6px;
+  padding: 0 14px 0 32px;
+  border-radius: 999px;
+  border: 2px solid var(--ref-yellow);
+  background: transparent;
+  color: var(--ref-yellow);
+  font-family: var(--ref-display) !important;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ref-more:hover {
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-more-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-more:hover .ref-more-count {
+  background: var(--ref-black);
+  color: var(--ref-yellow);
+}
+
+/* =========================================================
+   NOVO: Gde smo radili
+   ========================================================= */
+
+.ref-where-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.ref-panel {
+  min-width: 0;
+  padding: clamp(28px, 3.5vw, 48px);
+  background: var(--ref-card);
+  border: 2px solid var(--ref-line);
+  border-radius: 24px;
+}
+
+.ref-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.ref-panel-title svg {
+  color: var(--ref-yellow);
+}
+
+/* Oblak mesta: češće mesto = veći natpis */
+.ref-cloud {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ref-cloud-item {
+  --ref-weight: 0.5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ref-yellow);
+  background: rgba(255, 204, 0, calc(var(--ref-weight) * 0.22));
+  font-family: var(--ref-display);
+  font-weight: 700;
+  font-size: calc(0.9rem + var(--ref-weight) * 0.9rem);
+  color: var(--ref-white);
+}
+
+.ref-cloud-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  font-size: 0.85rem;
+}
+
+/* Grafikon mašina */
+.ref-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ref-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ref-bar-value {
+  font-weight: 600;
+  color: var(--ref-muted);
+  white-space: nowrap;
+}
+
+.ref-bar-track {
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ref-line);
+  overflow: hidden;
+}
+
+.ref-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--ref-stripe);
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ref-bar-fill.is-visible {
+  width: var(--ref-fill);
+}
+
+/* =========================================================
+   NOVO: Kako radimo
+   ========================================================= */
+
+.ref-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  position: relative;
+}
+
+/* Crno-žuta linija koja spaja korake */
+.ref-steps::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  right: 36px;
+  height: 10px;
+  background: var(--ref-stripe);
+  border-radius: 999px;
+}
+
+.ref-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ref-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  border: 5px solid var(--ref-black);
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: 1.8rem;
+  transition: transform 0.25s ease;
+}
+
+.ref-step:hover .ref-step-number {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.ref-step h3 {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ref-step p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ref-muted);
+}
+
+/* =========================================================
+   NOVO: Utisci klijenata
+   ========================================================= */
+
+.ref-reviews {
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.ref-reviews-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 2px solid var(--ref-yellow);
+  color: var(--ref-yellow);
+  font-family: var(--ref-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ref-reviews-link:hover {
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-reviews-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.ref-review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  padding: clamp(28px, 3vw, 40px);
+  background: var(--ref-card);
+  border: 2px solid var(--ref-line);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.ref-review:nth-child(2) {
+  background: var(--ref-yellow);
+  border-color: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-review-mark {
+  position: absolute;
+  top: -30px;
+  right: 18px;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: 11rem;
+  line-height: 1;
+  color: var(--ref-yellow);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.ref-review:nth-child(2) .ref-review-mark {
+  color: var(--ref-black);
+}
+
+.ref-review blockquote {
+  position: relative;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.ref-review blockquote p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.ref-review-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ref-review-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+
+.ref-review:nth-child(2) .ref-review-avatar {
+  background: var(--ref-black);
+  color: var(--ref-yellow);
+}
+
+.ref-review-person strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.ref-review-person span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--ref-muted);
+}
+
+.ref-review:nth-child(2) .ref-review-person span {
+  color: var(--boja-crna);
+}
+
+/* =========================================================
+   Poziv na akciju
+   ========================================================= */
+
+.ref-cta {
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-cta-stripe {
+  height: 18px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ref-black) 0 22px,
+    var(--ref-yellow) 22px 44px
+  );
+}
+
+.ref-cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: clamp(64px, 8vw, 110px);
+  padding-bottom: clamp(64px, 8vw, 110px);
+  text-align: center;
+}
+
+.ref-cta h2 {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.ref-cta p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.ref-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin-top: 12px;
+  padding: 0 36px;
+  border-radius: 14px;
+  background: var(--ref-black);
+  color: var(--ref-yellow);
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.ref-cta-button:hover {
+  color: var(--ref-yellow);
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   Prozor sa detaljima projekta
+   ========================================================= */
+
+.ref-modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 3vw, 40px);
+  border: 0;
+  background: transparent;
+  color: var(--ref-white);
+  font-family: var(--ref-body);
+}
+
+.ref-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ref-modal::backdrop {
+  background: color-mix(in srgb, var(--boja-crna) 85%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.ref-modal-box {
+  display: flex;
+  flex-direction: column;
+  width: min(1320px, 100%);
+  max-height: 100%;
+  background: var(--ref-card);
+  border: 2px solid var(--ref-yellow);
+  border-radius: 24px;
+  overflow: hidden;
+  animation: ref-modal-in 0.3s ease;
+}
+
+@keyframes ref-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+}
+
+.ref-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px 14px 26px;
+  border-bottom: 12px solid transparent;
+  border-image: var(--ref-stripe) 12;
+}
+
+.ref-modal-count {
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ref-yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.ref-modal-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.ref-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--ref-line);
+  background: var(--ref-black);
+  color: var(--ref-white);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ref-icon-btn:hover {
+  border-color: var(--ref-yellow);
+  color: var(--ref-yellow);
+}
+
+.ref-icon-btn--yellow {
+  background: var(--ref-yellow);
+  border-color: var(--ref-yellow);
+  color: var(--ref-black);
+}
+
+.ref-icon-btn--yellow:hover {
+  background: var(--ref-white);
+  border-color: var(--ref-white);
+  color: var(--ref-black);
+}
+
+.ref-modal-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ref-modal-media {
+  min-width: 0;
+}
+
+.ref-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(24px, 3.5vw, 48px);
+}
+
+.ref-modal-title {
+  margin: 0;
+  font-family: var(--ref-display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.ref-modal-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: auto;
+  padding: 0 26px;
+  border-radius: 12px;
+  background: var(--ref-yellow);
+  color: var(--ref-black);
+  font-family: var(--ref-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ref-modal-cta:hover {
+  background: var(--ref-white);
+  color: var(--ref-black);
+}
+
+/* ---------- Fokus (tastatura) ---------- */
+
+.ref-filter:focus-visible,
+.ref-more:focus-visible,
+.ref-open:focus-visible,
+.ref-icon-btn:focus-visible,
+.ref-reviews-link:focus-visible,
+.ref-modal-cta:focus-visible {
+  outline: 3px solid var(--ref-yellow);
+  outline-offset: 3px;
+}
+
+.ref-cta-button:focus-visible {
+  outline: 3px solid var(--ref-black);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Tablet i telefon
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .ref-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+
+  .ref-steps::before {
+    display: none;
+  }
+
+  .ref-reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .ref-featured,
+  .ref-modal-content {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-ba--large {
+    min-height: 0;
+    height: clamp(320px, 60vw, 520px);
+  }
+
+  .ref-ba--modal {
+    min-height: 0;
+    height: clamp(280px, 55vw, 480px);
+  }
+}
+
+@media (max-width: 900px) {
+  .ref-hero-inner,
+  .ref-grid,
+  .ref-where-grid,
+  .ref-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Koraci jedan ispod drugog, sa linijom sa strane */
+  .ref-steps {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .ref-steps::before {
+    display: block;
+    top: 20px;
+    bottom: 20px;
+    left: 31px;
+    right: auto;
+    width: 10px;
+    height: auto;
+  }
+
+  .ref-step {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 18px;
+    row-gap: 8px;
+  }
+
+  .ref-step-number {
+    grid-row: span 2;
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ref-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-ba {
+    height: 260px;
+  }
+
+  .ref-ba-knob {
+    width: 50px;
+    height: 50px;
+  }
+
+  .ref-ba-tag {
+    top: 14px;
+    font-size: 0.75rem;
+  }
+
+  .ref-ba-tag--before {
+    left: 14px;
+  }
+
+  .ref-ba-tag--after {
+    right: 14px;
+  }
+
+  .ref-more,
+  .ref-open,
+  .ref-modal-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ref-modal {
+    padding: 0;
+  }
+
+  .ref-modal-box {
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .ref-icon-btn {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ref-marquee-track,
+  .ref-card,
+  .ref-modal-box {
+    animation: none;
+  }
+
+  .ref-card,
+  .ref-ba-knob,
+  .ref-cta-button,
+  .ref-bar-fill,
+  .ref-progress-fill,
+  .ref-step-number {
+    transition: none;
+  }
+
+  .ref-card:hover,
+  .ref-cta-button:hover,
+  .ref-step:hover .ref-step-number {
+    transform: none;
+  }
+}

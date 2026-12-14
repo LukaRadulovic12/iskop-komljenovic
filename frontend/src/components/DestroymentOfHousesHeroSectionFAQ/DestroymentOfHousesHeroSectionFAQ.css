@@ -1,0 +1,282 @@
+/* Stilovi za komponentu Utisci (Utisci.jsx) */
+/* Reset, fontovi, :root boje i html/body pravila su u src/index.css (globalno). */
+.ut-root {
+  --ut-text: var(--boja-bela);
+  --ut-muted: color-mix(in srgb, var(--boja-bela) 68%, transparent);
+  --ut-rule: color-mix(in srgb, var(--boja-bela) 16%, transparent);
+  --ut-star: var(--boja-zuta);
+  --ut-star-off: color-mix(in srgb, var(--boja-bela) 24%, transparent);
+  --ut-scrim-rgb: 21 33 45;
+  --ut-gutter: clamp(16px, 5vw, 72px);
+  --ut-max: 1240px;
+
+  position: relative;
+  height: 40vh;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(14px, 2.4vh, 28px);
+  padding-block: clamp(16px, 3.5vh, 40px);
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ut-text);
+  font: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--ut-scrim-rgb) / 0) 0%,
+    rgb(var(--ut-scrim-rgb) / 0.55) 38%,
+    rgb(var(--ut-scrim-rgb) / 0.92) 100%
+  );
+}
+.ut-root *,
+.ut-root *::before,
+.ut-root *::after {
+  box-sizing: border-box;
+}
+.ut-abs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+.ut-plain {
+  background: none;
+}
+.ut-light {
+  --ut-text: var(--boja-plava-tamna);
+  --ut-muted: color-mix(in srgb, var(--boja-plava-tamna) 66%, transparent);
+  --ut-rule: color-mix(in srgb, var(--boja-plava-tamna) 14%, transparent);
+  --ut-star: var(--boja-zuta-tamna);
+  --ut-star-off: color-mix(in srgb, var(--boja-plava-tamna) 16%, transparent);
+  --ut-scrim-rgb: 244 241 234;
+}
+
+/* Zvezdice */
+.ut-stars {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+  vertical-align: middle;
+}
+.ut-stars-row {
+  display: flex;
+  gap: 2px;
+}
+.ut-stars-row svg {
+  flex: none;
+  width: var(--ut-star-size);
+  height: var(--ut-star-size);
+}
+.ut-stars-off {
+  color: var(--ut-star-off);
+}
+.ut-stars-on {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--ut-star);
+}
+
+/* Sažetak */
+.ut-summary {
+  width: 100%;
+  max-width: calc(var(--ut-max) + 2 * var(--ut-gutter));
+  margin-inline: auto;
+  padding-inline: var(--ut-gutter);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.ut-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ut-score-num {
+  font-size: clamp(2.125rem, 3.6vw, 3rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ut-score-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ut-score-count {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--ut-muted);
+}
+.ut-recommend {
+  margin: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--ut-rule);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ut-muted);
+}
+.ut-recommend strong {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ut-text);
+}
+.ut-link {
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ut-text);
+  text-decoration: underline;
+  text-decoration-color: var(--ut-rule);
+  text-underline-offset: 4px;
+  border-radius: 4px;
+}
+.ut-link:hover {
+  text-decoration-color: currentColor;
+}
+.ut-link:focus-visible {
+  outline: 2px solid var(--ut-star);
+  outline-offset: 4px;
+}
+
+/* Traka sa utiscima */
+.ut-marquee {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--boja-crna) 6%,
+    var(--boja-crna) 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--boja-crna) 6%,
+    var(--boja-crna) 94%,
+    transparent
+  );
+}
+.ut-track {
+  display: flex;
+  width: max-content;
+  animation: ut-scroll var(--ut-duration, 60s) linear infinite;
+}
+.ut-group {
+  display: flex;
+}
+.ut-item {
+  margin: 0;
+  width: clamp(270px, 28vw, 370px);
+  padding: 2px 30px;
+  border-left: 1px solid var(--ut-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ut-quote {
+  margin: 0;
+}
+.ut-quote p {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+.ut-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+.ut-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--boja-bela);
+  background: var(--ut-hue, var(--boja-plava));
+}
+.ut-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.ut-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ut-role {
+  font-size: 0.8125rem;
+  color: var(--ut-muted);
+}
+
+@keyframes ut-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-height: 880px) {
+  .ut-quote p {
+    -webkit-line-clamp: 4;
+  }
+}
+@media (max-width: 640px) {
+  .ut-summary {
+    gap: 10px 20px;
+  }
+  .ut-recommend {
+    padding-left: 20px;
+  }
+  .ut-link {
+    margin-left: 0;
+  }
+  .ut-item {
+    width: 80vw;
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 420px) {
+  .ut-recommend {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ut-track {
+    animation: none;
+  }
+  .ut-marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ut-item {
+    scroll-snap-align: start;
+  }
+  .ut-group[aria-hidden="true"] {
+    display: none;
+  }
+}

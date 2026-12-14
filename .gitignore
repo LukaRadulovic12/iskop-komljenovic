@@ -1,0 +1,77 @@
+# ── Zavisnosti ─────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ── Build izlaz ────────────────────────────
+dist/
+dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# ── Tajne i lokalna podešavanja ────────────
+# (API ključevi, lozinke, tokeni — nikad na GitHub)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# ── Logovi ─────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Lokalni alati (Claude Code, Impeccable) ─
+.claude/settings.local.json
+**/.claude/settings.local.json
+.impeccable/
+**/.impeccable/
+
+# ── Sirovi video materijal ─────────────────
+# Originali su preko 100 MB (GitHub ih ne prima);
+# sajt koristi kompresovane verzije iz frontend/public.
+originali-videa/
+
+# ── Izvorni 3D fajlovi i arhive ────────────
+# Sajt učitava samo gotove .glb modele iz public/models
+# i raspakovane slike/videe; ove arhive kod ne koristi,
+# a mnoge su preko GitHub-ovog limita od 100 MB.
+*.zip
+*.rar
+*.7z
+*.unitypackage
+*.fbx
+*.blend
+*.max
+*.c4d
+
+# ── Nekorišćeni stock video snimci (73–128 MB) ─
+frontend/src/assets/images/12414075-uhd_2560_1440_60fps.mp4
+frontend/src/assets/images/6244071-uhd_2560_1440_30fps.mp4
+
+# ── Editor i sistem ────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Rezervna kopija stare git istorije ──
+.git-staro/

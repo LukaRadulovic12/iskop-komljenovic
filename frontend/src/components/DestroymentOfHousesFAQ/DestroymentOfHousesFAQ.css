@@ -1,0 +1,113 @@
+#destroyment-of-houses-faq-section-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 120px) clamp(16px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+#destroyment-of-houses-faq-title {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+#destroyment-of-houses-faq-list {
+  border-top: 3px solid var(--boja-zuta);
+}
+
+.destroyment-of-houses-faq-item {
+  border-bottom: 3px solid var(--boja-zuta);
+}
+
+/* pitanje = dugme preko cele širine */
+.destroyment-of-houses-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: clamp(16px, 2.5vw, 28px) 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.destroyment-of-houses-faq-question:focus-visible {
+  outline: 3px solid var(--boja-zuta);
+  outline-offset: 2px;
+}
+
+.destroyment-of-houses-faq-number {
+  flex: none;
+  font-size: 0.7em;
+  opacity: 0.6;
+}
+
+.destroyment-of-houses-faq-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* plus koji se okrene u X */
+.destroyment-of-houses-faq-icon {
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  display: grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 1em;
+  line-height: 1;
+  transition:
+    transform 0.3s,
+    background-color 0.3s;
+}
+
+.is-open .destroyment-of-houses-faq-icon {
+  transform: rotate(45deg);
+  background-color: var(--boja-zuta);
+  border-color: var(--boja-zuta);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+
+/* odgovor — animira se visina od 0 do pune */
+.destroyment-of-houses-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s ease,
+    visibility 0.3s;
+}
+
+.is-open .destroyment-of-houses-faq-answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.destroyment-of-houses-faq-answer > div {
+  overflow: hidden;
+}
+
+.destroyment-of-houses-faq-answer p {
+  margin: 0;
+  padding: 0 4px clamp(18px, 2.5vw, 28px);
+  max-width: 65ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+@media (min-width: 769px) {
+  /* na desktopu odgovor počinje u ravni sa tekstom pitanja */
+  .destroyment-of-houses-faq-answer p {
+    padding-left: 3.2rem;
+  }
+}

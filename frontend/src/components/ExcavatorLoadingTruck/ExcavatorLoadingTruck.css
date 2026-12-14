@@ -1,0 +1,188 @@
+/* Unbounded sa Google Fonts — @import mora biti na samom vrhu fajla */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&display=swap");
+
+#excavator-loads-truck {
+  --elt-bg: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  --elt-ink: var(--boja-bela);
+  --elt-muted: color-mix(in srgb, var(--boja-bela) 72%, transparent);
+  --elt-accent: var(--boja-zuta);
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--elt-bg);
+  color: var(--elt-ink);
+}
+
+/* 3D scena preko cele sekcije */
+#excavator-loads-truck .elt-canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+}
+
+/* tamni prelaz da veliki tekst ostane čitljiv preko scene */
+#excavator-loads-truck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 88%, transparent) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 45%, transparent) 45%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 55%, transparent) 0%, transparent 35%);
+}
+
+.elt-copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(1180px, 94vw);
+  padding: clamp(4.5rem, 11vh, 8.5rem) clamp(1.25rem, 5vw, 4.5rem) 0;
+  pointer-events: none;
+}
+.elt-copy > * {
+  pointer-events: auto;
+}
+
+.elt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--elt-accent);
+}
+.elt-kicker::before {
+  content: "";
+  width: 2.5em;
+  height: 2px;
+  background: currentColor;
+}
+
+.elt-copy h2 {
+  margin: 0.35em 0 0.35em;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 7.4vw, 7.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 6px 40px color-mix(in srgb, var(--boja-crna) 55%, transparent);
+}
+.elt-copy h2 > span {
+  display: block;
+}
+.elt-copy h2 .elt-accent {
+  color: var(--elt-accent);
+}
+
+.elt-copy p {
+  max-width: 36ch;
+  margin: 0 0 2rem;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--elt-muted);
+}
+
+.elt-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 1.05em 1.7em;
+  border-radius: 999px;
+  background: var(--elt-accent);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  text-decoration: none;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--boja-zuta) 25%, transparent);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.elt-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--boja-zuta) 35%, transparent);
+}
+.elt-cta:focus-visible {
+  outline: 3px solid var(--elt-ink);
+  outline-offset: 3px;
+}
+.elt-cta span {
+  transition: transform 0.2s ease;
+}
+.elt-cta:hover span {
+  transform: translateX(4px);
+}
+
+/* oznaka stanja dole levo */
+.elt-status {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.7em 1.15em;
+  border: 1px solid color-mix(in srgb, var(--boja-bela) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 60%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.72rem, 0.9vw, 0.85rem);
+  letter-spacing: 0.04em;
+}
+.elt-dot {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--elt-accent);
+  animation: elt-pulse 1.6s ease-in-out infinite;
+}
+@keyframes elt-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--boja-zuta) 60%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 0.5em transparent;
+  }
+}
+
+/* telefon: tekst gore, bager ispod */
+@media (max-width: 700px) {
+  #excavator-loads-truck::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 90%, transparent) 0%,
+      color-mix(in srgb, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 50%, transparent) 45%,
+      transparent 65%
+    );
+  }
+  .elt-copy h2 {
+    font-size: clamp(2.1rem, 10.5vw, 3.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elt-dot {
+    animation: none;
+  }
+  .elt-cta,
+  .elt-cta span {
+    transition: none;
+  }
+}

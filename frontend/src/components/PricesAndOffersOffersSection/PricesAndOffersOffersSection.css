@@ -1,0 +1,343 @@
+#prices-packages {
+  --accent: var(--boja-zuta);
+  --text: var(--boja-bela);
+  --muted: color-mix(in srgb, var(--boja-bela) 60%, transparent);
+  --line: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  width: 100%;
+  min-height: 230vh;
+  box-sizing: border-box;
+  padding: clamp(64px, 10vh, 120px) clamp(16px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vh, 56px);
+  background: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  color: var(--text);
+}
+
+/* ---------- Naslov ---------- */
+.packages-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.packages-kicker {
+  font:
+    600 12px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.packages-header h2 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 110px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.packages-header h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Mreža: 3 / 2 / 1 kolona, popunjava visinu ---------- */
+.packages-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(16px, 2vw, 24px);
+}
+@media (max-width: 1024px) {
+  .packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Kartica ---------- */
+.package-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 2.5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  opacity: 0;
+  /* hover koristi "translate", ulazna animacija koristi "transform" → ne sudaraju se */
+  translate: 0 0;
+  transition:
+    translate 0.45s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.45s var(--ease);
+}
+#prices-packages.is-visible .package-card {
+  animation: package-in 0.7s var(--ease) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes package-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.package-card:hover {
+  translate: 0 -8px;
+  border-color: var(--accent);
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--boja-crna) 45%, transparent);
+}
+
+/* narandžasti sjaj koji se podigne odozdo na hover */
+.package-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--boja-zuta) 16%, transparent),
+    transparent 70%
+  );
+  transform: translateY(100%);
+  transition: transform 0.55s var(--ease);
+}
+.package-card:hover::before {
+  transform: translateY(0);
+}
+
+/* istaknute kartice */
+.package-card.featured {
+  border-color: color-mix(in srgb, var(--boja-zuta) 55%, transparent);
+  background: linear-gradient(180deg, var(--boja-braon-tamna) 0%, color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)) 60%);
+}
+
+.package-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 26px;
+}
+.package-index {
+  font:
+    600 13px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.package-card:hover .package-index {
+  color: var(--accent);
+}
+.package-badge {
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  font:
+    700 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.package-tag {
+  margin-top: 12px;
+  font:
+    600 12px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.package-title {
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* cena */
+.package-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.package-old {
+  width: 100%;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.package-amount {
+  display: inline-block;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  transform-origin: left bottom;
+  transition: scale 0.4s var(--ease);
+}
+.package-card:hover .package-amount {
+  scale: 1.05;
+}
+.package-currency {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.package-saving {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--boja-zuta) 14%, transparent);
+  color: var(--boja-zuta);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* stavke */
+.package-features {
+  margin: 8px 0 24px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.package-features li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--boja-bela) 85%, transparent);
+}
+.package-features li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.35em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+/* dugme (uvek na dnu kartice) */
+.package-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.package-cta span {
+  transition: translate 0.3s var(--ease);
+}
+.package-cta:hover,
+.package-card.featured .package-cta {
+  background: var(--accent);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+}
+.package-cta:hover span {
+  translate: 5px 0;
+}
+.package-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-card,
+  #prices-packages.is-visible .package-card {
+    opacity: 1;
+    animation: none;
+  }
+  #prices-packages * {
+    transition: none !important;
+  }
+}
+.packages-grid {
+  font-family: "Unbounded", sans-serif;
+}
+.packages-grid span {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+}
+/* ---------- 3D bager u svakoj kartici ---------- */
+.package-cta {
+  margin-top: 8px;
+}
+.package-model {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% 78%,
+      color-mix(in srgb, var(--boja-zuta) 18%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  transition: border-color 0.3s;
+}
+/* tanka narandžasta "orbita" ispod bagera */
+.package-model::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 72%;
+  aspect-ratio: 4 / 1;
+  border: 1px dashed color-mix(in srgb, var(--boja-zuta) 35%, transparent);
+  border-radius: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.package-card:hover .package-model {
+  border-color: color-mix(in srgb, var(--boja-zuta) 50%, transparent);
+}

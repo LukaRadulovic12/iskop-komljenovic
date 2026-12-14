@@ -1,0 +1,106 @@
+.stats-section {
+  background: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela));
+  color: var(--boja-bela);
+  padding: clamp(64px, 12vh, 140px) clamp(20px, 5vw, 72px);
+}
+
+.stats-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stats-section.is-visible .stats-item {
+  opacity: 1;
+  transform: none;
+}
+
+.stats-number {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--boja-zuta);
+  font-variant-numeric: tabular-nums; /* cifre se ne "tresu" dok broje */
+}
+
+.stats-suffix {
+  color: var(--boja-bela);
+  margin-left: 0.05em;
+}
+
+.stats-line {
+  display: block;
+  width: 0;
+  height: 3px;
+  margin: 20px 0 16px;
+  background: var(--boja-zuta);
+  transition: width 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+}
+
+.stats-section.is-visible .stats-line {
+  width: 56px;
+}
+
+.stats-label {
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-bela) 70%, transparent);
+}
+
+/* ---------- kompaktna verzija (u hero sekciji preko videa) ---------- */
+.stats-section--compact {
+  background: transparent;
+  padding: 0;
+  margin-top: clamp(32px, 6vh, 64px);
+}
+.stats-section--compact .stats-grid {
+  gap: clamp(20px, 4vw, 72px);
+}
+.stats-section--compact .stats-number {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--boja-crna) 45%, transparent);
+}
+.stats-section--compact .stats-line {
+  margin: 14px 0 10px;
+}
+.stats-section--compact .stats-label {
+  font-size: clamp(0.75rem, 0.9vw, 0.85rem); /* min 12px na telefonu */
+  color: color-mix(in srgb, var(--boja-bela) 85%, transparent);
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--boja-crna) 50%, transparent);
+}
+
+@media (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .stats-section--compact .stats-grid {
+    grid-template-columns: repeat(3, 1fr); /* u hero-u ostaju u jednom redu */
+    gap: 12px;
+  }
+  .stats-section--compact .stats-label {
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-item,
+  .stats-line {
+    transition: none;
+  }
+}

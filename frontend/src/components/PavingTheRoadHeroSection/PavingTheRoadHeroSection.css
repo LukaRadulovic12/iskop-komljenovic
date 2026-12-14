@@ -1,0 +1,137 @@
+/* =========================================================
+   PavingTheRoadHeroSection – responsive styles
+   ========================================================= */
+
+#paving-the-road-hero-section-container {
+  position: relative; /* sve absolute pozicije se računaju u odnosu na hero */
+  width: 100%;
+  height: 100vh; /* fallback za starije browsere */
+  height: 100svh; /* mobilni: ne skače kad se pojavi/sakrije adresna traka */
+  min-height: 480px;
+  overflow: hidden;
+  isolation: isolate; /* z-index slojevi ostaju unutar hero sekcije */
+}
+
+/* ---------- Pozadinska slika ---------- */
+#paving-the-road-hero-section-background-image-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#paving-the-road-hero-section-background-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ---------- Tamni overlay ---------- */
+#paving-the-road-hero-section-background-overlay-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--boja-crna) 50%, transparent);
+}
+
+/* ---------- Tekst ---------- */
+#paving-the-road-hero-section-text-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 clamp(1rem, 5vw, 4rem);
+  box-sizing: border-box;
+}
+
+#paving-the-road-hero-section-text-container h1 {
+  margin: 0 0 clamp(0.5rem, 2vw, 1rem);
+  font-size: clamp(2.5rem, 9vw, 8rem);
+  line-height: 1.05;
+  color: var(--boja-bela);
+  word-wrap: break-word;
+}
+
+#paving-the-road-hero-section-text-container h1 span {
+  display: inline-block;
+  font-size: clamp(3rem, 11vw, 10rem);
+  color: var(--boja-zuta);
+}
+
+#paving-the-road-hero-section-text-container p {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(1.1rem, 3vw, 2.5rem);
+  line-height: 1.4;
+  color: var(--boja-bela);
+}
+
+#paving-the-road-hero-section-text-container button {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(0.7rem, 1.5vw, 1rem) clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1rem, 2.5vw, 2.5rem);
+  font-weight: 700;
+  background-color: var(--boja-zuta);
+  color: color-mix(in srgb, var(--boja-crna) 95%, var(--boja-bela)); /* tamni tekst – beli na žutom se slabo čita */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#paving-the-road-hero-section-text-container button:hover {
+  background-color: var(--boja-zuta-tamna);
+  transform: translateY(-2px);
+}
+
+#paving-the-road-hero-section-text-container button:focus-visible {
+  outline: 3px solid var(--boja-bela);
+  outline-offset: 3px;
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 560px) {
+  #paving-the-road-hero-section-text-container button {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ---------- Telefon u landscape položaju (nizak ekran) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  #paving-the-road-hero-section-container {
+    min-height: 100svh;
+  }
+
+  #paving-the-road-hero-section-text-container h1 {
+    font-size: clamp(2rem, 7vh, 3.5rem);
+  }
+
+  #paving-the-road-hero-section-text-container h1 span {
+    font-size: clamp(2.4rem, 9vh, 4.5rem);
+  }
+
+  #paving-the-road-hero-section-text-container p {
+    font-size: 1rem;
+  }
+
+  #paving-the-road-hero-section-text-container button {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #paving-the-road-hero-section-text-container button {
+    transition: none;
+  }
+}

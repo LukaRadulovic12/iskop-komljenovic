@@ -1,0 +1,725 @@
+/* Fontovi: obriši ovaj red ako ih već učitavaš */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
+
+/* =========================================================
+   Sekcija: Okvirne cene
+   ========================================================= */
+
+.poe-prices {
+  --p-ink: var(--boja-crna);
+  --p-paper: var(--boja-bela);
+  --p-white: var(--boja-bela);
+  --p-yellow: var(--boja-zuta);
+  --p-muted: color-mix(in srgb, var(--boja-crna) 70%, var(--boja-bela));
+  --p-display: "Unbounded", "Arial var(--boja-crna)", sans-serif;
+  --p-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --p-body: "Inter", system-ui, sans-serif;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(64px, 9vw, 140px) clamp(16px, 5vw, 96px);
+  background: var(--p-paper);
+  color: var(--p-ink);
+  font-family: var(--p-body);
+}
+
+.poe-prices *,
+.poe-prices *::before,
+.poe-prices *::after {
+  box-sizing: border-box;
+}
+
+.poe-prices button {
+  font-family: inherit;
+}
+
+.poe-prices-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+/* ---------- Naslov ---------- */
+
+.poe-prices-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 24px;
+  border-bottom: 3px solid var(--p-ink);
+}
+
+.poe-prices-head-text {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.poe-prices-eyebrow,
+.poe-prices-small {
+  font-family: var(--p-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.poe-prices-title {
+  margin: 0;
+  font-family: var(--p-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 112px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* "cene" ukoso, kao nalepnica */
+.poe-prices-title span {
+  display: inline-block;
+  background: var(--p-yellow);
+  padding: 0 0.12em;
+  transform: rotate(-2deg);
+  box-shadow: 6px 6px 0 var(--p-ink);
+}
+
+.poe-prices-lead {
+  margin: 6px 0 0;
+  max-width: 760px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+}
+
+.poe-prices-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poe-prices-switch {
+  display: inline-flex;
+  border: 2px solid var(--p-ink);
+  background: var(--p-white);
+}
+
+.poe-prices-switch button {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: var(--p-ink);
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.poe-prices-switch button + button {
+  border-left: 2px solid var(--p-ink);
+}
+
+.poe-prices-switch button[aria-pressed="true"] {
+  background: var(--p-ink);
+  color: var(--p-yellow);
+}
+
+/* ---------- Mreža kartica (različite veličine) ---------- */
+
+.poe-prices-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, auto);
+  gap: 20px;
+}
+
+.poe-prices-card--iskop {
+  grid-column: 1 / span 7;
+  grid-row: span 2;
+}
+.poe-prices-card--sat {
+  grid-column: 8 / span 5;
+}
+.poe-prices-card--odvoz {
+  grid-column: 8 / span 5;
+}
+.poe-prices-card--dolazak {
+  grid-column: 1 / span 4;
+}
+.poe-prices-card--dorada {
+  grid-column: 5 / span 4;
+}
+.poe-prices-card--zatrpavanje {
+  grid-column: 9 / span 4;
+}
+
+/* ---------- Kartica: zajedničko ---------- */
+
+.poe-prices-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 36px);
+  border: 2px solid var(--p-ink);
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  /* ulazak pri skrolovanju (translate, da hover može da koristi transform) */
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.poe-prices-grid.is-visible .poe-prices-card {
+  animation: poe-prices-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--poe-delay);
+}
+
+@keyframes poe-prices-in {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.poe-prices-grid.is-visible .poe-prices-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--p-ink);
+}
+
+.poe-prices-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.poe-prices-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid currentColor;
+}
+
+.poe-prices-tag {
+  padding: 6px 12px;
+  background: var(--p-ink);
+  color: var(--p-yellow);
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.poe-prices-num {
+  margin-left: auto;
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0.6;
+}
+
+.poe-prices-card-title {
+  margin: 0;
+  font-family: var(--p-display);
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.poe-prices-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.poe-prices-from {
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.poe-prices-value {
+  font-family: var(--p-display);
+  font-weight: 900;
+  font-size: clamp(38px, 3.6vw, 56px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: poe-prices-flip 0.4s ease;
+}
+
+.poe-prices-value.is-placeholder {
+  font-size: clamp(28px, 2.6vw, 40px);
+}
+
+@keyframes poe-prices-flip {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.poe-prices-unit {
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.poe-prices-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.poe-prices-more {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.poe-prices-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.poe-prices-toggle-icon {
+  display: inline-flex;
+  transition: transform 0.25s ease;
+}
+
+.poe-prices-toggle[aria-expanded="true"] .poe-prices-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.poe-prices-includes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: poe-prices-flip 0.3s ease;
+}
+
+.poe-prices-includes[hidden] {
+  display: none !important;
+}
+
+.poe-prices-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.poe-prices-check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  background: var(--p-ink);
+  color: var(--p-yellow);
+}
+
+/* ---------- Varijante kartica ---------- */
+
+/* 1. Velika žuta */
+.poe-prices-card--featured {
+  background: var(--p-yellow);
+  color: var(--p-ink);
+  justify-content: space-between;
+}
+
+.poe-prices-card--featured::after {
+  /* veliko "m³" u pozadini */
+  content: "m³";
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.22em;
+  font-family: var(--p-display);
+  font-weight: 900;
+  font-size: clamp(160px, 18vw, 300px);
+  line-height: 1;
+  color: color-mix(in srgb, var(--boja-crna) 7%, transparent);
+  pointer-events: none;
+}
+
+.poe-prices-card--featured .poe-prices-card-title {
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.05;
+}
+
+.poe-prices-card--featured .poe-prices-value {
+  font-size: clamp(64px, 7.5vw, 124px);
+}
+
+.poe-prices-card--featured .poe-prices-value.is-placeholder {
+  font-size: clamp(48px, 5.5vw, 88px);
+}
+
+.poe-prices-card--featured .poe-prices-text {
+  font-size: 18px;
+  max-width: 520px;
+}
+
+.poe-prices-card--featured .poe-prices-includes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--p-ink);
+}
+
+.poe-prices-card--featured .poe-prices-includes[hidden] {
+  display: none;
+}
+
+.poe-prices-card--featured .poe-prices-includes li {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* 2. Crna */
+.poe-prices-card--dark {
+  background: var(--p-ink);
+  color: var(--boja-bela);
+}
+
+.poe-prices-card--dark .poe-prices-value {
+  color: var(--p-yellow);
+}
+
+.poe-prices-card--dark .poe-prices-text {
+  color: color-mix(in srgb, var(--boja-crna) 20%, var(--boja-bela));
+}
+
+.poe-prices-card--dark .poe-prices-check {
+  background: var(--p-yellow);
+  color: var(--p-ink);
+}
+
+.poe-prices-grid.is-visible .poe-prices-card--dark:hover {
+  box-shadow: 8px 8px 0 var(--p-yellow);
+}
+
+/* 3. Bela */
+.poe-prices-card--light {
+  background: var(--p-white);
+}
+
+.poe-prices-card--light .poe-prices-text {
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+/* 4. Prugasta (građevinska traka) */
+.poe-prices-card--stripe {
+  background: var(--p-white);
+}
+
+.poe-prices-card--stripe::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--p-yellow) 0 14px,
+    var(--p-ink) 14px 28px
+  );
+}
+
+.poe-prices-card--stripe .poe-prices-card-top {
+  margin-top: 10px;
+}
+
+.poe-prices-card--stripe .poe-prices-text {
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+/* 5. Samo okvir, isprekidan, kao skica */
+.poe-prices-card--outline {
+  background: transparent;
+  border-style: dashed;
+}
+
+.poe-prices-card--outline .poe-prices-icon {
+  background: var(--p-yellow);
+  border-color: var(--p-yellow);
+}
+
+.poe-prices-card--outline .poe-prices-text {
+  color: color-mix(in srgb, var(--boja-crna) 80%, var(--boja-bela));
+}
+
+/* ---------- Uslovi: otcepljeni račun ---------- */
+
+.poe-prices-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr) auto;
+  align-items: stretch;
+  background: var(--p-white);
+  border: 2px solid var(--p-ink);
+}
+
+/* perforacija između delova */
+.poe-prices-ticket-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 28px;
+  border-right: 3px dashed var(--p-ink);
+}
+
+.poe-prices-ticket-stub strong {
+  font-family: var(--p-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.poe-prices-terms {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.poe-prices-terms div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 22px;
+  border-right: 1px solid color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+}
+
+.poe-prices-terms dt {
+  font-family: var(--p-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.poe-prices-terms dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.poe-prices-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 30px;
+  background: var(--p-ink);
+  color: var(--p-yellow);
+  font-family: var(--p-display);
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.poe-prices-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.poe-prices-cta:hover {
+  background: var(--p-yellow);
+  color: var(--p-ink);
+}
+
+.poe-prices-cta:hover svg {
+  transform: translateX(5px);
+}
+
+/* ---------- Fokus ---------- */
+
+.poe-prices-switch button:focus-visible,
+.poe-prices-toggle:focus-visible,
+.poe-prices-cta:focus-visible {
+  outline: 3px solid var(--p-ink);
+  outline-offset: 3px;
+}
+
+.poe-prices-card--dark .poe-prices-toggle:focus-visible {
+  outline-color: var(--p-yellow);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+  .poe-prices-card--iskop {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .poe-prices-card--sat,
+  .poe-prices-card--odvoz,
+  .poe-prices-card--dolazak,
+  .poe-prices-card--dorada {
+    grid-column: span 6;
+  }
+  .poe-prices-card--zatrpavanje {
+    grid-column: 1 / -1;
+  }
+
+  .poe-prices-ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .poe-prices-ticket-stub {
+    border-right: 0;
+    border-bottom: 3px dashed var(--p-ink);
+  }
+
+  .poe-prices-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poe-prices-terms div {
+    border-bottom: 1px solid color-mix(in srgb, var(--boja-crna) 15%, var(--boja-bela));
+  }
+
+  .poe-prices-cta {
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Telefon ---------- */
+
+@media (max-width: 680px) {
+  .poe-prices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poe-prices-card--iskop,
+  .poe-prices-card--sat,
+  .poe-prices-card--odvoz,
+  .poe-prices-card--dolazak,
+  .poe-prices-card--dorada,
+  .poe-prices-card--zatrpavanje {
+    grid-column: 1 / -1;
+  }
+
+  .poe-prices-card--featured .poe-prices-includes {
+    grid-template-columns: 1fr;
+  }
+
+  .poe-prices-switch {
+    width: 100%;
+  }
+
+  .poe-prices-switch button {
+    flex: 1;
+  }
+}
+
+/* ---------- Bez animacija ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .poe-prices-card {
+    opacity: 1;
+    translate: none;
+  }
+
+  .poe-prices-grid.is-visible .poe-prices-card {
+    animation: none;
+  }
+
+  .poe-prices-value,
+  .poe-prices-includes {
+    animation: none;
+  }
+
+  .poe-prices-grid.is-visible .poe-prices-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Primer računa u velikoj kartici ---------- */
+
+.poe-prices-example {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+  background: var(--p-ink);
+  color: var(--boja-bela);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--boja-crna) 25%, transparent);
+}
+
+.poe-prices-example-label {
+  font-family: var(--p-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-crna) 25%, var(--boja-bela));
+}
+
+.poe-prices-example-line {
+  font-family: var(--p-mono);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.poe-prices-example-line strong {
+  color: var(--p-yellow);
+  white-space: nowrap;
+}
+
+.poe-prices-example a {
+  align-self: flex-start;
+  color: var(--p-yellow);
+  font-family: var(--p-mono);
+  font-weight: 600;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}

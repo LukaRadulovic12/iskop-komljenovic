@@ -1,0 +1,127 @@
+.hm-price-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+.hm-price-chips {
+  margin-top: 36px;
+}
+
+/* žuta kartica sa odgovorom */
+.hm-price-card {
+  position: relative;
+  border-radius: 28px;
+  background: var(--hm-acc);
+  color: var(--boja-crna);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--boja-zuta) 45%, transparent);
+}
+.hm-price-card::after {
+  /* kose crne linije u uglu */
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: 26px;
+  width: 200px;
+  height: 22px;
+  transform: rotate(45deg);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--boja-crna) 0 14px,
+    transparent 14px 28px
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+.hm-price-card-in {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 3.4vw, 48px);
+  animation: hm-price-in 0.35s ease;
+}
+@keyframes hm-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.hm-price-tag {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--boja-crna);
+  color: var(--boja-zuta);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hm-price-card h3 {
+  margin-top: 18px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.hm-price-sub {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--boja-crna) 70%, transparent);
+}
+.hm-price-card ul {
+  margin: 12px 0 30px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.hm-price-card li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.hm-price-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%23ffcc00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 14px no-repeat,
+    var(--boja-crna);
+}
+.hm-price-card .hm-btn:focus-visible {
+  outline-color: var(--boja-crna);
+}
+.hm-price-note {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--boja-crna) 75%, transparent);
+}
+
+@media (max-width: 900px) {
+  .hm-price-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .hm-price-card .hm-btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-price-card-in {
+    animation: none;
+  }
+}

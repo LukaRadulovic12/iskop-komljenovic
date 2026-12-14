@@ -1,0 +1,403 @@
+/* ==========================================================================
+   FOOTER — crno / žuto, veliki tekst. Sve je ograničeno na .ft
+   ========================================================================== */
+.ft {
+  --ft-y: var(--boja-zuta);
+  --ft-bg: var(--boja-crna);
+  --ft-ink: var(--boja-bela);
+  --ft-mute: color-mix(in srgb, var(--boja-bela) 66%, transparent);
+  --ft-line: color-mix(in srgb, var(--boja-zuta) 22%, transparent);
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+  background-color: var(--ft-bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--boja-bela) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--boja-bela) 3.5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: var(--ft-ink);
+  text-align: left;
+}
+.ft :where(*) {
+  font-family: "Inter Tight", system-ui, sans-serif;
+}
+
+.ft-wrap {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* ---------- traka koja klizi ---------- */
+.ft-ticker {
+  background: var(--ft-y);
+  color: var(--boja-crna);
+  border-block: 3px solid var(--boja-crna);
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 14px;
+}
+.ft-ticker-track {
+  display: inline-flex;
+  animation: ft-slide 38s linear infinite;
+}
+.ft-ticker-track > span {
+  display: inline-block;
+  padding-right: 0.4em;
+}
+.ft-ticker span,
+.ft-ticker b {
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.ft-ticker b {
+  display: inline-block;
+  margin-inline: 0.45em;
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+}
+@keyframes ft-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- veliki poziv ---------- */
+.ft-cta {
+  position: relative;
+  padding-block: clamp(64px, 10vw, 140px) clamp(48px, 7vw, 96px);
+  border-bottom: 1px solid var(--ft-line);
+}
+.ft-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ft-y);
+  font-weight: 600;
+  font-size: clamp(14px, 1.3vw, 18px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ft-eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 3px;
+  background: var(--ft-y);
+}
+.ft .ft-big {
+  margin-top: 18px;
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: clamp(64px, 13.5vw, 230px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ft-ink);
+}
+.ft .ft-big span {
+  font-family: inherit;
+  display: block;
+  margin-top: 0.12em; /* mesto za kvačicu na „Č“ */
+  color: var(--ft-y);
+}
+
+.ft-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.ft .ft-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 14px 30px 14px 24px;
+  border-radius: 999px;
+  background: var(--ft-y);
+  color: var(--boja-crna);
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--boja-zuta) 50%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ft .ft-phone:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px -10px color-mix(in srgb, var(--boja-zuta) 55%, transparent);
+}
+.ft .ft-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 26px;
+  border: 2px solid var(--ft-ink);
+  border-radius: 999px;
+  color: var(--ft-ink);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.ft .ft-line-btn:hover {
+  background: var(--ft-ink);
+  color: var(--boja-crna);
+}
+
+/* ---------- kolone ---------- */
+.ft-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.ft .ft-col h3 {
+  margin-bottom: 22px;
+  color: var(--ft-y);
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 40px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.ft-col ul {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.ft .ft-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ft-ink);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.ft .ft-col ul a::before {
+  content: "";
+  width: 0;
+  height: 2px;
+  margin-right: 0;
+  background: var(--ft-y);
+  transition:
+    width 0.25s ease,
+    margin 0.25s ease;
+}
+.ft .ft-col a:hover {
+  color: var(--ft-y);
+}
+.ft .ft-col ul a:hover::before {
+  width: 18px;
+  margin-right: 10px;
+}
+.ft-col dl {
+  display: grid;
+  gap: 18px;
+}
+.ft-col dt {
+  color: var(--ft-mute);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ft-col dd {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ft .ft-col dd a {
+  min-height: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.ft a:focus-visible,
+.ft button:focus-visible {
+  outline: 3px solid var(--ft-y);
+  outline-offset: 4px;
+}
+
+/* ---------- ogroman natpis ---------- */
+.ft-mark {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+  line-height: 0;
+}
+.ft-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ft-mark text {
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: 200px;
+  fill: var(--ft-y);
+  transform: translateY(40%);
+  opacity: 0;
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.8s ease;
+}
+.ft[data-in] .ft-mark text {
+  transform: none;
+  opacity: 1;
+}
+
+/* ---------- donja linija ---------- */
+.ft-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-block: 22px 28px;
+  position: relative;
+  margin-top: clamp(10px, 1.4vw, 18px);
+}
+.ft-bottom p {
+  color: var(--ft-mute);
+  font-size: 15px;
+}
+.ft .ft-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--ft-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ft-ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.ft .ft-top:hover {
+  background: var(--ft-y);
+  color: var(--boja-crna);
+}
+
+.ft-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(16px, 4vw, 48px);
+  right: clamp(16px, 4vw, 48px);
+  height: 3px;
+  background: var(--ft-y);
+}
+
+/* ---------- okrugli bedž (samo veći ekrani) ---------- */
+.ft .ft-badge {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: clamp(180px, 16vw, 240px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  color: var(--ft-y);
+  text-decoration: none;
+}
+.ft-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ft-spin 18s linear infinite;
+}
+.ft-badge text {
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+}
+.ft-badge span {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ft-y);
+  color: var(--boja-crna);
+  font-size: clamp(34px, 3vw, 48px);
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+.ft .ft-badge:hover span {
+  transform: rotate(45deg) scale(1.06);
+}
+@keyframes ft-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .ft .ft-badge {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .ft-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft-col--info {
+    grid-column: 1 / -1;
+  }
+  .ft-col dl {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .ft-cols {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ft .ft-phone,
+  .ft .ft-line-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-ticker-track,
+  .ft-badge svg {
+    animation: none;
+  }
+  .ft-mark text {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

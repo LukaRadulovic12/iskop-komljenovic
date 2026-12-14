@@ -1,0 +1,7 @@
+/* clip umesto hidden: isto seče, ali ne kvari position: sticky */
+#root {
+  overflow: clip;
+}
+picture {
+  display: contents;
+}

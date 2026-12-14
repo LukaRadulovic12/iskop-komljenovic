@@ -1,0 +1,948 @@
+/* =========================================================
+   O NAMA (.ab-…) — sve je ograničeno na .ab
+   Naslovi: Unbounded (kao početna). Duži tekst: Inter Tight,
+   jer se Unbounded teško čita u pasusima.
+   ========================================================= */
+.ab {
+  --ab-navy: var(--boja-plava);
+  --ab-navy-2: var(--boja-plava);
+  --ab-red: var(--boja-braon);
+  --ab-red-hover: var(--boja-braon);
+  --ab-red-soft: var(--boja-braon-svetla);
+  --ab-text: color-mix(in srgb, var(--boja-crna) 85%, var(--boja-bela));
+  --ab-muted: color-mix(in srgb, var(--boja-crna) 60%, var(--boja-bela));
+  --ab-paper: var(--boja-bela);
+  --ab-soft: var(--boja-bela);
+  --ab-line: color-mix(in srgb, var(--boja-plava) 14%, transparent);
+  --ab-head: "Unbounded", sans-serif;
+  --ab-body: "Inter Tight", system-ui, sans-serif;
+  --ab-gutter: clamp(20px, 5vw, 72px);
+  --ab-max: 1320px;
+  --ab-nav: clamp(84px, 15vh, 150px); /* fiksna navigacija iznad sadržaja */
+
+  background: var(--ab-paper);
+  color: var(--ab-text);
+  overflow-x: clip;
+}
+.ab :where(p, li, dd, dt, figcaption, blockquote, span, a, button) {
+  font-family: var(--ab-body);
+}
+.ab :where(h1, h2, h3, .ab-btn, .ab-eyebrow, .ab-hero-badge, .ab-step-time, .ab-tl-when) {
+  font-family: var(--ab-head);
+}
+
+.ab-sec {
+  position: relative;
+  padding-block: clamp(80px, 10vw, 150px);
+  padding-inline: var(--ab-gutter);
+}
+.ab-sec--soft {
+  background: var(--ab-soft);
+}
+.ab-sec--navy {
+  background: var(--ab-navy);
+  color: var(--boja-bela);
+}
+.ab-wrap {
+  max-width: var(--ab-max);
+  margin-inline: auto;
+}
+
+/* ---------- tipografija ---------- */
+.ab-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ab-red);
+}
+.ab-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  background: currentColor;
+}
+.ab-sec--navy .ab-eyebrow {
+  color: var(--ab-red-soft);
+}
+.ab-title {
+  margin-top: 18px;
+  font-size: clamp(28px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ab-navy);
+  text-wrap: balance;
+}
+.ab-title em,
+.ab-hero-title em {
+  font-style: normal;
+  color: var(--ab-red);
+}
+.ab-sec--navy .ab-title {
+  color: var(--boja-bela);
+}
+.ab-lead {
+  margin-top: 20px;
+  max-width: 620px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  color: var(--ab-muted);
+}
+.ab-sec--navy .ab-lead {
+  color: color-mix(in srgb, var(--boja-bela) 78%, transparent);
+}
+.ab-head {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.ab-head--center {
+  text-align: center;
+}
+.ab-head--center .ab-lead {
+  margin-inline: auto;
+}
+.ab-text {
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--boja-crna) 70%, var(--boja-bela));
+}
+.ab-text + .ab-text {
+  margin-top: 1.2em;
+}
+.ab-text--big {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.6;
+  color: var(--ab-text);
+}
+.ab-sec--navy .ab-text {
+  color: color-mix(in srgb, var(--boja-bela) 74%, transparent);
+}
+
+/* ---------- dugmad ---------- */
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.ab-btn--red {
+  background: var(--ab-red);
+  color: var(--boja-bela);
+}
+.ab-btn--red:hover {
+  background: var(--ab-red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--boja-braon) 60%, transparent);
+}
+.ab-btn--line {
+  color: var(--ab-navy);
+  box-shadow: inset 0 0 0 2px var(--ab-navy);
+}
+.ab-btn--line:hover {
+  background: var(--ab-navy);
+  color: var(--boja-bela);
+}
+.ab-btn--light {
+  background: var(--boja-bela);
+  color: var(--ab-navy);
+}
+.ab-btn--light:hover {
+  background: var(--ab-soft);
+  transform: translateY(-2px);
+}
+.ab a:focus-visible,
+.ab button:focus-visible {
+  outline: 3px solid var(--ab-red);
+  outline-offset: 3px;
+}
+
+/* ---------- slike ---------- */
+.ab picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 01 uvod ---------- */
+.ab-hero {
+  padding-top: calc(var(--ab-nav) + clamp(32px, 5vw, 72px));
+  padding-bottom: clamp(56px, 7vw, 100px);
+}
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.ab-hero-title {
+  margin-top: 22px;
+  font-size: clamp(38px, 6vw, 92px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ab-navy);
+  text-wrap: balance;
+}
+.ab-hero-title em {
+  display: block;
+}
+.ab-hero-lead {
+  margin-top: 28px;
+  max-width: 600px;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.6;
+  color: var(--ab-text);
+}
+.ab-hero-copy .ab-text {
+  margin-top: 18px;
+  max-width: 580px;
+}
+.ab-hero-media {
+  position: relative;
+  padding: 0 0 48px 48px;
+}
+.ab-hero-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--boja-plava) 55%, transparent);
+}
+.ab-hero-detail {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 6px solid var(--boja-bela);
+  box-shadow: 0 24px 50px -20px color-mix(in srgb, var(--boja-plava) 50%, transparent);
+}
+.ab-hero-badge {
+  position: absolute;
+  top: 28px;
+  right: -14px;
+  max-width: 190px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--ab-red);
+  color: var(--boja-bela);
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--boja-braon) 70%, transparent);
+}
+.ab-hero-badge b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+}
+.ab-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  margin-top: clamp(56px, 7vw, 100px);
+}
+.ab-fact {
+  padding-top: 20px;
+  border-top: 2px solid var(--ab-navy);
+}
+.ab-fact dt {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ab-red);
+  font-weight: 700;
+}
+.ab-fact dd {
+  margin-top: 8px;
+  font-family: var(--ab-head);
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ab-navy);
+}
+
+/* ---------- traka ---------- */
+.ab-ticker {
+  overflow: hidden;
+  background: var(--ab-navy);
+  color: var(--boja-bela);
+  padding-block: 22px;
+}
+.ab-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ab-ticker 38s linear infinite;
+}
+.ab-ticker-track > div {
+  display: flex;
+}
+.ab-ticker span {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--ab-head);
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ab-ticker i {
+  font-style: normal;
+  color: var(--ab-red);
+}
+@keyframes ab-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- sticky kolone (priča, jedan dan) ---------- */
+.ab-sticky {
+  position: sticky;
+  top: calc(var(--ab-nav) + 24px);
+}
+
+/* ---------- 02 priča ---------- */
+.ab-story,
+.ab-day {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+}
+/* bočna kolona mora biti visoka kao ceo red, inače sticky nema gde da „klizi“ */
+.ab-story-side,
+.ab-day-side {
+  align-self: stretch;
+}
+.ab-story-photo,
+.ab-day-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.ab-story-body {
+  padding-top: 8px;
+}
+.ab-dropcap::first-letter {
+  float: left;
+  margin: 6px 14px 0 0;
+  font-family: var(--ab-head);
+  font-size: 4.2em;
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--ab-red);
+}
+.ab-quote {
+  margin: 48px 0;
+  padding: 36px 0 36px 32px;
+  border-left: 4px solid var(--ab-red);
+}
+.ab-quote blockquote {
+  font-family: var(--ab-head);
+  font-size: clamp(19px, 1.9vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ab-navy);
+}
+.ab-quote figcaption {
+  margin-top: 16px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ab-muted);
+}
+
+/* ---------- 03 kako smo rasli ---------- */
+.ab-timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  position: relative;
+}
+.ab-timeline::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ab-navy) 0 10px, transparent 10px 18px);
+  opacity: 0.35;
+}
+.ab-tl {
+  position: relative;
+  padding-top: 44px;
+}
+.ab-tl-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ab-soft);
+  border: 4px solid var(--ab-red);
+}
+.ab-tl:last-child .ab-tl-dot {
+  background: var(--ab-red);
+}
+.ab-tl-when {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ab-red);
+}
+.ab-tl h3 {
+  margin: 10px 0 12px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ab-navy);
+}
+.ab-tl .ab-text {
+  font-size: 15px;
+}
+
+/* ---------- 04 vrednosti ---------- */
+.ab-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: color-mix(in srgb, var(--boja-bela) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--boja-bela) 14%, transparent);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.ab-value {
+  padding: clamp(28px, 3vw, 44px);
+  background: var(--ab-navy);
+  transition: background-color 0.3s;
+}
+.ab-value:hover {
+  background: var(--ab-navy-2);
+}
+.ab-value-num {
+  display: block;
+  font-family: var(--ab-head);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ab-red-soft);
+}
+.ab-value h3 {
+  margin: 26px 0 12px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--boja-bela);
+  text-transform: uppercase;
+}
+
+/* ---------- 05 jedan dan ---------- */
+.ab-day-photo {
+  margin-top: -8px;
+}
+.ab-steps {
+  list-style: none;
+  border-top: 1px solid var(--ab-line);
+}
+.ab-step {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--ab-line);
+}
+.ab-step-time {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ab-red);
+  padding-top: 3px;
+}
+.ab-step h3 {
+  margin-bottom: 10px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 800;
+  color: var(--ab-navy);
+  text-transform: uppercase;
+}
+
+/* ---------- 06 tim ---------- */
+.ab-roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.ab-role {
+  padding: 32px 28px;
+  border-radius: 22px;
+  background: var(--boja-bela);
+  box-shadow: 0 1px 0 var(--ab-line);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.ab-role:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--boja-plava) 45%, transparent);
+}
+.ab-role-num {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ab-navy);
+  color: var(--boja-bela);
+  font-family: var(--ab-head);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ab-role h3 {
+  margin: 22px 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ab-navy);
+}
+.ab-role .ab-text {
+  font-size: 15px;
+}
+.ab-team-photo {
+  position: relative;
+  margin-top: 28px;
+  aspect-ratio: 21 / 9;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.ab-team-photo figcaption {
+  position: absolute;
+  left: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 40px);
+  max-width: 520px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--boja-plava) 88%, transparent);
+  color: var(--boja-bela);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.6;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 07 mehanizacija ---------- */
+.ab-fleet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+.ab-fleet .ab-head {
+  margin-bottom: 28px;
+}
+.ab-fleet-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.ab-checks {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 30px 0 36px;
+}
+.ab-checks li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ab-text);
+}
+.ab-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ab-red)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")
+    center / 11px no-repeat;
+}
+
+/* ---------- 08 usluge ---------- */
+.ab-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+/* ako poslednja kartica ostane sama u redu, zauzme ceo red */
+.ab-service:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+.ab-service {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: 22px;
+  background: var(--boja-bela);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+}
+.ab-service-num {
+  font-family: var(--ab-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ab-red);
+}
+.ab-service h3 {
+  margin: 18px 0 10px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ab-navy);
+  text-transform: uppercase;
+}
+.ab-service .ab-text {
+  font-size: 15px;
+  flex: 1;
+}
+.ab-service-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ab-navy);
+}
+.ab-service-go svg {
+  transition: transform 0.25s;
+}
+.ab-service:hover {
+  background: var(--ab-navy);
+  transform: translateY(-4px);
+}
+.ab-service:hover h3,
+.ab-service:hover .ab-service-go {
+  color: var(--boja-bela);
+}
+.ab-service:hover .ab-text {
+  color: color-mix(in srgb, var(--boja-bela) 75%, transparent);
+}
+.ab-service:hover .ab-service-go svg {
+  transform: translateX(5px);
+}
+
+/* ---------- 09 šta dobijate ---------- */
+.ab-promise {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.ab-promise .ab-head {
+  margin-bottom: 0;
+}
+.ab-promise-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ab-promise-list li {
+  padding: 26px 26px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--ab-line);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ab-text);
+}
+.ab-promise-list li span {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--ab-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ab-red);
+}
+
+/* ---------- 10 pitanja ---------- */
+.ab-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.ab-qa {
+  border-bottom: 1px solid var(--ab-line);
+}
+.ab-qa:first-child {
+  border-top: 1px solid var(--ab-line);
+}
+.ab-qa button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 26px 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--ab-head);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ab-navy);
+}
+.ab-qa-icon {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--ab-navy);
+  transition:
+    background-color 0.25s,
+    transform 0.35s;
+}
+.ab-qa-icon::before,
+.ab-qa-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--ab-navy);
+  transform: translate(-50%, -50%);
+}
+.ab-qa-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.ab-qa[data-open] .ab-qa-icon {
+  background: var(--ab-red);
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+.ab-qa[data-open] .ab-qa-icon::before,
+.ab-qa[data-open] .ab-qa-icon::after {
+  background: var(--boja-bela);
+}
+.ab-qa-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.ab-qa[data-open] .ab-qa-a {
+  grid-template-rows: 1fr;
+}
+.ab-qa-a > div {
+  overflow: hidden;
+}
+.ab-qa-a .ab-text {
+  padding: 0 56px 28px 0;
+}
+
+/* ---------- 11 poziv ---------- */
+.ab-cta {
+  overflow: hidden;
+  background: var(--ab-navy);
+  padding-block: clamp(110px, 14vw, 200px);
+}
+.ab-cta-bg {
+  position: absolute;
+  inset: 0;
+}
+.ab-cta-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--boja-plava) 95%, transparent) 0%, color-mix(in srgb, var(--boja-plava) 75%, transparent) 50%, color-mix(in srgb, var(--boja-braon-tamna) 55%, transparent) 100%);
+}
+.ab-cta-inner {
+  position: relative;
+}
+.ab-cta .ab-title {
+  margin-top: 0;
+  max-width: 900px;
+  font-size: clamp(32px, 5vw, 76px);
+  color: var(--boja-bela);
+}
+.ab-cta .ab-lead {
+  color: color-mix(in srgb, var(--boja-bela) 82%, transparent);
+}
+
+/* footer odmah ispod poslednje sekcije (bez belog razmaka) — samo na ovoj stranici */
+.ab + #footer-container {
+  margin-top: 0;
+}
+
+/* ---------- pojavljivanje na skrol ---------- */
+.ab-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.ab-reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ab-ticker-track {
+    animation: none;
+  }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .ab-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+  .ab-timeline::before {
+    display: none;
+  }
+  .ab-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-values,
+  .ab-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ab-hero-grid,
+  .ab-story,
+  .ab-day,
+  .ab-fleet,
+  .ab-promise,
+  .ab-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-sticky {
+    position: static;
+  }
+  .ab-hero-media {
+    max-width: 560px;
+  }
+  .ab-hero-badge {
+    right: 0;
+  }
+  .ab-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .ab-fleet-photo {
+    aspect-ratio: 16 / 10;
+  }
+  .ab-promise .ab-head,
+  .ab-faq .ab-head {
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 640px) {
+  .ab-timeline,
+  .ab-roles,
+  .ab-values,
+  .ab-services,
+  .ab-promise-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-timeline {
+    row-gap: 36px;
+    padding-left: 6px;
+  }
+  .ab-tl {
+    padding: 0 0 0 36px;
+  }
+  .ab-tl-dot {
+    top: 2px;
+  }
+  .ab-hero-media {
+    padding: 0 0 32px 24px;
+  }
+  .ab-hero-badge {
+    top: 16px;
+    max-width: 160px;
+    padding: 12px 14px;
+  }
+  .ab-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 26px;
+  }
+  .ab-team-photo {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .ab-team-photo picture img {
+    aspect-ratio: 16 / 10;
+  }
+  .ab-team-photo figcaption {
+    position: static;
+    max-width: none;
+    border-radius: 0;
+    background: var(--ab-navy);
+  }
+  .ab-quote {
+    padding: 20px 0 20px 22px;
+  }
+  .ab-qa-a .ab-text {
+    padding-right: 0;
+  }
+  .ab-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}

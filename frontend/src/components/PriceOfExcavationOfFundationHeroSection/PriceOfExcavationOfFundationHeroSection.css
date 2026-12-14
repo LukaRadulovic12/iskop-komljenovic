@@ -1,0 +1,121 @@
+/* ===== Hero ===== */
+.price-of-excavation-of-fundation-hero-section-container {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; /* tekst gore, brojevi dole */
+  padding: 24px clamp(16px, 4vw, 64px);
+}
+
+/* Animacija iza svega */
+#price-of-excavation-of-fundation-hero-section-background-animation-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ===== Tekst ===== */
+#price-of-excavation-of-fundation-hero-section-text-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#price-of-excavation-of-fundation-hero-section-text-container h1 {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(36px, min(7.5vw, 11vh), 150px);
+  line-height: 0.95;
+}
+
+#price-of-excavation-of-fundation-hero-section-text-container p {
+  margin: 0.3em 0 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(20px, min(4.2vw, 6.5vh), 84px);
+  line-height: 1.1;
+}
+
+#price-of-excavation-of-fundation-hero-section-text-container p span {
+  display: inline-block;
+  padding: 0 1rem;
+  font-weight: bold;
+  background-color: var(--boja-zuta);
+  animation: puls-pozadine 2s ease-in-out infinite;
+}
+
+@keyframes puls-pozadine {
+  0%,
+  100% {
+    background-color: var(--boja-zuta);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--boja-zuta) 60%, transparent);
+  }
+  50% {
+    background-color: var(--boja-zuta);
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+/* ===== Brojevi ===== */
+#price-of-excavation-of-fundation-hero-section-numbers-container {
+  position: relative; /* u normalnom toku, ispod teksta */
+  z-index: 2; /* iznad animacije i teksta */
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.price-of-excavation-of-fundation-hero-section-numbers-element {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.price-of-excavation-of-fundation-hero-section-numbers-element p {
+  margin: 0;
+  font-weight: 700;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, min(3.2vw, 5vh), 56px);
+  line-height: 1;
+}
+
+.price-of-excavation-of-fundation-hero-section-numbers-element p:first-child {
+  padding: 0 1rem;
+  font-weight: bold;
+  background-color: var(--boja-zuta);
+}
+
+/* ===== Telefon ===== */
+@media (max-width: 700px) {
+  .price-of-excavation-of-fundation-hero-section-container {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  #price-of-excavation-of-fundation-hero-section-numbers-container {
+    flex-wrap: wrap;
+  }
+
+  .price-of-excavation-of-fundation-hero-section-numbers-element {
+    flex: 1 1 40%; /* 2 × 2 na telefonu */
+  }
+}
+
+/* ===== Bez animacija ===== */
+@media (prefers-reduced-motion: reduce) {
+  #price-of-excavation-of-fundation-hero-section-text-container p span {
+    animation: none;
+  }
+}

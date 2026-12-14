@@ -1,0 +1,15 @@
+#excavation-of-pool-our-work-section-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    background: #000;
+}
+
+#excavation-of-pool-our-work-section-container h1 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    text-align: center;
+    margin: clamp(3rem, 8vw, 6rem) 0 0;
+}
