@@ -13,6 +13,8 @@ import { PAGES, SITE_URL, SITE_NAME, OG_IMAGE, businessJsonLd } from "./src/data
      i bez pokretanja JavaScript-a.
    - dist/sitemap.xml i dist/robots.txt
    - dist/404.html (za hosting koji ga podržava)
+   Tekst stranica (<body>) u te fajlove upisuje scripts/prerender.mjs,
+   poslednji korak npm run build.
    ------------------------------------------------------------ */
 
 const esc = (s) =>
@@ -32,7 +34,7 @@ function headFor({ title, description, url, noindex }) {
     url ? `<meta property="og:url" content="${url}" />` : "",
     `<meta property="og:image" content="${SITE_URL}${OG_IMAGE}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<script type="application/ld+json" id="ld-firma">${JSON.stringify(businessJsonLd())}</script>`,
+    `<script type="application/ld+json" id="ld-firma">${JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c")}</script>`,
   ]
     .filter(Boolean)
     .join("\n    ");
@@ -40,13 +42,16 @@ function headFor({ title, description, url, noindex }) {
 
 function seoPages() {
   let outDir = "dist";
+  let ssr = false;
   return {
     name: "seo-pages",
     apply: "build",
     configResolved(c) {
       outDir = path.resolve(c.root, c.build.outDir);
+      ssr = Boolean(c.build.ssr);
     },
     closeBundle() {
+      if (ssr) return; // serverski build (dist-ssr) nema index.html
       const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
       // izbaci podrazumevani <title> i opis iz index.html, ubaci ih po stranici
       const base = template
@@ -92,7 +97,28 @@ function seoPages() {
   };
 }
 
+/* npm run preview: /kontakt vraća dist/kontakt/index.html (kao Hostinger),
+   a ne naslovnu stranu — inače se HTML stranice i React ne poklapaju.
+   Nepostojeća putanja dobija dist/404.html. */
+function previewPageDirs() {
+  return {
+    name: "preview-page-dirs",
+    configurePreviewServer(server) {
+      const outDir = path.resolve(server.config.root, server.config.build.outDir);
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query = ""] = req.url.split("?");
+        if (!path.extname(pathname) && !pathname.endsWith("/")) {
+          const file = path.join(outDir, decodeURIComponent(pathname), "index.html");
+          if (fs.existsSync(file)) req.url = `${pathname}/${query ? `?${query}` : ""}`;
+          else req.url = "/404.html"; // nepostojeća stranica
+        }
+        next();
+      });
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), imagetools(), seoPages()],
+  plugins: [react(), imagetools(), seoPages(), previewPageDirs()],
 });

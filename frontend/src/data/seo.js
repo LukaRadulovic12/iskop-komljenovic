@@ -16,7 +16,7 @@
 
 // TODO: potvrdi domen. Uzet je iz mejla na sajtu (info@iskopkomljenovic.com).
 // Bez kose crte na kraju.
-import { PHONE } from "./contact.js";
+import { PHONE, EMAIL, ADDRESS_STREET, ADDRESS_CITY } from "./contact.js";
 
 export const SITE_URL = "https://iskopkomljenovic.com";
 
@@ -177,15 +177,23 @@ export function pageFor(path) {
 }
 
 // Podaci o firmi za Google (schema.org JSON-LD).
-// Adresa se dodaje tek kad bude prava — lažni podaci škode.
+// Adresa = samo mesto i država iz contact.js; ulica se dodaje tek kad bude prava
+// (lažni podaci škode). Mesto mora da bude isto kao na stranici Kontakt.
 export function businessJsonLd({ phone = PHONE } = {}) {
   const data = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "GeneralContractor",
     "@id": `${SITE_URL}/#firma`,
     name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    email: "info@iskopkomljenovic.com",
+    url: SITE_URL,
+    image: `${SITE_URL}${OG_IMAGE}`,
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      ...(ADDRESS_STREET && { streetAddress: ADDRESS_STREET }),
+      addressLocality: ADDRESS_CITY,
+      addressCountry: "RS",
+    },
     description:
       "Porodična firma za zemljane radove sa sopstvenom mehanizacijom: iskop temelja, rušenje objekata, nasipanje puteva, bušenje bunara i dovoz materijala.",
     areaServed: { "@type": "City", name: "Beograd" },

@@ -9,7 +9,7 @@ function ContactHeroSection() {
   return (
     <div id="contact-hero-section-container">
       <div id="contact-hero-section-background-image-container">
-        <img src={BackgroundImage} srcSet={BackgroundImageSet} sizes="100vw" alt="" fetchpriority="high" />
+        <img src={BackgroundImage} srcSet={BackgroundImageSet} sizes="100vw" alt="" fetchPriority="high" />
       </div>
       <div id="contact-hero-section-background-overlay-container"></div>
       <div id="contact-hero-section-text-container">

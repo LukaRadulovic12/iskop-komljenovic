@@ -135,7 +135,7 @@ export default function ConcreteBreaking() {
           </div>
 
           <figure className="lb-hero-photo">
-            <img src={heroImg} srcSet={heroSet} sizes="(max-width: 960px) 100vw, 45vw" alt="Naš mini bager Takeuchi TB235 sa hidrauličnim čekićem razbija beton" fetchpriority="high" />
+            <img src={heroImg} srcSet={heroSet} sizes="(max-width: 960px) 100vw, 45vw" alt="Naš mini bager Takeuchi TB235 sa hidrauličnim čekićem razbija beton" fetchPriority="high" />
             <figcaption>
               <strong>Takeuchi TB235</strong>
               <span>+ hidraulični čekić</span>

@@ -1,11 +1,7 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.jsx";
-import Navigation from "./components/navigation/Navigation.jsx";
-import RouteSeo from "./components/Seo/RouteSeo.jsx";
-import ScrollToTop from "./components/ScrollToTop/ScrollToTop.jsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import "./index.css";
+import Root from "./Root.jsx";
 
 // Fotografije koje još nisu ubačene u public/images/ — umesto pokvarene ikonice
 // i alt teksta prikazuje se samo podloga kartice. Kad dodaš sliku, sama se pojavi.
@@ -18,13 +14,14 @@ document.addEventListener(
   true,
 );
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BrowserRouter>
-      <ScrollToTop />
-      <RouteSeo />
-      <Navigation />
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
+const container = document.getElementById("root");
+const tree = (
+  <BrowserRouter>
+    <Root />
+  </BrowserRouter>
 );
+
+// Posle builda u #root je već HTML stranice (prerender) — React ga samo „oživi“.
+// U npm run dev je #root prazan, pa se crta od nule.
+if (container.hasChildNodes()) hydrateRoot(container, tree);
+else createRoot(container).render(tree);

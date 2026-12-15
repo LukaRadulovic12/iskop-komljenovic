@@ -29,7 +29,7 @@ function SellingMaterialsHeroSection() {
         </div>
       </div>
       <div id="selling-materials-hero-section-background-image-container">
-        <img src={BackgroundImage} alt="" fetchpriority="high" />
+        <img src={BackgroundImage} alt="" fetchPriority="high" />
       </div>
       <div id="selling-materials-hero-section-background-overlay-container"></div>
     </div>
