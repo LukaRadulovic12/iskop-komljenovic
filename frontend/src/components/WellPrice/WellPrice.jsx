@@ -414,13 +414,13 @@ export function WellPriceCta() {
             Pozovite {PHONE_LABEL}
             <Strelica />
           </a>
-          <Link className="wp-link" to="/kontakt">
+          <Link className="wp-link" to="/kontakt/">
             Pošaljite upit
           </Link>
         </div>
         <p className="wp-cta-more">
-          Više o bunarima: <Link to="/busenje-bunara">Bušenje bunara</Link> ·{" "}
-          <Link to="/kako-se-kopa-bunar">Kako se kopa bunar</Link>
+          Više o bunarima: <Link to="/busenje-bunara/">Bušenje bunara</Link> ·{" "}
+          <Link to="/kako-se-kopa-bunar/">Kako se kopa bunar</Link>
         </p>
       </div>
     </section>

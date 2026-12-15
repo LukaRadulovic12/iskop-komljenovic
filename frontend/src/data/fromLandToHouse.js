@@ -20,7 +20,7 @@ export const LOT_PHASES = [
     title: "Iskolčenje i čišćenje placa",
     text: "Geometar obeleži objekat, a mi uklanjamo rastinje, panjeve i sloj humusa da plac bude spreman za iskop.",
     link: "Zemljani radovi",
-    href: "/zemljani-radovi",
+    href: "/zemljani-radovi/",
   },
   {
     mini: "Iskop",
@@ -28,7 +28,7 @@ export const LOT_PHASES = [
     title: "Iskop temelja",
     text: "Iskop za trakaste temelje, temeljne ploče, podrume, bazene i septičke jame, po projektu i zadatim kotama.",
     link: "Cena iskopa temelja",
-    href: "/cena-iskopa-temelja",
+    href: "/cena-iskopa-temelja/",
   },
   {
     mini: "Odvoz",
@@ -36,7 +36,7 @@ export const LOT_PHASES = [
     title: "Utovar i odvoz zemlje",
     text: "Višak zemlje utovaramo u kipere i odvozimo, ili ga razastiremo i nasipamo na samom placu.",
     link: "Mehanizacija",
-    href: "/mehanizacija",
+    href: "/mehanizacija/",
   },
   {
     mini: "Hala",
@@ -44,7 +44,7 @@ export const LOT_PHASES = [
     title: "Plac za halu ili magacin",
     text: "Nivelacija i nasipanje većih površina, priprema podloge za hale, magacine i parkinge.",
     link: "Usluge i ponude",
-    href: "/usluge-i-ponude",
+    href: "/usluge-i-ponude/",
   },
   {
     mini: "Kuća",
@@ -52,7 +52,7 @@ export const LOT_PHASES = [
     title: "Gotova kuća i uređeno dvorište",
     text: "Kad se objekat završi: nasipanje oko kuće, drenaža, kanali za instalacije, bazen i ravnanje dvorišta.",
     link: "Reference",
-    href: "/reference",
+    href: "/reference/",
   },
 ];
 
@@ -64,7 +64,7 @@ export const CITY_PHASES = [
     title: "Iskolčenje i čišćenje placa",
     text: "Geometar obeleži objekat, a mi uklanjamo rastinje, panjeve i sloj humusa da plac bude spreman za iskop.",
     link: "Zemljani radovi",
-    href: "/zemljani-radovi",
+    href: "/zemljani-radovi/",
   },
   {
     mini: "Iskop",
@@ -72,7 +72,7 @@ export const CITY_PHASES = [
     title: "Iskop temelja",
     text: "Iskop za trakaste temelje, temeljne ploče i podrume, po projektu i zadatim kotama, uz podupiranje iskopa.",
     link: "Cena iskopa temelja",
-    href: "/cena-iskopa-temelja",
+    href: "/cena-iskopa-temelja/",
   },
   {
     mini: "Odvoz",
@@ -80,7 +80,7 @@ export const CITY_PHASES = [
     title: "Utovar i odvoz zemlje",
     text: "Višak zemlje utovaramo u kipere i odvozimo, uz čišćenje kolovoza i organizovan saobraćaj kamiona.",
     link: "Mehanizacija",
-    href: "/mehanizacija",
+    href: "/mehanizacija/",
   },
   {
     mini: "Šljunak",
@@ -88,7 +88,7 @@ export const CITY_PHASES = [
     title: "Nasipanje i nabijanje podloge",
     text: "Razastiranje tampona od šljunka i nabijanje valjkom u slojevima do tražene zbijenosti.",
     link: "Prodaja materijala",
-    href: "/prodaja-materijala",
+    href: "/prodaja-materijala/",
   },
   {
     mini: "Rovovi",
@@ -96,7 +96,7 @@ export const CITY_PHASES = [
     title: "Rovovi za kanalizaciju i instalacije",
     text: "Kopanje rovova, polaganje cevi za kanalizaciju, vodu i drenažu i pažljivo zatrpavanje.",
     link: "Usluge i ponude",
-    href: "/usluge-i-ponude",
+    href: "/usluge-i-ponude/",
   },
   {
     mini: "Skelet",
@@ -104,7 +104,7 @@ export const CITY_PHASES = [
     title: "Temelji i armirano-betonski skelet",
     text: "Pripremamo teren i pristup za betonare i dizalice dok objekat raste sprat po sprat.",
     link: "Reference",
-    href: "/reference",
+    href: "/reference/",
   },
   {
     mini: "Gotovo",
@@ -112,7 +112,7 @@ export const CITY_PHASES = [
     title: "Gotov objekat i uređen plac",
     text: "Završno nasipanje, ravnanje terena, staze, parking i zelenilo oko novog objekta.",
     link: "Zemljani radovi",
-    href: "/zemljani-radovi",
+    href: "/zemljani-radovi/",
   },
 ];
 

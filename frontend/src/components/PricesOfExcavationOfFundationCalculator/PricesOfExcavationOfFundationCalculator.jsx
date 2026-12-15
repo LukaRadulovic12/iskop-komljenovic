@@ -388,7 +388,7 @@ function PricesOfExcavationOfFundationCalculator({
                 količinu i cenu potvrđujemo na terenu.
               </p>
 
-              <a href="/kontakt" className="poe-calc-send" onClick={handleSend}>
+              <a href="/kontakt/" className="poe-calc-send" onClick={handleSend}>
                 {sent ? "Mere su dodate u upit" : "Pošalji ove mere u upitu"}
                 <svg
                   width="22"

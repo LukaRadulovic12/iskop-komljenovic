@@ -275,7 +275,7 @@ function PricesPackages() {
                 ))}
               </ul>
 
-              <a href="/kontakt" className="package-cta">
+              <a href="/kontakt/" className="package-cta">
                 Rezerviši <span aria-hidden="true">→</span>
               </a>
 

@@ -12,6 +12,7 @@
 //  - title: do ~60 znakova, glavna reč napred, „| Iskop Komljenović“ na kraju
 //  - description: 120–160 znakova, konkretno, šta posetilac dobija
 //  - nova stranica = nova stavka ovde (i ruta u App.jsx)
+//  - linkovi na sajtu se pišu sa kosom crtom na kraju: to="/kontakt/" (vidi pageUrl)
 // ------------------------------------------------------------
 
 // TODO: potvrdi domen. Uzet je iz mejla na sajtu (info@iskopkomljenovic.com).
@@ -170,6 +171,18 @@ export const NOT_FOUND = {
   description:
     "Ova stranica ne postoji. Pogledajte naše usluge ili nas pozovite.",
 };
+
+// Adresa stranice uvek sa kosom crtom na kraju (/kontakt/): svaka stranica je
+// na serveru folder (dist/kontakt/index.html) i Hostinger /kontakt preusmerava
+// (301) na /kontakt/. Canonical, sitemap i linkovi moraju da pokazuju na
+// adresu koja odmah vraća stranicu, a ne na preusmerenje.
+export function withSlash(path) {
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+export function pageUrl(path) {
+  return `${SITE_URL}${withSlash(path)}`;
+}
 
 export function pageFor(path) {
   const clean = path !== "/" ? path.replace(/\/+$/, "") : path;

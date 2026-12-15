@@ -14,7 +14,7 @@ export default function HeroScene({
   lead = 'Sve faze zemljanih radova na jednom mestu: iskolčenje, iskop temelja, odvoz zemlje i nivelacija placa.',
   phone = '+381600000000',
   phoneLabel = '060 000 0000',
-  ctaHref = '/kontakt',
+  ctaHref = '/kontakt/',
   ctaLabel = 'Zatražite ponudu',
   modelBase = '/models/',
   loadModel,

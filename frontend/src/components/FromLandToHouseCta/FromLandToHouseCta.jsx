@@ -6,12 +6,12 @@ import imgSunset from "../../assets/radovi/mini-bager-dvoriste.jpg?w=700;1100;16
 import "./FromLandToHouseCta.css";
 
 const RELATED = [
-  { to: "/zemljani-radovi", k: "Usluga", t: "Zemljani radovi" },
-  { to: "/cena-iskopa-temelja", k: "Kalkulator", t: "Cena iskopa temelja" },
-  { to: "/prodaja-materijala", k: "Materijal", t: "Šljunak i tampon" },
-  { to: "/rusenje-kuca", k: "Usluga", t: "Rušenje kuća" },
-  { to: "/mehanizacija", k: "Vozni park", t: "Mehanizacija" },
-  { to: "/reference", k: "Radovi", t: "Reference" },
+  { to: "/zemljani-radovi/", k: "Usluga", t: "Zemljani radovi" },
+  { to: "/cena-iskopa-temelja/", k: "Kalkulator", t: "Cena iskopa temelja" },
+  { to: "/prodaja-materijala/", k: "Materijal", t: "Šljunak i tampon" },
+  { to: "/rusenje-kuca/", k: "Usluga", t: "Rušenje kuća" },
+  { to: "/mehanizacija/", k: "Vozni park", t: "Mehanizacija" },
+  { to: "/reference/", k: "Radovi", t: "Reference" },
 ];
 
 /* 11 — Završni poziv + povezane stranice */

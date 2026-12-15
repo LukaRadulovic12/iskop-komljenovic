@@ -369,7 +369,7 @@ function PriceOfExcavationOfFundationPricesSection() {
               </div>
             ))}
           </dl>
-          <a href="/kontakt" className="poe-prices-cta">
+          <a href="/kontakt/" className="poe-prices-cta">
             Tačna cena za vaš plac
             <Icon name="arrow" size={22} strokeWidth={2.4} />
           </a>

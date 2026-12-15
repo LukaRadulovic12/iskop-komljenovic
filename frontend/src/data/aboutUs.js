@@ -214,37 +214,37 @@ export const SERVICES = {
   titleEm: "pre gradnje.",
   items: [
     {
-      to: "/cena-iskopa-temelja",
+      to: "/cena-iskopa-temelja/",
       title: "Iskop temelja i podruma",
       text: "Trakasti i temelji samci, ploče, podrumi i garaže — po projektu i koti.",
     },
     {
-      to: "/rusenje-kuca",
+      to: "/rusenje-kuca/",
       title: "Rušenje kuća i objekata",
       text: "Mašinsko rušenje, sortiranje i odvoz šuta, priprema placa za gradnju.",
     },
     {
-      to: "/nasipanje-puta",
+      to: "/nasipanje-puta/",
       title: "Nasipanje puteva i platoa",
       text: "Prilazni putevi, parkinzi i platoi — nasipanje, razastiranje i nabijanje.",
     },
     {
-      to: "/busenje-bunara",
+      to: "/busenje-bunara/",
       title: "Bušenje bunara",
       text: "Bušeni, kopani i upojni bunari — od izbora mesta do bistre vode.",
     },
     {
-      to: "/zemljani-radovi",
+      to: "/zemljani-radovi/",
       title: "Zemljani radovi",
       text: "Raščišćavanje placa, skidanje humusa, kanali, septičke jame, nivelacija.",
     },
     {
-      to: "/prodaja-materijala",
+      to: "/prodaja-materijala/",
       title: "Prodaja i dovoz materijala",
       text: "Šljunak, pesak, tampon i zemlja za nasipanje — dovezeno na vaš plac.",
     },
     {
-      to: "/od-placa-do-kuce",
+      to: "/od-placa-do-kuce/",
       title: "Od placa do kuće",
       text: "Svi zemljani radovi za vašu kuću, vođeni kao jedan posao sa jednim izvođačem.",
     },

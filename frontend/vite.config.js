@@ -3,7 +3,7 @@ import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
-import { PAGES, SITE_URL, SITE_NAME, OG_IMAGE, businessJsonLd } from "./src/data/seo.js";
+import { PAGES, SITE_URL, SITE_NAME, OG_IMAGE, businessJsonLd, pageUrl } from "./src/data/seo.js";
 
 /* ------------------------------------------------------------
    SEO pri buildu (npm run build):
@@ -60,7 +60,7 @@ function seoPages() {
       const render = (meta) => base.replace("</head>", `  ${headFor(meta)}\n  </head>`);
 
       for (const p of PAGES) {
-        const url = `${SITE_URL}${p.path}`;
+        const url = pageUrl(p.path);
         const html = render({ ...p, url });
         const dir = path.join(outDir, p.path);
         fs.mkdirSync(dir, { recursive: true });
@@ -82,7 +82,7 @@ function seoPages() {
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
         ...PAGES.map(
           (p) =>
-            `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority.toFixed(1)}</priority></url>`,
+            `  <url><loc>${pageUrl(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.priority.toFixed(1)}</priority></url>`,
         ),
         `</urlset>`,
         "",

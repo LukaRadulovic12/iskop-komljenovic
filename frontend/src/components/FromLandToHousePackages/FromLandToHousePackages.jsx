@@ -63,7 +63,7 @@ export default function FromLandToHousePackages() {
 
         <p className="flh-pk-note flh-reveal">
           <span>Želite okvirnu cifru odmah?</span>
-          <Link to="/cena-iskopa-temelja">
+          <Link to="/cena-iskopa-temelja/">
             Izračunajte cenu iskopa temelja <Arrow size={16} />
           </Link>
         </p>

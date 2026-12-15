@@ -151,7 +151,7 @@ export default function FromLandToHouseMachines() {
               })}
             </ul>
 
-            <Link to="/mehanizacija" className="flh-mc-banner flh-reveal">
+            <Link to="/mehanizacija/" className="flh-mc-banner flh-reveal">
               <Picture
                 picture={imgFleet}
                 alt="Naši kamioni, spremni za polazak"

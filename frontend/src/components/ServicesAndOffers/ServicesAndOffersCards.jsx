@@ -5,7 +5,7 @@ import "./ServicesAndOffersCards.css";
  * UslugeKartice — 20 usluga sa filterom, 3 kartice u redu (red = 80vh).
  * Svaka usluga ima tri obima posla: mali / srednji / veliki, sa okvirnom cenom.
  *
- * Upotreba:  <UslugeKartice />   (ili <UslugeKartice upitnikHref="/kontakt" />)
+ * Upotreba:  <UslugeKartice />   (ili <UslugeKartice upitnikHref="/kontakt/" />)
  *
  * Sve što menjaš je u nizu USLUGE ispod. Cene su PRIMERI — upiši vaše.
  * Slike: public/images/usluge/<id>.jpg (npr. temelj.jpg). Dok slike nema,
@@ -571,7 +571,7 @@ function Kartica({ u, index, pozicija, globalniObim, upitnikHref }) {
   );
 }
 
-export default function ServicesAndOffersCards({ upitnikHref = "/kontakt" }) {
+export default function ServicesAndOffersCards({ upitnikHref = "/kontakt/" }) {
   const [kat, setKat] = useState("sve");
   const [trazi, setTrazi] = useState("");
   const [obim, setObim] = useState(1);

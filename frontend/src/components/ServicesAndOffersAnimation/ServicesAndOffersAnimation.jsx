@@ -1437,7 +1437,7 @@ export default function PutOdLivade() {
               Od prve lopate do prvog automobila. Koraci označeni žutim su
               zemljani radovi koje radi naša ekipa sa našim mašinama.
             </p>
-            <a className="pl-after-cta" href="/kontakt">
+            <a className="pl-after-cta" href="/kontakt/">
               Treba vam zemljani deo posla? Javite se{" "}
               <span aria-hidden="true">→</span>
             </a>

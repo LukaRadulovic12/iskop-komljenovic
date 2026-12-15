@@ -759,7 +759,7 @@ function WellDrillingOurServices() {
             </svg>
             Pozovite {PHONE_LABEL}
           </a>
-          <Link className="wdos-btn wdos-btn--line" to="/kontakt">
+          <Link className="wdos-btn wdos-btn--line" to="/kontakt/">
             Pošaljite upit
           </Link>
         </div>

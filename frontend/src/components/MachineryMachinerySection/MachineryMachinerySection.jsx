@@ -275,7 +275,7 @@ function Kartica({ item, index, tip }) {
           ))}
         </ul>
 
-        <a className="mk-cta" href="/kontakt">
+        <a className="mk-cta" href="/kontakt/">
           {tip === "masina"
             ? "Pitaj za ovu mašinu"
             : "Pitaj za ovaj priključak"}

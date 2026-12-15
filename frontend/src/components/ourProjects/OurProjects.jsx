@@ -18,7 +18,7 @@ function OurProjects() {
             Prave fotografije naših mašina i završenih poslova.
           </p>
         </div>
-        <Link className="hm-btn hm-btn--line hm-reveal" style={{ "--d": 3 }} to="/galerija">
+        <Link className="hm-btn hm-btn--line hm-reveal" style={{ "--d": 3 }} to="/galerija/">
           Cela galerija <span aria-hidden="true">→</span>
         </Link>
       </div>

@@ -651,7 +651,7 @@ function WgCta() {
           </p>
         </div>
         <div className="wg-cta-actions">
-          <Link className="wd-btn wd-btn--y" to="/busenje-bunara">
+          <Link className="wd-btn wd-btn--y" to="/busenje-bunara/">
             Pogledajte uslugu bušenja bunara →
           </Link>
           <a className="wd-btn wd-btn--line" href={`tel:${PHONE}`}>

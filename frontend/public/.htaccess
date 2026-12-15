@@ -1,0 +1,4 @@
+# Hostinger (LiteSpeed/Apache) — kopira se u dist/ pri buildu.
+# Nepostojeća adresa vraća našu stranicu „Stranica nije pronađena“ (status 404),
+# a ne Hostingerovu podrazumevanu.
+ErrorDocument 404 /404.html

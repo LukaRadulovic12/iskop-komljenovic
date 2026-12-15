@@ -1285,7 +1285,7 @@ export default function ExcavatorLoadsTruck() {
         <p>
           Bager i kamion iz iste ruke — bez čekanja i bez dodatnih prevoznika.
         </p>
-        <a href="/kontakt" className="elt-cta">
+        <a href="/kontakt/" className="elt-cta">
           Zakaži besplatnu procenu <span aria-hidden="true">→</span>
         </a>
       </div>

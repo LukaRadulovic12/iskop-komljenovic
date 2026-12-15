@@ -36,56 +36,56 @@ const services = [
     title: "Rušenje objekata",
     image: DestoyingHouse,
     desc: "Rušenje starih objekata i priprema terena za nove projekte.",
-    to: "/rusenje-kuca",
+    to: "/rusenje-kuca/",
   },
   {
     id: 2,
     title: "Iskop temelja",
     image: ExcavationOfFoundations,
     desc: "Iskop temelja za nove objekte i priprema terena za gradnju.",
-    to: "/cena-iskopa-temelja",
+    to: "/cena-iskopa-temelja/",
   },
   {
     id: 3,
     title: "Lupanje betona",
     image: DestroyingConcrete,
     desc: "Lupanje betona i priprema za nove projekte.",
-    to: "/lupanje-betona",
+    to: "/lupanje-betona/",
   },
   {
     id: 4,
     title: "Iskop bazena",
     image: PoolExcavation,
     desc: "Iskop bazena i priprema za zidanje betonskih bazena.",
-    to: "/iskop-bazena",
+    to: "/iskop-bazena/",
   },
   {
     id: 5,
     title: "Dovoz tucanika i peska",
     image: TruckDeliveryImage,
     desc: "Dovoz tucanika i peska za gradnju i održavanje.",
-    to: "/prodaja-materijala",
+    to: "/prodaja-materijala/",
   },
   {
     id: 6,
     title: "Priprema za asfaltiranje",
     image: PavingRoadImage,
     desc: "Priprema terena za asfaltiranje.",
-    to: "/nasipanje-puta",
+    to: "/nasipanje-puta/",
   },
   {
     id: 7,
     title: "Krčenje i ravnanje terena",
     image: ClearingAndLevelingImage,
     desc: "Krčenje i ravnanje terena za gradnju i održavanje.",
-    to: "/zemljani-radovi",
+    to: "/zemljani-radovi/",
   },
   {
     id: 8,
     title: "Bušenje bunara",
     image: WellDrillingImage,
     desc: "Bušeni, kopani i upojni bunari — voda za kuću, baštu i navodnjavanje.",
-    to: "/busenje-bunara",
+    to: "/busenje-bunara/",
   },
 ];
 
@@ -164,7 +164,7 @@ function OurServices() {
             Od rušenja i iskopa do dovoza materijala i bušenja bunara — sve
             radimo sopstvenom mehanizacijom.
           </p>
-          <Link to="/usluge-i-ponude" className="os-all os-head-fade">
+          <Link to="/usluge-i-ponude/" className="os-all os-head-fade">
             Sve usluge i ponude <span aria-hidden="true">→</span>
           </Link>
         </div>

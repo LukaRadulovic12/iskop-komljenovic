@@ -925,7 +925,7 @@ function Machines({ onPickService, headingId }) {
             </article>
           );
         })}
-        <a href="/mehanizacija" className="ew-machine ew-machine--more">
+        <a href="/mehanizacija/" className="ew-machine ew-machine--more">
           <span className="ew-machine-more-icon" aria-hidden="true">
             <Icon name="arrow" size={40} />
           </span>
@@ -1362,7 +1362,7 @@ function References({ headingId }) {
             title="Urađeni"
             accent="poslovi"
           />
-          <a href="/reference" className="ew-btn ew-btn--outline">
+          <a href="/reference/" className="ew-btn ew-btn--outline">
             Sve reference
             <Icon name="arrow" />
           </a>

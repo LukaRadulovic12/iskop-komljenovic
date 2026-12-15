@@ -122,7 +122,7 @@ function HeroSection() {
         </h1>
 
         <div className="hero-akcije hero-ulaz" style={{ "--k": 5 }}>
-          {/* Promeni href: npr. "/kontakt" ili "tel:+381601234567" */}
+          {/* Promeni href: npr. "/kontakt/" ili "tel:+381601234567" */}
           <a href="#kontakt" className="hero-cta">
             <span>Zakažite besplatnu procenu</span>
             <span className="hero-cta-krug" aria-hidden="true">

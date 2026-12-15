@@ -8,7 +8,7 @@ function ExcavationOfPoolCTASection() {
       <div id="excavation-of-pool-cta-section-text-container">
         <h1>KONTAKTIRAJTE NAS ZA BESPLATNU PROCENU ISKOPA BAZENA</h1>
         {/* Link izgleda isto kao ranije dugme (isti CSS) */}
-        <Link to="/kontakt" className="excavation-of-pool-cta-button">
+        <Link to="/kontakt/" className="excavation-of-pool-cta-button">
           Kontaktirajte nas
         </Link>
       </div>

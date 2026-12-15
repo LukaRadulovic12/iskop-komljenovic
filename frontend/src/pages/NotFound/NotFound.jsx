@@ -11,9 +11,9 @@ function NotFound() {
       <p className="nf-lead">Možda je link pogrešno prepisan. Evo gde možete dalje:</p>
       <ul className="nf-links">
         <li><Link to="/">Početna</Link></li>
-        <li><Link to="/usluge-i-ponude">Usluge</Link></li>
-        <li><Link to="/cenovnik-i-ponude">Cenovnik</Link></li>
-        <li><Link to="/kontakt">Kontakt</Link></li>
+        <li><Link to="/usluge-i-ponude/">Usluge</Link></li>
+        <li><Link to="/cenovnik-i-ponude/">Cenovnik</Link></li>
+        <li><Link to="/kontakt/">Kontakt</Link></li>
       </ul>
       <a className="nf-call" href={`tel:${PHONE}`}>Pozovite {PHONE_LABEL}</a>
     </section>

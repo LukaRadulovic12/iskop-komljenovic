@@ -125,20 +125,20 @@ function WellDrillingOurWork() {
             <FieldVideo key={v.title} {...v} />
           ))}
         </div>
-        <Link className="wdow-textlink" to="/galerija">
+        <Link className="wdow-textlink" to="/galerija/">
           Pogledajte sve radove u galeriji →
         </Link>
       </div>
 
       {/* ---------- cena i vodič ---------- */}
       <div className="wdow-links">
-        <Link className="wdow-card" to="/cena-iskopa-bunara">
+        <Link className="wdow-card" to="/cena-iskopa-bunara/">
           <span className="wdow-card-kicker">Cenovnik</span>
           <strong>Koliko košta bunar?</strong>
           <span>Cena po metru dubine i kalkulator za vaš bunar.</span>
           <span className="wdow-card-arrow" aria-hidden="true">→</span>
         </Link>
-        <Link className="wdow-card" to="/kako-se-kopa-bunar">
+        <Link className="wdow-card" to="/kako-se-kopa-bunar/">
           <span className="wdow-card-kicker">Vodič</span>
           <strong>Kako se kopa bunar?</strong>
           <span>Gde postaviti bunar, kada kopati i koje greške koštaju najviše.</span>

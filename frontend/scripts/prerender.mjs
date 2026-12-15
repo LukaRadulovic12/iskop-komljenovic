@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { PAGES } from "../src/data/seo.js";
+import { PAGES, withSlash } from "../src/data/seo.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -33,7 +33,8 @@ let failed = false;
 for (const p of PAGES) {
   const file = path.join(dist, p.path, "index.html");
   try {
-    const n = await fill(file, p.path);
+    // adresa kao u pregledaču posle preusmerenja: /kontakt/
+    const n = await fill(file, withSlash(p.path));
     console.log(`  prerender ${p.path.padEnd(22)} ${(n / 1024).toFixed(1)} kB`);
   } catch (e) {
     failed = true;

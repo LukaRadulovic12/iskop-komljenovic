@@ -334,7 +334,7 @@ export function AbFleet() {
               <li key={l}>{l}</li>
             ))}
           </ul>
-          <Link className="ab-btn ab-btn--line ab-reveal" to="/mehanizacija">
+          <Link className="ab-btn ab-btn--line ab-reveal" to="/mehanizacija/">
             Pogledajte mehanizaciju <Arrow />
           </Link>
         </div>

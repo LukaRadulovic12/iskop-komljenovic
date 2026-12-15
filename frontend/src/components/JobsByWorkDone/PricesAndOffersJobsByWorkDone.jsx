@@ -279,7 +279,7 @@ function PricesAndOffersJobsByWorkDone() {
           <a className="pn-btn pn-btn--yellow" href={`tel:${PHONE}`}>
             Pozovite {PHONE_LABEL}
           </a>
-          <Link className="pn-btn pn-btn--ghost" to="/kontakt">
+          <Link className="pn-btn pn-btn--ghost" to="/kontakt/">
             Zakaži besplatnu procenu <span aria-hidden="true">→</span>
           </Link>
         </div>

@@ -5,7 +5,7 @@
 export const PHONE = "+38163582519"; // za tel: link, bez razmaka
 export const PHONE_LABEL = "063 582 519"; // kako se prikazuje
 export const PHONE_INTL = "38163582519"; // za Viber i WhatsApp (bez + i razmaka)
-export const CONTACT_PAGE = "/kontakt";
+export const CONTACT_PAGE = "/kontakt/";
 
 // Ostali kontakt podaci (stranica Kontakt, footer…)
 export const EMAIL = "info@iskopkomljenovic.com"; // TODO: upiši pravi mejl (npr. Gmail)

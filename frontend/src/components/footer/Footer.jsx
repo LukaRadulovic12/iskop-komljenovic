@@ -9,26 +9,26 @@ import { PHONE, PHONE_LABEL } from "../../data/contact";
  * id="footer-container" je zadržan zbog postojećih pravila (npr. AboutUs.css).
  */
 const SERVICES = [
-  { to: "/zemljani-radovi", label: "Zemljani radovi" },
-  { to: "/cena-iskopa-temelja", label: "Iskop temelja" },
-  { to: "/od-placa-do-kuce", label: "Od placa do kuće" },
-  { to: "/nasipanje-puta", label: "Nasipanje puta" },
-  { to: "/busenje-bunara", label: "Bušenje bunara" },
-  { to: "/rusenje-kuca", label: "Rušenje kuća" },
-  { to: "/lupanje-betona", label: "Lupanje betona" },
-  { to: "/prodaja-materijala", label: "Prodaja materijala" },
+  { to: "/zemljani-radovi/", label: "Zemljani radovi" },
+  { to: "/cena-iskopa-temelja/", label: "Iskop temelja" },
+  { to: "/od-placa-do-kuce/", label: "Od placa do kuće" },
+  { to: "/nasipanje-puta/", label: "Nasipanje puta" },
+  { to: "/busenje-bunara/", label: "Bušenje bunara" },
+  { to: "/rusenje-kuca/", label: "Rušenje kuća" },
+  { to: "/lupanje-betona/", label: "Lupanje betona" },
+  { to: "/prodaja-materijala/", label: "Prodaja materijala" },
 ];
 
 const COMPANY = [
   { to: "/", label: "Početna" },
-  { to: "/o-nama", label: "O nama" },
-  { to: "/mehanizacija", label: "Mehanizacija" },
-  { to: "/galerija", label: "Galerija" },
-  { to: "/reference", label: "Reference" },
-  { to: "/kako-se-kopa-bunar", label: "Kako se kopa bunar" }, // vodič
-  { to: "/cenovnik-i-ponude", label: "Cenovnik" },
-  { to: "/usluge-i-ponude", label: "Usluge i ponude" },
-  { to: "/kontakt", label: "Kontakt" },
+  { to: "/o-nama/", label: "O nama" },
+  { to: "/mehanizacija/", label: "Mehanizacija" },
+  { to: "/galerija/", label: "Galerija" },
+  { to: "/reference/", label: "Reference" },
+  { to: "/kako-se-kopa-bunar/", label: "Kako se kopa bunar" }, // vodič
+  { to: "/cenovnik-i-ponude/", label: "Cenovnik" },
+  { to: "/usluge-i-ponude/", label: "Usluge i ponude" },
+  { to: "/kontakt/", label: "Kontakt" },
 ];
 
 const TICKER = ["Iskop", "Rušenje", "Nasipanje puteva", "Bušenje bunara", "Temelji", "Odvoz zemlje", "Prodaja materijala"];
@@ -104,7 +104,7 @@ function Footer() {
               </svg>
               {PHONE_LABEL}
             </a>
-            <Link className="ft-line-btn" to="/kontakt">
+            <Link className="ft-line-btn" to="/kontakt/">
               Pošaljite upit <span aria-hidden="true">→</span>
             </Link>
           </div>

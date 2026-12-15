@@ -241,7 +241,7 @@ export default function ConcreteBreaking() {
                   <dd>MAN i Mercedes Atego</dd>
                 </div>
               </dl>
-              <Link to="/mehanizacija" className="lb-link">
+              <Link to="/mehanizacija/" className="lb-link">
                 Sve naše mašine <Arrow />
               </Link>
             </div>
@@ -305,7 +305,7 @@ export default function ConcreteBreaking() {
             <a className="lb-btn lb-btn--black" href={`tel:${PHONE}`}>
               Pozovite {PHONE_LABEL} <Arrow />
             </a>
-            <Link className="lb-btn lb-btn--outline" to="/kontakt">
+            <Link className="lb-btn lb-btn--outline" to="/kontakt/">
               Ostali kontakti
             </Link>
           </div>

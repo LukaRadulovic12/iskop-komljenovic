@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { PHONE } from "../../data/contact";
+import { withSlash } from "../../data/seo";
 
 // TODO: upiši pravi broj telefona (međunarodni format, bez razmaka)
 
@@ -17,36 +18,36 @@ import { PHONE } from "../../data/contact";
  */
 const LINKS = [
   { to: "/", label: "POČETNA" },
-  { to: "/o-nama", label: "O NAMA" },
-  { to: "/kontakt", label: "KONTAKT" },
-  { to: "/galerija", label: "GALERIJA" },
-  { to: "/mehanizacija", label: "MEHANIZACIJA" },
+  { to: "/o-nama/", label: "O NAMA" },
+  { to: "/kontakt/", label: "KONTAKT" },
+  { to: "/galerija/", label: "GALERIJA" },
+  { to: "/mehanizacija/", label: "MEHANIZACIJA" },
   {
     id: "zemljani-radovi",
     label: "ZEMLJANI RADOVI",
     children: [
-      { to: "/zemljani-radovi", label: "ZEMLJANI RADOVI" },
-      { to: "/cena-iskopa-temelja", label: "CENA ISKOPA TEMELJA" },
-      { to: "/od-placa-do-kuce", label: "OD PLACA DO KUĆE" },
-      { to: "/nasipanje-puta", label: "NASIPANJE PUTA" },
-      { to: "/rusenje-kuca", label: "RUŠENJE KUĆA" },
-      { to: "/iskop-bazena", label: "ISKOP BAZENA" },
-      { to: "/lupanje-betona", label: "LUPANJE BETONA" },
-      { to: "/prodaja-materijala", label: "PRODAJA MATERIJALA" },
-      { to: "/usluge-i-ponude", label: "USLUGE I PONUDE" },
+      { to: "/zemljani-radovi/", label: "ZEMLJANI RADOVI" },
+      { to: "/cena-iskopa-temelja/", label: "CENA ISKOPA TEMELJA" },
+      { to: "/od-placa-do-kuce/", label: "OD PLACA DO KUĆE" },
+      { to: "/nasipanje-puta/", label: "NASIPANJE PUTA" },
+      { to: "/rusenje-kuca/", label: "RUŠENJE KUĆA" },
+      { to: "/iskop-bazena/", label: "ISKOP BAZENA" },
+      { to: "/lupanje-betona/", label: "LUPANJE BETONA" },
+      { to: "/prodaja-materijala/", label: "PRODAJA MATERIJALA" },
+      { to: "/usluge-i-ponude/", label: "USLUGE I PONUDE" },
     ],
   },
   {
     id: "busenje-bunara",
     label: "BUŠENJE BUNARA",
     children: [
-      { to: "/busenje-bunara", label: "BUŠENJE BUNARA" },
-      { to: "/cena-iskopa-bunara", label: "CENA ISKOPA BUNARA" },
-      { to: "/kako-se-kopa-bunar", label: "KAKO SE KOPA BUNAR" },
+      { to: "/busenje-bunara/", label: "BUŠENJE BUNARA" },
+      { to: "/cena-iskopa-bunara/", label: "CENA ISKOPA BUNARA" },
+      { to: "/kako-se-kopa-bunar/", label: "KAKO SE KOPA BUNAR" },
     ],
   },
-  { to: "/reference", label: "REFERENCE" },
-  { to: "/cenovnik-i-ponude", label: "CENOVNIK" },
+  { to: "/reference/", label: "REFERENCE" },
+  { to: "/cenovnik-i-ponude/", label: "CENOVNIK" },
 ];
 
 /* Podešavanja veličine teksta (u pikselima) */
@@ -381,7 +382,7 @@ function Navigation() {
 
             const isOpen = openGroup === link.id;
             const isActive = link.children.some(
-              (c) => c.to === location.pathname,
+              (c) => withSlash(c.to) === withSlash(location.pathname),
             );
 
             return (

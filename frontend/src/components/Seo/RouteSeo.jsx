@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE_URL, NOT_FOUND, pageFor, businessJsonLd } from "../../data/seo";
+import { SITE_URL, NOT_FOUND, pageFor, pageUrl, businessJsonLd } from "../../data/seo";
 
 /* ------------------------------------------------------------
    Menja <title>, opis, canonical i Open Graph tagove pri svakoj
@@ -35,7 +35,7 @@ function RouteSeo() {
   useEffect(() => {
     const page = pageFor(pathname);
     const { title, description } = page ?? NOT_FOUND;
-    const url = `${SITE_URL}${page ? page.path : pathname}`;
+    const url = page ? pageUrl(page.path) : `${SITE_URL}${pathname}`;
 
     document.title = title;
     setMeta("name", "description", description);
