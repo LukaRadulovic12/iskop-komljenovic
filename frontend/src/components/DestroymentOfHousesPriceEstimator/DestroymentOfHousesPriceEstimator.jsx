@@ -15,7 +15,7 @@ import {
 const PODESAVANJA = {
   // Dok ovde stoji PRIMER, upit (bez slika) ide preko web3forms ključa iz
   // data/contact.js, kao i ostale forme na sajtu — posetilac slike šalje na Viber.
-  // Ako hoćete i slike kroz formu: upišite svoj email (npr. "kontakt@iskopkomljenovic.rs").
+  // Ako hoćete i slike kroz formu: upišite svoj email (npr. "kontakt@iskopkomljenovic.com").
   // Posle potvrde, FormSubmit vam pošalje nasumičan kod — upišite ga ovde
   // umesto mejla, da vaša adresa ne stoji javno u kodu sajta.
   formsubmit: "VAS-EMAIL@PRIMER.RS",
@@ -302,9 +302,8 @@ export default function DestroymentOfHousesPriceEstimator() {
                 <h3 className="pe-xd">Hvala — stiglo je.</h3>
                 {bezSlika ? (
                   <p>
-                    Javićemo vam se telefonom. Da bismo brže dali okvirnu
-                    cenu, pošaljite slike objekta na{" "}
-                    <a href={viberLink}>Viber</a> ili{" "}
+                    Javićemo vam se telefonom. Da bismo brže dali okvirnu cenu,
+                    pošaljite slike objekta na <a href={viberLink}>Viber</a> ili{" "}
                     <a href={waLink} target="_blank" rel="noopener noreferrer">
                       WhatsApp
                     </a>

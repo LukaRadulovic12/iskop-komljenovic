@@ -8,7 +8,12 @@ import {
   useState,
 } from "react";
 import "./MachineryQuestions.css";
-import { PHONE, PHONE_LABEL, PHONE_INTL, WEB3FORMS_KEY } from "../../data/contact";
+import {
+  PHONE,
+  PHONE_LABEL,
+  PHONE_INTL,
+  WEB3FORMS_KEY,
+} from "../../data/contact";
 
 // 3D se učitava tek kad posetilac stigne do preporuke (stranica ostaje brza).
 // Radi i ako 3D fajl ima "export default" i ako ima "export function MasinePrikaz3D".
@@ -63,7 +68,7 @@ class Granica3D extends Component {
 const KONTAKT = {
   telefon: PHONE_LABEL, // telefon se menja u src/data/contact.js
   viber: PHONE_INTL,
-  email: "info@iskopkomljenovic.rs", // ← pravi mejl
+  email: "info@iskopkomljenovic.com", // ← pravi mejl
 };
 const FORM_ENDPOINT = "https://api.web3forms.com/submit"; // ključ je u src/data/contact.js
 
@@ -713,7 +718,8 @@ export default function UpitnikMasina() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: "🚜 Upit sa stranice Mehanizacija — " + (forma.mesto || "iskop"),
+          subject:
+            "🚜 Upit sa stranice Mehanizacija — " + (forma.mesto || "iskop"),
           from_name: "Sajt Iskop Komljenović",
           ...forma,
           upit: tekst,
@@ -1028,8 +1034,8 @@ export default function UpitnikMasina() {
                   placeholder="Mesto rada"
                   autoComplete="address-level2"
                   value={forma.mesto}
-                  onChange={(e) => 
-                    setForma({ ...forma, mesto: e.target.value  })
+                  onChange={(e) =>
+                    setForma({ ...forma, mesto: e.target.value })
                   }
                 />
                 <input
@@ -1037,7 +1043,7 @@ export default function UpitnikMasina() {
                   value={forma.poruka}
                   onChange={(e) =>
                     setForma({ ...forma, poruka: e.target.value })
-                  } 
+                  }
                 />
                 <div className="up-form-actions">
                   <button

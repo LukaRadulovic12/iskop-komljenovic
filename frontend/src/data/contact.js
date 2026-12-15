@@ -8,7 +8,7 @@ export const PHONE_INTL = "38163582519"; // za Viber i WhatsApp (bez + i razmaka
 export const CONTACT_PAGE = "/kontakt";
 
 // Ostali kontakt podaci (stranica Kontakt, footer…)
-export const EMAIL = "info@iskopkomljenovic.rs"; // TODO: upiši pravi mejl (npr. Gmail)
+export const EMAIL = "info@iskopkomljenovic.com"; // TODO: upiši pravi mejl (npr. Gmail)
 // Dok je prazno, na sajtu se prikazuje samo mesto (bez "Ulica i broj").
 export const ADDRESS_STREET = ""; // TODO: upiši ulicu i broj, npr. "Karađorđeva 12"
 export const ADDRESS_CITY = "Stara Pazova"; // TODO: proveri mesto (i poštanski broj, npr. "22300 Stara Pazova")

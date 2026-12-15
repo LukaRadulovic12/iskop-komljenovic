@@ -14,11 +14,11 @@
 //  - nova stranica = nova stavka ovde (i ruta u App.jsx)
 // ------------------------------------------------------------
 
-// TODO: potvrdi domen. Uzet je iz mejla na sajtu (info@iskopkomljenovic.rs).
+// TODO: potvrdi domen. Uzet je iz mejla na sajtu (info@iskopkomljenovic.com).
 // Bez kose crte na kraju.
 import { PHONE } from "./contact.js";
 
-export const SITE_URL = "https://iskopkomljenovic.rs";
+export const SITE_URL = "https://iskopkomljenovic.com";
 
 export const SITE_NAME = "Iskop Komljenović";
 
@@ -43,14 +43,16 @@ export const PAGES = [
   },
   {
     path: "/zemljani-radovi",
-    title: "Zemljani radovi Beograd — iskop, ravnanje, odvoz | Iskop Komljenović",
+    title:
+      "Zemljani radovi Beograd — iskop, ravnanje, odvoz | Iskop Komljenović",
     description:
       "Zemljani radovi bagerom i mini bagerom: iskop temelja, kanala i jama, ravnanje placa, odvoz zemlje kamionima. Sopstvena mehanizacija, pismena ponuda sa rokom.",
     priority: 0.9,
   },
   {
     path: "/cena-iskopa-temelja",
-    title: "Cena iskopa temelja — kako se računa i kalkulator | Iskop Komljenović",
+    title:
+      "Cena iskopa temelja — kako se računa i kalkulator | Iskop Komljenović",
     description:
       "Koliko košta iskop temelja: kako se računa cena, od čega zavisi, šta nije u ceni i primer za kuću 10 × 12 m. Kalkulator za okvirnu cenu vašeg iskopa.",
     priority: 0.8,
@@ -106,7 +108,8 @@ export const PAGES = [
   },
   {
     path: "/od-placa-do-kuce",
-    title: "Od placa do kuće — svi zemljani radovi za gradnju | Iskop Komljenović",
+    title:
+      "Od placa do kuće — svi zemljani radovi za gradnju | Iskop Komljenović",
     description:
       "Šta sve treba uraditi na placu pre i tokom gradnje kuće: raščišćavanje, iskop temelja, kanalizacija, nasipanje i prilaz. Jedan izvođač za ceo posao.",
     priority: 0.8,
@@ -164,7 +167,8 @@ export const PAGES = [
 
 export const NOT_FOUND = {
   title: "Stranica nije pronađena | Iskop Komljenović",
-  description: "Ova stranica ne postoji. Pogledajte naše usluge ili nas pozovite.",
+  description:
+    "Ova stranica ne postoji. Pogledajte naše usluge ili nas pozovite.",
 };
 
 export function pageFor(path) {
@@ -181,7 +185,7 @@ export function businessJsonLd({ phone = PHONE } = {}) {
     "@id": `${SITE_URL}/#firma`,
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    email: "info@iskopkomljenovic.rs",
+    email: "info@iskopkomljenovic.com",
     description:
       "Porodična firma za zemljane radove sa sopstvenom mehanizacijom: iskop temelja, rušenje objekata, nasipanje puteva, bušenje bunara i dovoz materijala.",
     areaServed: { "@type": "City", name: "Beograd" },
