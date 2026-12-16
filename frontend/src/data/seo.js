@@ -15,8 +15,7 @@
 //  - linkovi na sajtu se pišu sa kosom crtom na kraju: to="/kontakt/" (vidi pageUrl)
 // ------------------------------------------------------------
 
-// TODO: potvrdi domen. Uzet je iz mejla na sajtu (info@iskopkomljenovic.com).
-// Bez kose crte na kraju.
+// Pravi domen sajta (bez www, bez kose crte na kraju).
 import { PHONE, EMAIL, ADDRESS_STREET, ADDRESS_CITY } from "./contact.js";
 
 export const SITE_URL = "https://iskopkomljenovic.com";
@@ -198,7 +197,7 @@ export function businessJsonLd({ phone = PHONE } = {}) {
     "@type": "GeneralContractor",
     "@id": `${SITE_URL}/#firma`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image: `${SITE_URL}${OG_IMAGE}`,
     email: EMAIL,
     address: {

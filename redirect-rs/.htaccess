@@ -1,0 +1,13 @@
+# ------------------------------------------------------------
+# Hosting STAROG domena iskopkomljenovic.rs (NE ide u build sajta .com)
+#
+# Svaka adresa sa iskopkomljenovic.rs i www.iskopkomljenovic.rs trajno (301)
+# vodi na istu putanju na https://iskopkomljenovic.com, npr.
+#   http://www.iskopkomljenovic.rs/kontakt/?x=1  ->  https://iskopkomljenovic.com/kontakt/?x=1
+#
+# Upload: u public_html foldera domena iskopkomljenovic.rs (hPanel -> File Manager),
+# kao jedini fajl tamo. Query string (?x=1) se prenosi sam.
+# ------------------------------------------------------------
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?iskopkomljenovic\.rs$ [NC]
+RewriteRule ^(.*)$ https://iskopkomljenovic.com/$1 [R=301,L]
